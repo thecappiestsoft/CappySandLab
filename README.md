@@ -1,8 +1,10 @@
 # 🦫 KapiSandLab
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiSandLab na CappySoft.pl](https://cappysoft.pl/2026/12/20/kapisandlab/)
+
 **Piaskownica pikseli, w której chemia i fizyka dzieją się na tablicy.** Malujesz wodą, lawą, kwasem albo nasionami, a piksele same spływają, płoną, rdzewieją i rosną. Gra edukacyjna dla klas 6–8 i szkół średnich. Działa w przeglądarce, bez instalacji, konta i internetu, po polsku i po angielsku.
 
-👉 **Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/KapiSandLab.html`.
+👉 **Uruchom:** [app.cappysoft.pl/KapiSandLab](https://app.cappysoft.pl/KapiSandLab/) albo otwórz `index.html` lub jednoplikową wersję `dist/KapiSandLab.html`.
 
 ## Co jest w środku
 
