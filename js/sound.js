@@ -25,9 +25,10 @@ S.pour = st => { if (!gate('pour', 70) || !ready()) return; if (st === 'liquid')
 S.sponge = () => { if (gate('sp', 90) && ready()) hiss(0.1, 700, 0.7, 0.15); };
 S.react = id => {
   if (!gate('r', 90) || !ready()) return;
-  if (/steam|acid/.test(id)) hiss(0.18, 5200, 0.9, 0.09, 'highpass'); else if (/hydrogen/.test(id)) { hiss(0.16, 240, 0.8, 0.5, 'lowpass'); tone(120, 0.14, { to: 50, vol: 0.4 }); }
-  else if (/fire|wood|plant/.test(id)) hiss(0.04, 1200 + Math.random() * 1800, 4, 0.22); else if (/snail|hedgehog/.test(id)) tone(420, 0.05, { type: 'square', to: 300, vol: 0.06 });
+  if (/vinegar|soda|peroxide|quicklime|sodium|ln2/.test(id)) hiss(0.16, 4200, 0.8, 0.1, 'highpass'); else if (/steam|acid/.test(id)) hiss(0.18, 5200, 0.9, 0.09, 'highpass'); else if (/hydrogen/.test(id)) { hiss(0.16, 240, 0.8, 0.5, 'lowpass'); tone(120, 0.14, { to: 50, vol: 0.4 }); }
+  else if (/fire|wood>/.test(id)) hiss(0.04, 1200 + Math.random() * 1800, 4, 0.22); else if (/snail|hedgehog|fish/.test(id)) tone(420, 0.05, { type: 'square', to: 300, vol: 0.06 });
 };
+S.boom = R => { if (!gate('b', 60) || !ready()) return; const v = Math.min(1, 0.35 + R / 30); hiss(0.25 + R / 40, 420, 0.5, v, 'lowpass'); tone(95, 0.3 + R / 60, { type: 'sine', to: 32, vol: v }); };
 S.click = () => { if (gate('c', 30) && ready()) tone(540, 0.05, { vol: 0.2 }); };
 S.jar = () => { if (gate('c', 30) && ready()) { tone(1250, 0.12, { type: 'sine', vol: 0.14 }); tone(1880, 0.09, { type: 'sine', vol: 0.07 }); } };
 S.discover = () => { if (ready()) [660, 880, 1320].forEach((f, i) => tone(f, 0.18, { at: i * 0.07, type: 'sine', vol: 0.22 })); };

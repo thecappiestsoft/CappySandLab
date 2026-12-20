@@ -40,6 +40,8 @@ canvas{image-rendering:pixelated}
 .jar{border:0;background:none;padding:2px 0 3px;display:grid;justify-items:center;gap:2px;border-radius:6px;min-width:0}.glass{position:relative;width:30px;height:31px;border:2px solid var(--mute);border-radius:3px 3px 8px 8px;background:var(--soft);display:block;transition:transform .12s}.glass:before{content:"";position:absolute;left:1px;right:1px;top:-6px;height:5px;border-radius:2px;background:var(--wood2)}
 .fill{position:absolute;inset:6px 1px 1px;border-radius:1px 1px 5px 5px;background-size:24px;image-rendering:pixelated}.jar.gas .fill{inset:1px 1px 1px}.jar.solid .fill{inset:9px 3px 2px;border-radius:2px}
 .lab-t{font-size:11px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jar{padding-top:8px}.jar:hover .glass{transform:translateY(-2px)}.jar[aria-pressed=true]{background:var(--yel);color:#14312c}.jar[aria-pressed=true] .glass{transform:translateY(-3px);border-color:#14312c;background:#fff6d6}.jar[aria-pressed=true] .lab-t{font-weight:700}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.cats button{border:1px solid var(--line);background:none;border-radius:8px;padding:6px 2px 5px;display:grid;justify-items:center;gap:3px;font-size:11.500px;font-weight:600;line-height:1.1;min-width:0;overflow:hidden}.cats button:hover{background:var(--soft)}.cats [aria-pressed=true],.cats [aria-pressed=true]:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.cats .sw{width:22px;height:22px;background-color:var(--board)}
+.shelf:not(.few) .jars{grid-template-columns:repeat(4,1fr);row-gap:8px;padding-top:4px}.shelf:not(.few) .lab-t{white-space:normal;text-align:center;min-height:2.3em}.mates{border-top:1px solid var(--line);padding-top:8px}.mates h3{font-size:14px;color:var(--ink);margin:0}.pairs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.pairs button{border:0;background:none;padding:0;border-radius:5px;line-height:0}.pairs button:hover .sw{outline:2px solid var(--yel)}.jar.life .fill{background-size:contain;background-repeat:no-repeat;background-position:center;inset:2px 1px}.sw{background-position:center}
 .few .jars{grid-template-columns:repeat(2,1fr)}.few .glass{width:52px;height:54px}.few .fill{inset:10px 2px 2px}.few .lab-t{font-size:14px}.few .jar{padding:12px 4px 6px}
 
 /* karty boczne */
@@ -77,7 +79,7 @@ canvas{image-rendering:pixelated}
 @media (max-width:820px){
   .top{flex-wrap:wrap;gap:6px 10px;padding:8px 10px}#logo{height:25px}.top-tools{margin-left:auto;gap:0}.tb{width:38px;height:38px}.nav{order:3;flex-basis:100%;flex-wrap:nowrap;gap:2px}.nav button{flex:1;padding:8px 4px;font-size:14px}.nav .cnt{margin-left:4px}
   .lab{grid-template-columns:minmax(0,1fr);gap:10px;padding:2px 8px 12px}.stage{--bw:100%;order:1}.shelf{order:2;max-height:none}.side{order:3;grid-template-columns:minmax(0,1fr)}.in-level .side{display:contents}.in-level .goal{order:-1}.in-level .card:not(.goal){order:4}.in-level .shelf{order:0;padding:4px 10px 8px}.in-level .shelf h3{display:none}.goal .lead{font-size:14.500px}.goals{margin-top:8px}.budget{margin-top:22px}.hints{margin-top:2px}.quiz{grid-template-columns:1fr 1fr}.quiz p{grid-column:1/-1}.goal .linkb{padding:2px 0}
-  .board{border-width:6px}.ledge{width:100%;gap:8px;padding:8px}.lg{gap:5px}.size input{width:84px}.jars{grid-template-columns:repeat(6,1fr)}.few .jars{grid-template-columns:repeat(4,1fr)}.few .glass{width:34px;height:34px}.few .jar{padding:9px 2px 4px}.few .lab-t{font-size:12.500px}
+  .cats{grid-template-columns:repeat(8,1fr);gap:2px}.cats button{font-size:10px;padding:5px 0}.board{border-width:6px}.ledge{width:100%;gap:8px;padding:8px}.lg{gap:5px}.size input{width:84px}.jars{grid-template-columns:repeat(6,1fr)}.few .jars{grid-template-columns:repeat(4,1fr)}.few .glass{width:34px;height:34px}.few .jar{padding:9px 2px 4px}.few .lab-t{font-size:12.500px}
   .goal{padding:10px 12px}.goal h2{font-size:18px}.result{position:fixed;bottom:10px;z-index:5;padding:14px 16px}.two{grid-template-columns:minmax(0,1fr)}.rlist{max-height:260px}.page{padding:4px 8px 20px}.cards{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}.trial{flex-wrap:wrap}.tabs .linkb{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -119,26 +121,30 @@ const KS = root.KS = root.KS || {};
 KS.W = 160; KS.H = 100; KS.AMBIENT = 20;
 
 /* state: solid | powder | liquid | gas | life ; k – przewodzenie ciepła 0..1 ; t – temperatura początkowa
-   hot/cold: [próg °C, w co się zmienia] ; hold – stała temperatura ; life – czas życia w krokach */
+   hot/cold: [próg °C, w co się zmienia] ; emit – gaz uwalniany przy ogrzaniu ; warm – najniższa temperatura świeżego stopu
+   hold – stała temperatura ; life – czas życia w krokach, dies – co zostaje
+   burn: { at: °C zapłonu, time: kroki palenia, T: °C żaru, to: co zostaje, p: jak często, fl: ile płomieni, c: jak łatwo zajmuje się od ognia,
+           self: pali się bez powietrza, wet: woda go nie gasi, boom: wybucha } ; char – co powstaje po ogrzaniu bez powietrza
+   crush – na co rozpada się od wybuchu ; tough – odporność  ; perm – przepuszcza wodę ; cond – przewodzi prąd ; wet – gasi ; move – crawl | swim | fly | dig */
 KS.SUBSTANCES = [
   { id: 'air', name: 'Powietrze|Air', color: '#17332e', state: 'gas', density: 0.0012, k: 0.04, group: '' },
-  { id: 'water', name: 'Woda|Water', color: '#3f9be8', state: 'liquid', density: 1, k: 0.6, flow: 5, hot: [100, 'steam'], cold: [-1, 'ice'], group: 'liquid', info: 'Wrze w 100°C, zamarza w 0°C.|Boils at 100°C, freezes at 0°C.' },
-  { id: 'brine', name: 'Solanka|Brine', color: '#36c5c0', state: 'liquid', density: 1.1, k: 0.6, flow: 5, hot: [103, 'steam'], leave: 'salt', group: 'liquid', info: 'Woda z solą. Jest gęstsza od zwykłej wody.|Salty water. Denser than fresh water.' },
-  { id: 'oil', name: 'Olej|Oil', color: '#c98f1d', state: 'liquid', density: 0.9, k: 0.25, flow: 3, group: 'liquid', info: 'Lżejszy od wody i łatwopalny.|Lighter than water and flammable.' },
-  { id: 'acid', name: 'Kwas|Acid', color: '#b9e62e', state: 'liquid', density: 1.05, k: 0.6, flow: 4, group: 'liquid', info: 'Kwas solny. Rozpuszcza żelazo i wapień, szkła nie rusza.|Hydrochloric acid. Dissolves iron and limestone, but not glass.' },
-  { id: 'base', name: 'Zasada|Base', color: '#a98bff', state: 'liquid', density: 1.08, k: 0.6, flow: 4, group: 'liquid', info: 'Zasada sodowa. Zobojętnia kwas.|Sodium hydroxide solution. Neutralises acid.' },
-  { id: 'sand', name: 'Piasek|Sand', color: '#efcf7c', state: 'powder', density: 1.9, k: 0.2, group: 'powder', info: 'Tonie w wodzie, dusi ogień, w żarze zmienia się w szkło.|Sinks in water, smothers fire, turns to glass in great heat.' },
-  { id: 'soil', name: 'Ziemia|Soil', color: '#7a5238', state: 'powder', density: 1.7, k: 0.2, group: 'powder', info: 'Podłoże dla roślin.|Ground for plants.' },
+  { id: 'water', name: 'Woda|Water', color: '#3f9be8', state: 'liquid', cond: true, wet: true, density: 1, k: 0.6, flow: 5, hot: [100, 'steam'], cold: [-1, 'ice'], group: 'liquid', info: 'Wrze w 100°C, zamarza w 0°C.|Boils at 100°C, freezes at 0°C.' },
+  { id: 'brine', name: 'Solanka|Brine', color: '#36c5c0', state: 'liquid', cond: true, wet: true, density: 1.1, k: 0.6, flow: 5, hot: [103, 'steam'], leave: 'salt', group: 'liquid', info: 'Woda z solą. Jest gęstsza od zwykłej wody.|Salty water. Denser than fresh water.' },
+  { id: 'oil', name: 'Olej|Oil', color: '#c98f1d', state: 'liquid', burn: { at: 250, time: 170, T: 800, to: 'smoke', p: 0.5, fl: 0.3, c: 0.14, wet: true }, density: 0.9, k: 0.25, flow: 3, group: 'liquid', info: 'Lżejszy od wody i łatwopalny.|Lighter than water and flammable.' },
+  { id: 'acid', name: 'Kwas|Acid', color: '#b9e62e', state: 'liquid', cond: true, density: 1.05, k: 0.6, flow: 4, group: 'liquid', info: 'Kwas solny. Rozpuszcza żelazo i wapień, szkła nie rusza.|Hydrochloric acid. Dissolves iron and limestone, but not glass.' },
+  { id: 'base', name: 'Zasada|Base', color: '#a98bff', state: 'liquid', cond: true, density: 1.08, k: 0.6, flow: 4, group: 'liquid', info: 'Zasada sodowa. Zobojętnia kwas.|Sodium hydroxide solution. Neutralises acid.' },
+  { id: 'sand', name: 'Piasek|Sand', color: '#efcf7c', state: 'powder', density: 1.9, k: 0.2, hot: [1150, 'mglass'], group: 'powder', info: 'Tonie w wodzie, dusi ogień, w żarze zmienia się w szkło.|Sinks in water, smothers fire, turns to glass in great heat.' },
+  { id: 'soil', name: 'Ziemia|Soil', color: '#7a5238', state: 'powder', density: 1.7, k: 0.2, group: 'powder', info: 'Podłoże dla roślin. Z wodą robi się błoto.|Ground for plants. Turns to mud with water.' },
   { id: 'salt', name: 'Sól|Salt', color: '#f6f1f4', state: 'powder', density: 2.1, k: 0.2, group: 'powder', info: 'Rozpuszcza się w wodzie i topi lód.|Dissolves in water and melts ice.' },
-  { id: 'seed', name: 'Nasiona|Seeds', color: '#ffac4d', state: 'powder', density: 1.15, k: 0.2, group: 'life', info: 'Kiełkują, gdy dotkną wody.|Sprout when they touch water.' },
+  { id: 'seed', name: 'Nasiona|Seeds', color: '#ffac4d', state: 'powder', burn: { at: 230, time: 60, T: 600, to: 'ash', p: 0.5, fl: 0.2, c: 0.08 }, density: 1.15, k: 0.2, group: 'life', info: 'Kiełkują w wodzie i w błocie.|Sprout in water and in mud.' },
   { id: 'ash', name: 'Popiół|Ash', color: '#a9a5a0', state: 'powder', density: 1.2, k: 0.1, group: 'powder', info: 'To, co zostaje po spaleniu.|What is left after burning.' },
   { id: 'rust', name: 'Rdza|Rust', color: '#c2592b', state: 'powder', density: 3, k: 0.2, group: 'powder', info: 'Krucha, skorodowane żelazo.|Brittle, corroded iron.' },
-  { id: 'iron', name: 'Żelazo|Iron', color: '#8ea3b8', state: 'solid', density: 7.9, k: 1, group: 'solid', info: 'Bardzo dobrze przewodzi ciepło. Rdzewieje.|Conducts heat very well. Rusts.' },
-  { id: 'rock', name: 'Skała|Rock', color: '#757384', state: 'solid', density: 2.7, k: 0.08, hot: [1120, 'lava'], group: 'solid', info: 'Zastygła lawa. Odporna na kwas.|Solidified lava. Resists acid.' },
-  { id: 'lime', name: 'Wapień|Limestone', color: '#ddd5bd', state: 'solid', density: 2.6, k: 0.3, group: 'solid', info: 'Skała z muszli. W kwasie wydziela CO₂.|Rock made of shells. Releases CO₂ in acid.' },
-  { id: 'glass', name: 'Szkło|Glass', color: '#b4dfe0', state: 'solid', density: 2.5, k: 0.5, group: 'solid', info: 'Nie reaguje z kwasem, dlatego robi się z niego probówki.|Does not react with acid, so test tubes are made of it.' },
-  { id: 'wood', name: 'Drewno|Wood', color: '#a8703f', state: 'solid', density: 0.7, k: 0.12, group: 'solid', info: 'Pali się powoli i zostawia popiół.|Burns slowly and leaves ash.' },
-  { id: 'ice', name: 'Lód|Ice', color: '#bfeaff', state: 'solid', density: 0.92, k: 0.5, t: -12, hot: [1, 'water'], group: 'solid', info: 'Woda poniżej 0°C.|Water below 0°C.' },
+  { id: 'iron', name: 'Żelazo|Iron', color: '#8ea3b8', state: 'solid', hot: [1500, 'miron'], cond: true, tough: 9, density: 7.9, k: 1, group: 'solid', info: 'Bardzo dobrze przewodzi ciepło. Rdzewieje.|Conducts heat very well. Rusts.' },
+  { id: 'rock', name: 'Skała|Rock', color: '#757384', state: 'solid', crush: 'gravel', tough: 3.4, density: 2.7, k: 0.08, hot: [1250, 'lava'], group: 'solid', info: 'Zastygła lawa. Odporna na kwas i ogień, kruszy ją wybuch.|Solidified lava. Resists acid and fire, but an explosion crumbles it.' },
+  { id: 'lime', name: 'Wapień|Limestone', color: '#ddd5bd', state: 'solid', hot: [420, 'quicklime'], emit: 'co2', crush: 'gravel', tough: 3, density: 2.6, k: 0.3, group: 'solid', info: 'Skała z muszli. W kwasie wydziela CO₂, w żarze staje się wapnem palonym.|Rock made of shells. Releases CO₂ in acid and turns into quicklime in great heat.' },
+  { id: 'glass', name: 'Szkło|Glass', color: '#b4dfe0', state: 'solid', hot: [900, 'mglass'], crush: 'shards', tough: 2, density: 2.5, k: 0.5, group: 'solid', info: 'Nie reaguje z kwasem, dlatego robi się z niego probówki.|Does not react with acid, so test tubes are made of it.' },
+  { id: 'wood', name: 'Drewno|Wood', color: '#a8703f', state: 'solid', burn: { at: 290, time: 420, T: 800, to: 'charcoal', p: 0.6, fl: 0.16, c: 0.035 }, char: 'charcoal', tough: 2.5, density: 0.7, k: 0.2, group: 'solid', info: 'Pali się powoli i zostawia węgiel. Bez powietrza tylko się zwęgla.|Burns slowly and leaves charcoal. Without air it only chars.' },
+  { id: 'ice', name: 'Lód|Ice', color: '#bfeaff', state: 'solid', crush: 'snow', tough: 2, density: 0.92, k: 0.5, t: -12, hot: [1, 'water'], group: 'solid', info: 'Woda poniżej 0°C.|Water below 0°C.' },
   { id: 'steam', name: 'Para|Steam', color: '#d5e6ee', state: 'gas', density: 0.0006, k: 0.002, t: 125, cold: [70, 'water'], group: 'gas', info: 'Woda w stanie gazowym. Skrapla się na zimnym.|Water as a gas. Condenses on cold surfaces.' },
   { id: 'hydrogen', name: 'Wodór|Hydrogen', color: '#ff9fc6', state: 'gas', density: 0.0001, k: 0.1, group: 'gas', info: 'Najlżejszy gaz. Spala się do wody.|The lightest gas. Burns to form water.' },
   { id: 'oxygen', name: 'Tlen|Oxygen', color: '#8fb6ff', state: 'gas', density: 0.0014, k: 0.05, group: 'gas', info: 'Podtrzymuje spalanie i oddychanie.|Supports burning and breathing.' },
@@ -148,11 +154,47 @@ KS.SUBSTANCES = [
   { id: 'lava', name: 'Lawa|Lava', color: '#ff4d2e', state: 'liquid', density: 2.6, k: 0.15, t: 1200, flow: 1, cold: [700, 'rock'], group: 'heat', info: 'Stopiona skała, około 1200°C.|Molten rock, about 1200°C.' },
   { id: 'heater', name: 'Grzałka|Heater', color: '#ff8f77', state: 'solid', density: 5, k: 1, t: 400, hold: 400, group: 'heat', info: 'Zawsze ma 400°C.|Always at 400°C.' },
   { id: 'cooler', name: 'Chłodnica|Cooler', color: '#5fd3f5', state: 'solid', density: 5, k: 1, t: -30, hold: -30, group: 'heat', info: 'Zawsze ma −30°C.|Always at −30°C.' },
-  { id: 'plant', name: 'Roślina|Plant', color: '#57bf54', state: 'solid', density: 0.8, k: 0.15, grows: true, group: 'life', info: 'Pije wodę i rośnie. Z CO₂ robi tlen.|Drinks water and grows. Turns CO₂ into oxygen.' },
-  { id: 'snail', name: 'Ślimak|Snail', color: '#ffd0a1', state: 'life', density: 1.3, k: 0.2, energy: 900, food: 45, brood: 1300, speed: 0.12, group: 'life', info: 'Roślinożerca. Głodny ginie, najedzony się rozmnaża.|Herbivore. Dies when hungry, multiplies when full.' },
-  { id: 'hedgehog', name: 'Jeż|Hedgehog', color: '#d779e0', state: 'life', density: 1.3, k: 0.2, energy: 900, food: 420, brood: 1500, speed: 0.3, group: 'life', info: 'Drapieżnik. Zjada ślimaki.|Predator. Eats snails.' }
+  { id: 'plant', name: 'Roślina|Plant', color: '#57bf54', state: 'solid', burn: { at: 230, time: 110, T: 650, to: 'ash', p: 0.22, fl: 0.3, c: 0.22 }, tough: 1.2, density: 0.8, k: 0.15, grows: true, group: 'life', info: 'Pije wodę i rośnie. Z CO₂ robi tlen.|Drinks water and grows. Turns CO₂ into oxygen.' },
+  { id: 'snail', name: 'Ślimak|Snail', color: '#ffd0a1', state: 'life', density: 1.3, k: 0.2, hot: [70, 'ash'], energy: 2400, food: 90, brood: 3000, speed: 0.1, move: 'crawl', climb: true, group: 'life', info: 'Roślinożerca, wspina się po ścianach. Najedzony się rozmnaża.|Herbivore that climbs walls. Multiplies when full.' },
+  { id: 'hedgehog', name: 'Jeż|Hedgehog', color: '#a87c55', state: 'life', density: 1.3, k: 0.2, hot: [70, 'ash'], energy: 1100, food: 420, brood: 1700, speed: 0.24, move: 'crawl', group: 'life', info: 'Drapieżnik. Zjada ślimaki i dżdżownice.|Predator. Eats snails and worms.' },
+  { id: 'vinegar', name: 'Ocet|Vinegar', color: '#f3e3a1', state: 'liquid', cond: true, wet: true, density: 1.01, k: 0.6, flow: 5, hot: [101, 'steam'], group: 'liquid', info: 'Słaby kwas z kuchni. Z sodą burzliwie się pieni.|A weak kitchen acid. Fizzes wildly with baking soda.' },
+  { id: 'peroxide', name: 'Woda utleniona|Peroxide', color: '#9fd8ff', state: 'liquid', wet: true, density: 1.1, k: 0.6, flow: 5, hot: [95, 'oxygen'], group: 'liquid', info: 'H₂O₂. Rozpada się i oddaje tlen.|H₂O₂. Breaks down and releases oxygen.' },
+  { id: 'mercury', name: 'Rtęć|Mercury', color: '#c9ced8', state: 'liquid', cond: true, density: 13.5, k: 0.9, flow: 5, group: 'liquid', info: 'Płynny metal, 13 razy gęstszy od wody. Trujący.|A liquid metal, 13 times denser than water. Poisonous.' },
+  { id: 'ln2', name: 'Ciekły azot|Liquid nitrogen', color: '#dff4ff', state: 'liquid', density: 0.81, k: 0.35, flow: 5, t: -196, hot: [-190, 'air'], chill: 26, group: 'heat', info: 'Ma −196°C. Wrze od samego dotyku i mrozi wszystko wokół.|At −196°C it boils on contact and freezes everything around.' },
+  { id: 'mwax', name: 'Płynny wosk|Melted wax', color: '#ffe9b8', state: 'liquid', burn: { at: 240, time: 900, T: 600, to: 'smoke', p: 0.1, fl: 0.09, c: 0.1, wet: true }, density: 0.88, k: 0.2, flow: 2, t: 75, warm: 62, cold: [45, 'wax'], group: 'liquid', info: 'Dopiero stopiony wosk się pali, jak w świecy.|Only melted wax burns, as in a candle.' },
+  { id: 'mud', name: 'Błoto|Mud', color: '#54392a', state: 'powder', wet: true, density: 1.75, k: 0.4, hot: [100, 'soil'], emit: 'steam', group: 'powder', info: 'Ziemia nasiąknięta wodą. Nasiona ją uwielbiają.|Soil soaked with water. Seeds love it.' },
+  { id: 'clay', name: 'Glina|Clay', color: '#b98a72', state: 'powder', density: 1.8, k: 0.35, hot: [300, 'brick'], group: 'powder', info: 'Nie przepuszcza wody. Wypalona staje się cegłą.|Keeps water out. Fired, it becomes brick.' },
+  { id: 'gravel', name: 'Żwir|Gravel', color: '#8b8996', state: 'powder', perm: true, density: 2.6, k: 0.1, hot: [1250, 'lava'], group: 'powder', info: 'Skruszona skała. Woda przez niego przesiąka.|Crushed rock. Water seeps through it.' },
+  { id: 'snow', name: 'Śnieg|Snow', color: '#f2fbff', state: 'powder', density: 0.3, k: 0.12, t: -8, hot: [1, 'water'], group: 'heat', info: 'Puszysty lód. Pływa po wodzie i się topi.|Fluffy ice. Floats on water and melts.' },
+  { id: 'charcoal', name: 'Węgiel drzewny|Charcoal', color: '#33312f', state: 'powder', burn: { at: 330, time: 1100, T: 950, to: 'ash', p: 0.6, fl: 0.035, c: 0.03 }, density: 1.15, k: 0.25, group: 'powder', info: 'Żarzy się długo i mocno grzeje. Odbiera tlen rdzy.|Glows long and hot. Takes oxygen away from rust.' },
+  { id: 'cement', name: 'Cement|Cement', color: '#a3a89f', state: 'powder', density: 2.4, k: 0.2, group: 'powder', info: 'Proszek, który twardnieje po dodaniu wody.|A powder that hardens when you add water.' },
+  { id: 'soda', name: 'Soda|Baking soda', color: '#e6ecff', state: 'powder', density: 2.2, k: 0.2, group: 'powder', info: 'Soda oczyszczona. Z octem daje pianę z CO₂.|Baking soda. Makes CO₂ fizz with vinegar.' },
+  { id: 'quicklime', name: 'Wapno palone|Quicklime', color: '#f1ead8', state: 'powder', density: 2.5, k: 0.2, group: 'powder', info: 'Wapień po wypaleniu. Zalane wodą mocno się grzeje.|Fired limestone. Gets very hot when water is added.' },
+  { id: 'slaked', name: 'Wapno gaszone|Slaked lime', color: '#fffdf2', state: 'powder', density: 2.2, k: 0.2, group: 'powder', info: 'Z CO₂ z powietrza znów twardnieje w wapień.|Hardens back into limestone with CO₂.' },
+  { id: 'shards', name: 'Stłuczka|Broken glass', color: '#93cfd2', state: 'powder', density: 2.5, k: 0.4, hot: [850, 'mglass'], group: 'powder', info: 'Stłuczone szkło. Można je stopić i użyć od nowa.|Broken glass. It can be melted and used again.' },
+  { id: 'soap', name: 'Mydło|Soap', color: '#ffc9e3', state: 'powder', density: 1.05, k: 0.2, group: 'powder', info: 'Powstaje z tłuszczu i zasady. W wodzie się pieni.|Made from fat and a base. Foams in water.' },
+  { id: 'sodium', name: 'Sód|Sodium', color: '#d8d2b0', state: 'powder', cond: true, density: 0.97, k: 0.8, group: 'boom', info: 'Miękki metal. Na wodzie syczy, biega i się zapala.|A soft metal. On water it hisses, darts about and catches fire.' },
+  { id: 'gunpowder', name: 'Proch|Gunpowder', color: '#5a5560', state: 'powder', burn: { at: 230, time: 7, T: 900, to: 'smoke', p: 1, fl: 0.5, c: 0.6, self: true, boom: true }, density: 1.6, k: 0.2, group: 'boom', info: 'Im więcej, tym większy wybuch. Kruszy skałę na żwir.|The more there is, the bigger the blast. Breaks rock into gravel.' },
+  { id: 'thermite', name: 'Termit|Thermite', color: '#9a5a48', state: 'powder', burn: { at: 420, time: 70, T: 2400, to: 'miron', p: 1, fl: 0.4, c: 0.25, self: true, wet: true }, density: 3.6, k: 0.6, group: 'boom', info: 'Rdza z glinem. Pali się w 2400°C i zostawia płynne żelazo.|Rust and aluminium. Burns at 2400°C and leaves molten iron.' },
+  { id: 'alu', name: 'Aluminium|Aluminium', color: '#d5dde6', state: 'solid', cond: true, tough: 5, density: 2.7, k: 0.5, hot: [660, 'malu'], group: 'solid', info: 'Lekki metal, który nie rdzewieje. Lawa go topi.|A light metal that does not rust. Lava melts it.' },
+  { id: 'malu', name: 'Płynne aluminium|Molten aluminium', color: '#ffe3cf', state: 'liquid', cond: true, density: 2.4, k: 0.02, t: 800, warm: 760, flow: 5, cold: [450, 'alu'], group: 'heat', info: 'Ma około 700°C. Nie wylewaj go na rdzę!|About 700°C. Do not pour it on rust!' },
+  { id: 'copper', name: 'Miedź|Copper', color: '#d98248', state: 'solid', cond: true, tough: 8, density: 8.9, k: 1, group: 'power', info: 'Najlepszy przewód. Kwas solny jej nie rusza.|The best wire. Hydrochloric acid leaves it alone.' },
+  { id: 'battery', name: 'Bateria|Battery', color: '#3fbf7f', state: 'solid', tough: 9, density: 5, k: 0.2, group: 'power', info: 'Wysyła impulsy prądu do wszystkiego, co przewodzi.|Sends pulses of current into anything that conducts.' },
+  { id: 'lamp', name: 'Żarówka|Light bulb', color: '#8d8a6a', state: 'solid', cond: true, lamp: true, crush: 'shards', tough: 1.5, density: 2, k: 0.2, group: 'power', info: 'Świeci, gdy dopłynie do niej prąd.|Lights up when current reaches it.' },
+  { id: 'brick', name: 'Cegła|Brick', color: '#b5523b', state: 'solid', crush: 'gravel', tough: 3, density: 1.9, k: 0.08, group: 'solid', info: 'Wypalona glina. Nie topi się od ognia.|Fired clay. Fire does not melt it.' },
+  { id: 'concrete', name: 'Beton|Concrete', color: '#b3b7b1', state: 'solid', crush: 'gravel', tough: 4, density: 2.4, k: 0.1, group: 'solid', info: 'Cement, który związał z wodą.|Cement that has set with water.' },
+  { id: 'obsidian', name: 'Obsydian|Obsidian', color: '#3d3350', state: 'solid', crush: 'shards', tough: 4, density: 2.4, k: 0.1, hot: [1250, 'lava'], group: 'solid', info: 'Szkło wulkaniczne z lawy ostudzonej w wodzie.|Volcanic glass from lava cooled in water.' },
+  { id: 'wax', name: 'Wosk|Wax', color: '#f3d79a', state: 'solid', density: 0.95, k: 0.2, hot: [58, 'mwax'], tough: 1.5, group: 'solid', info: 'Topi się już w 58°C.|Melts at just 58°C.' },
+  { id: 'mglass', name: 'Płynne szkło|Molten glass', color: '#ffb469', state: 'liquid', density: 2.45, k: 0.3, t: 1050, warm: 1000, flow: 1, cold: [650, 'glass'], group: 'heat', info: 'Gęste i żółte od żaru. Stygnie w szkło.|Thick and glowing. Cools into glass.' },
+  { id: 'miron', name: 'Płynne żelazo|Molten iron', color: '#fff0a8', state: 'liquid', cond: true, density: 7, k: 0.5, t: 1900, warm: 1700, flow: 3, cold: [1300, 'iron'], group: 'heat', info: 'Około 1900°C. Topi nawet skałę.|About 1900°C. Melts even rock.' },
+  { id: 'methane', name: 'Metan|Methane', color: '#b6e08a', state: 'gas', density: 0.0007, k: 0.05, group: 'gas', info: 'Gaz ziemny i błotny. Łatwopalny.|Natural and marsh gas. Flammable.' },
+  { id: 'foam', name: 'Piana|Foam', color: '#f4fbff', state: 'liquid', wet: true, density: 0.08, k: 0.05, flow: 1, life: 700, dies: 'water', group: 'liquid', info: 'Bąbelki zamknięte w wodzie. Dusi ogień i opada.|Bubbles trapped in water. Smothers fire, then settles.' },
+  { id: 'mushroom', name: 'Grzyb|Mushroom', color: '#e2574c', state: 'solid', burn: { at: 230, time: 60, T: 600, to: 'ash', p: 0.3, fl: 0.2, c: 0.08 }, density: 0.8, k: 0.15, life: 2600, dies: 'soil', tough: 1, group: 'life', info: 'Rozkłada drewno i zamienia je w żyzną ziemię.|Breaks down wood and turns it into fertile soil.' },
+  { id: 'fish', name: 'Ryba|Fish', color: '#ff9b4a', state: 'life', density: 1, k: 0.3, hot: [60, 'ash'], energy: 6000, food: 400, brood: 6600, speed: 0.4, move: 'swim', group: 'life', info: 'Pływa w wodzie i skubie rośliny. Na lądzie długo nie wytrzyma.|Swims in water and nibbles plants. Cannot last long on land.' },
+  { id: 'worm', name: 'Dżdżownica|Earthworm', color: '#e58a8a', state: 'life', density: 1.8, k: 0.2, hot: [60, 'ash'], energy: 2500, food: 60, brood: 60000, hardy: true, speed: 0.15, move: 'dig', group: 'life', info: 'Ryje w ziemi i przerabia popiół na żyzną glebę.|Burrows in soil and turns ash into fertile ground.' },
+  { id: 'bee', name: 'Pszczoła|Bee', color: '#ffc928', state: 'life', density: 0.9, k: 0.2, hot: [60, 'ash'], energy: 1800, food: 500, brood: 2900, speed: 0.6, move: 'fly', group: 'life', info: 'Zapyla rośliny, a z kwiatów powstają nasiona.|Pollinates plants, and flowers turn into seeds.' }
 ];
-KS.GROUPS = { liquid: 'Ciecze|Liquids', powder: 'Sypkie|Powders', solid: 'Ciała stałe|Solids', gas: 'Gazy|Gases', heat: 'Ciepło i zimno|Heat and cold', life: 'Życie|Life' };
+KS.GROUPS = { liquid: 'Ciecze|Liquids', powder: 'Sypkie|Powders', solid: 'Ciała stałe|Solids', gas: 'Gazy|Gases', heat: 'Ciepło i zimno|Heat and cold', power: 'Prąd|Electricity', boom: 'Wybuchy|Explosive', life: 'Życie|Life' };
 KS.STATES = { solid: 'ciało stałe|solid', powder: 'sypkie ciało stałe|powdered solid', liquid: 'ciecz|liquid', gas: 'gaz|gas', life: 'żywe stworzenie|living creature' };
 
 const R = (a, b, ra, rb, chance, title, note, extra) => Object.assign({ id: a + '+' + b, a, b, to: [ra, rb], chance, title, note }, extra);
@@ -173,25 +215,49 @@ KS.REACTIONS = [
   R('fire', 'co2', 'smoke', 'co2', 0.5, 'Gaśnica śniegowa|CO₂ extinguisher', 'CO₂ wypiera tlen, a bez tlenu nic się nie pali.|CO₂ pushes oxygen away, and nothing burns without oxygen.'),
   R('fire', 'oxygen', 'fire', 'fire', 0.5, 'Tlen podsyca ogień|Oxygen feeds fire', 'W czystym tlenie wszystko pali się dużo gwałtowniej.|Everything burns far more fiercely in pure oxygen.'),
   R('fire', 'hydrogen', 'fire', 'steam', 0.7, 'Spalanie wodoru|Burning hydrogen', '2H₂ + O₂ → 2H₂O. Jedynym produktem jest woda.|2H₂ + O₂ → 2H₂O. Water is the only product.', { heat: 60 }),
-  R('fire', 'plant', 'fire', 'fire', 0.09, 'Spalanie rośliny|Burning plants', 'Sucha roślina to paliwo. Ogień przeskakuje z liścia na liść.|A dry plant is fuel. Fire jumps from leaf to leaf.'),
-  R('fire', 'wood', 'fire', 'fire', 0.12, 'Spalanie drewna|Burning wood', 'Drewno rozkłada się od ciepła na palne gazy, i to one świecą jako płomień.|Heat breaks wood down into flammable gases, and those glow as the flame.'),
-  R('wood', 'fire', 'ash', 'fire', 0.01, 'Popiół|Ash', 'Składniki mineralne drewna nie palą się i zostają jako popiół.|The minerals in wood do not burn and remain as ash.'),
-  R('fire', 'oil', 'fire', 'fire', 0.11, 'Spalanie oleju|Burning oil', 'Olej pływa po wodzie i pali się dalej, więc nigdy nie gaś go wodą.|Oil floats on water and keeps burning, so never use water on an oil fire.'),
-  R('fire', 'seed', 'fire', 'ash', 0.1, 'Spalone nasiona|Burnt seeds', 'Wysoka temperatura niszczy zarodek w nasieniu.|High temperature destroys the embryo inside a seed.'),
-  R('lava', 'water', 'rock', 'steam', 0.3, 'Lawa w wodzie|Lava meets water', 'Lawa gwałtownie stygnie w skałę, a woda wrze. Tak rosną wyspy wulkaniczne.|Lava cools quickly into rock while the water boils. Volcanic islands grow this way.'),
-  R('lava', 'brine', 'rock', 'steam', 0.3, 'Lawa w morzu|Lava meets the sea', 'Morska woda też zamienia lawę w skałę.|Sea water turns lava into rock too.'),
-  R('lava', 'sand', 'lava', 'glass', 0.25, 'Wytapianie szkła|Making glass', 'Stopiony i szybko ostudzony piasek kwarcowy staje się szkłem.|Quartz sand that melts and cools quickly becomes glass.'),
-  R('lava', 'plant', 'lava', 'fire', 0.3, 'Lawa pali roślinę|Lava burns plants', 'Lawa ma ponad 1000°C, więc zapala rośliny przez samo dotknięcie.|Lava is over 1000°C, so it ignites plants on contact.'),
-  R('lava', 'wood', 'lava', 'fire', 0.15, 'Lawa pali drewno|Lava burns wood', 'Drewno zapala się już w około 300°C.|Wood catches fire at around 300°C.'),
-  R('lava', 'oil', 'lava', 'fire', 0.3, 'Lawa pali olej|Lava burns oil', 'Opary oleju zapalają się od żaru.|Oil vapour ignites in the heat.'),
+  R('lava', 'water', 'obsidian', 'steam', 0.3, 'Lawa w wodzie|Lava meets water', 'Lawa stygnie tak szybko, że nie zdąży się skrystalizować, i powstaje szkło wulkaniczne. Woda wrze.|Lava cools so fast that no crystals form, leaving volcanic glass. The water boils.'),
+  R('lava', 'brine', 'obsidian', 'steam', 0.3, 'Lawa w morzu|Lava meets the sea', 'Tak rosną wyspy wulkaniczne: morze gasi lawę warstwa po warstwie.|Volcanic islands grow this way: the sea quenches lava layer by layer.'),
+  R('lava', 'sand', 'lava', 'mglass', 0.2, 'Wytapianie szkła|Making glass', 'Stopiony i szybko ostudzony piasek kwarcowy staje się szkłem.|Quartz sand that melts and cools quickly becomes glass.'),
+  R('lava', 'alu', 'lava', 'malu', 0.15, 'Lawa topi aluminium|Lava melts aluminium', 'Lawa ma 1200°C, a aluminium topi się już w 660°C. Żelazo by to wytrzymało.|Lava is at 1200°C and aluminium melts at 660°C. Iron would survive.'),
+  R('lava', 'clay', 'lava', 'brick', 0.08, 'Wypalanie lawą|Baked by lava', 'Pod potokami lawy glina zamienia się w naturalną ceramikę.|Under lava flows clay bakes into natural ceramic.'),
+  R('lava', 'lime', 'lava', 'quicklime', 0.03, 'Lawa i wapień|Lava and limestone', 'Żar wypędza z wapienia CO₂ i zostaje wapno palone.|The heat drives CO₂ out of limestone and leaves quicklime.', { gas: 'co2' }),
+  R('fire', 'clay', 'fire', 'brick', 0.012, 'Garncarz|The potter', 'Gliniane naczynia wypala się w ogniu od ponad dwudziestu tysięcy lat.|Clay has been fired for more than twenty thousand years.'),
   R('lava', 'hydrogen', 'lava', 'fire', 0.4, 'Lawa i wodór|Lava and hydrogen', 'Wodorowi wystarczy iskra albo gorąca powierzchnia.|Hydrogen only needs a spark or a hot surface.'),
   R('seed', 'water', 'plant', 'water', 0.03, 'Kiełkowanie|Germination', 'Woda budzi nasiono: pęcznieje i wypuszcza kiełek.|Water wakes the seed: it swells and sends out a shoot.'),
   R('plant', 'water', 'plant', 'plant', 0.05, 'Wzrost rośliny|Plant growth', 'Roślina pobiera wodę i buduje z niej nowe komórki.|The plant takes in water and builds new cells.'),
   R('plant', 'co2', 'plant', 'oxygen', 0.05, 'Fotosynteza|Photosynthesis', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. W świetle roślina zmienia CO₂ i wodę w cukier i tlen.|6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. In light, plants turn CO₂ and water into sugar and oxygen.'),
   R('snail', 'plant', 'snail', 'co2', 0.09, 'Ślimak je roślinę|Snail eats a plant', 'Roślinożerca czerpie energię z roślin i wydycha CO₂.|A herbivore gets energy from plants and breathes out CO₂.'),
-  R('hedgehog', 'snail', 'hedgehog', 'co2', 0.4, 'Jeż je ślimaka|Hedgehog eats a snail', 'Drapieżnik pilnuje, żeby roślinożerców nie było za dużo.|A predator keeps the number of herbivores in check.'),
-  R('fire', 'snail', 'fire', 'ash', 0.2, 'Ogień i zwierzęta|Fire and animals', 'Pożar zabiera zwierzętom dom i pokarm.|Wildfires take away animals’ homes and food.'),
-  R('salt', 'snail', 'salt', 'soil', 0.02, 'Ślimak nie lubi soli|Snails dislike salt', 'Sól wyciąga wodę z ciała ślimaka (osmoza).|Salt draws water out of a snail’s body (osmosis).')
+  R('hedgehog', 'snail', 'hedgehog', 'co2', 0.6, 'Jeż je ślimaka|Hedgehog eats a snail', 'Drapieżnik pilnuje, żeby roślinożerców nie było za dużo.|A predator keeps the number of herbivores in check.'),
+  R('fire', 'snail', 'fire', 'ash', 0.05, 'Ogień i zwierzęta|Fire and animals', 'Pożar zabiera zwierzętom dom i pokarm.|Wildfires take away animals’ homes and food.'),
+  R('salt', 'snail', 'salt', 'soil', 0.02, 'Ślimak nie lubi soli|Snails dislike salt', 'Sól wyciąga wodę z ciała ślimaka (osmoza).|Salt draws water out of a snail’s body (osmosis).'),
+  R('acid', 'alu', 'hydrogen', 'brine', 0.12, 'Kwas i aluminium|Acid and aluminium', '2Al + 6HCl → 2AlCl₃ + 3H₂. Kwas przegryza cienką warstwę tlenku i ucieka wodór.|2Al + 6HCl → 2AlCl₃ + 3H₂. Acid eats through the thin oxide layer and hydrogen escapes.'),
+  R('base', 'alu', 'hydrogen', 'water', 0.05, 'Zasada i aluminium|Base and aluminium', 'Glin jest wyjątkowy: reaguje i z kwasem, i z zasadą. Dlatego aluminiowych garnków nie myje się środkiem do rur.|Aluminium is unusual: it reacts with both acids and bases. That is why drain cleaner must never touch aluminium pans.'),
+  R('malu', 'rust', 'miron', 'miron', 0.25, 'Aluminium odbiera tlen rdzy|Aluminium takes oxygen from rust', 'Fe₂O₃ + 2Al → Al₂O₃ + 2Fe. Glin mocniej wiąże tlen niż żelazo, więc je wypiera. Robi się tak gorąco, że żelazo płynie.|Fe₂O₃ + 2Al → Al₂O₃ + 2Fe. Aluminium binds oxygen more strongly than iron does, so it pushes the iron out. It gets so hot that the iron flows.', { heat: 400, spark: 0.4 }),
+  R('soil', 'water', 'mud', 'air', 0.012, 'Błoto|Mud', 'Woda wsiąka między ziarenka ziemi. Po ogrzaniu wyparuje i znów będzie sucha ziemia.|Water soaks in between grains of soil. Heat it and the water evaporates, leaving dry soil.'),
+  R('seed', 'mud', 'plant', 'soil', 0.015, 'Kiełkowanie w ziemi|Germination in soil', 'Wilgotna ziemia daje nasionu wodę i oparcie dla korzeni.|Moist soil gives a seed water and a hold for its roots.'),
+  R('plant', 'mud', 'plant', 'plant', 0.004, 'Korzenie piją|Roots drink', 'Korzenie wyciągają wodę z błota, a roślina rośnie w górę.|Roots draw water out of the mud and the plant grows upwards.'),
+  R('cement', 'water', 'concrete', 'concrete', 0.012, 'Beton twardnieje|Concrete sets', 'Cement nie wysycha, tylko wiąże wodę w kryształy. Dlatego beton twardnieje nawet pod wodą.|Cement does not dry out. It locks water into crystals, so concrete sets even under water.'),
+  R('vinegar', 'soda', 'co2', 'water', 0.3, 'Domowy wulkan|Kitchen volcano', 'NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂. Pęcherzyki CO₂ wypychają pianę z naczynia.|NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂. Bubbles of CO₂ push the froth out of the vessel.', { foam: 0.35 }),
+  R('vinegar', 'lime', 'co2', 'water', 0.015, 'Odkamienianie|Vinegar and limescale', 'Ocet rozpuszcza osad wapienny, dlatego odkamienia czajnik.|Vinegar dissolves lime deposits, so it descales kettles.'),
+  R('vinegar', 'base', 'water', 'brine', 0.4, 'Ocet i zasada|Vinegar and base', 'Nawet słaby kwas zobojętnia zasadę. Powstaje sól i woda.|Even a weak acid neutralises a base, giving a salt and water.', { heat: 6 }),
+  R('acid', 'soda', 'co2', 'brine', 0.4, 'Kwas i soda|Acid and soda', 'NaHCO₃ + HCl → NaCl + H₂O + CO₂. Sodą można bezpiecznie zobojętnić rozlany kwas.|NaHCO₃ + HCl → NaCl + H₂O + CO₂. Baking soda is used to neutralise acid spills.', { foam: 0.2 }),
+  R('acid', 'concrete', 'brine', 'gravel', 0.01, 'Kwas i beton|Acid and concrete', 'Kwas rozpuszcza spoiwo betonu, a kamyki zostają.|Acid dissolves the binder in concrete and leaves the stones.'),
+  R('quicklime', 'water', 'slaked', 'steam', 0.15, 'Gaszenie wapna|Slaking lime', 'CaO + H₂O → Ca(OH)₂. Ciepła jest tyle, że woda zaczyna wrzeć.|CaO + H₂O → Ca(OH)₂. So much heat is released that the water boils.', { heat: 40 }),
+  R('slaked', 'co2', 'lime', 'water', 0.06, 'Wapno znów kamienieje|Lime turns back to stone', 'Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Tak twardnieje zaprawa w starych murach. Obieg wapnia się zamyka.|Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Mortar in old walls hardens this way. The lime cycle is complete.'),
+  R('rust', 'charcoal', 'iron', 'co2', 0.1, 'Wytop żelaza|Smelting iron', '2Fe₂O₃ + 3C → 4Fe + 3CO₂. Rozżarzony węgiel odbiera tlen tlenkom żelaza. Tak działa piec hutniczy.|2Fe₂O₃ + 3C → 4Fe + 3CO₂. Glowing charcoal takes oxygen away from iron oxide. Blast furnaces work this way.', { tmin: 260, heat: 800 }),
+  R('sodium', 'water', 'base', 'hydrogen', 0.12, 'Sód na wodzie|Sodium on water', '2Na + 2H₂O → 2NaOH + H₂. Wodór zapala się od ciepła reakcji, a woda staje się zasadą.|2Na + 2H₂O → 2NaOH + H₂. The heat of the reaction ignites the hydrogen, and the water turns into a base.', { heat: 60, spark: 0.5 }),
+  R('peroxide', 'rust', 'oxygen', 'rust', 0.06, 'Katalizator|Catalyst', '2H₂O₂ → 2H₂O + O₂. Rdza przyspiesza rozpad, ale sama się nie zużywa.|2H₂O₂ → 2H₂O + O₂. Rust speeds up the breakdown but is not used up itself.', { foam: 0.3 }),
+  R('base', 'oil', 'soap', 'water', 0.012, 'Zmydlanie|Making soap', 'Zasada rozbija cząsteczki tłuszczu. Tak od tysięcy lat robi się mydło.|A base splits fat molecules. Soap has been made like this for thousands of years.'),
+  R('soap', 'water', 'soap', 'foam', 0.004, 'Piana|Foam', 'Mydło zmniejsza napięcie powierzchniowe, więc woda łatwo tworzy cienkie bąbelki.|Soap lowers surface tension, so water easily forms thin bubbles.'),
+  R('salt', 'snow', 'brine', 'brine', 0.06, 'Sól na śniegu|Salt on snow', 'Solanka zamarza niżej niż woda, więc śnieg topnieje mimo mrozu.|Brine freezes at a lower temperature than water, so snow melts even in frost.'),
+  R('fire', 'methane', 'fire', 'fire', 0.7, 'Spalanie metanu|Burning methane', 'CH₄ + 2O₂ → CO₂ + 2H₂O. Tak pali się kuchenka gazowa.|CH₄ + 2O₂ → CO₂ + 2H₂O. This is what burns on a gas cooker.', { heat: 40 }),
+  R('lava', 'methane', 'lava', 'fire', 0.4, 'Lawa i metan|Lava and methane', 'Gaz zapala się od samego żaru.|The gas is ignited by the heat alone.'),
+  R('fire', 'foam', 'smoke', 'foam', 0.5, 'Gaśnica pianowa|Foam extinguisher', 'Piana odcina tlen i chłodzi. Pływa też po płonącym oleju, dlatego gasi go lepiej niż woda.|Foam cuts off oxygen and cools. It also floats on burning oil, so it works better there than water.'),
+  R('mushroom', 'wood', 'mushroom', 'mushroom', 0.006, 'Grzyb rozkłada drewno|Fungus breaks down wood', 'Grzyby to wielcy sprzątacze lasu. Z martwego drewna zostaje żyzna ziemia.|Fungi are the forest’s great recyclers. Dead wood becomes fertile soil.'),
+  R('worm', 'ash', 'worm', 'soil', 0.2, 'Dżdżownica użyźnia glebę|Worms enrich soil', 'Dżdżownica miesza glebę z resztkami i napowietrza ją.|Worms mix leftovers into the soil and let air in.'),
+  R('hedgehog', 'worm', 'hedgehog', 'co2', 0.3, 'Jeż i dżdżownica|Hedgehog and worm', 'Dżdżownice to ulubiony pokarm jeży.|Worms are a favourite food of hedgehogs.'),
+  R('fish', 'plant', 'fish', 'water', 0.012, 'Ryba skubie rośliny|Fish nibbles plants', 'Ryba zjada rośliny wodne i nie daje im zarosnąć stawu. Woda z rośliny wraca do obiegu.|The fish eats water plants and keeps them from taking over the pond. The water in the plant goes back into circulation.'),
+  R('bee', 'plant', 'bee', 'seed', 0.0040, 'Zapylanie|Pollination', 'Pszczoła przenosi pyłek, a z zapylonych kwiatów powstają nasiona. Bez zapylaczy nie byłoby wielu owoców.|Bees carry pollen, and pollinated flowers make seeds. Without pollinators there would be far less fruit.')
 ];
 /* Przemiany stanu skupienia – opis do zeszytu i lupy. Klucz: substancja>wynik */
 KS.PHASES = {
@@ -201,7 +267,32 @@ KS.PHASES = {
   'steam>water': ['Skraplanie|Condensation', 'Ochłodzona para wraca do postaci cieczy. Tak powstają chmury i rosa.|Cooled steam becomes liquid again. Clouds and dew form this way.'],
   'brine>steam': ['Odparowanie solanki|Evaporating brine', 'Woda odlatuje jako para, a sól zostaje. Tak działa warzelnia soli i destylacja.|The water leaves as steam and the salt stays. Salt works and distillation use this.'],
   'lava>rock': ['Zastyganie lawy|Lava solidifies', 'Stygnąca lawa staje się skałą magmową, na przykład bazaltem.|Cooling lava becomes igneous rock such as basalt.'],
-  'rock>lava': ['Topnienie skały|Melting rock', 'Skała topi się dopiero w okolicach 1000°C.|Rock only melts at around 1000°C.']
+  'rock>lava': ['Topnienie skały|Melting rock', 'Zwykły ogień i lawa nie wystarczą. Potrzeba czegoś gorętszego, na przykład termitu.|Ordinary fire and lava are not enough. It takes something hotter, such as thermite.'],
+  'wood>fire': ['Spalanie drewna|Burning wood', 'Drewno rozkłada się od ciepła na palne gazy, i to one świecą jako płomień. Zostaje węgiel drzewny.|Heat breaks wood down into flammable gases, and those glow as the flame. Charcoal remains.', 'ogień|fire'],
+  'wood>charcoal': ['Zwęglanie|Charring', 'Bez powietrza drewno nie może się palić. Ciepło wypędza z niego gazy i zostaje czysty węgiel.|Without air wood cannot burn. Heat drives the gases out and leaves pure charcoal.', 'żar bez powietrza|heat without air'],
+  'charcoal>fire': ['Żar|Embers', 'Węgiel prawie nie daje płomieni, za to żarzy się długo i mocniej grzeje niż drewno.|Charcoal gives hardly any flame, but it glows for a long time and gets hotter than wood.', 'ogień|fire'],
+  'plant>fire': ['Spalanie rośliny|Burning plants', 'Ogień przeskakuje z liścia na liść. Popiół zostaje i użyźnia ziemię.|Fire jumps from leaf to leaf. The ash stays and feeds the soil.', 'ogień|fire'],
+  'oil>fire': ['Spalanie oleju|Burning oil', 'Płonący olej pływa po wodzie i pali się dalej, więc nigdy nie gaś go wodą.|Burning oil floats on water and keeps going, so never use water on an oil fire.', 'ogień|fire'],
+  'mwax>fire': ['Świeca|Candle', 'Płomień topi wosk, a stopiony wosk karmi płomień.|The flame melts the wax, and the melted wax feeds the flame.', 'ogień|fire'],
+  'gunpowder>fire': ['Wybuch|Explosion', 'Proch ma własny tlen. Spala się tak szybko, że gorące gazy rozpychają wszystko wokół.|Gunpowder carries its own oxygen. It burns so fast that hot gases shove everything away.', 'ogień|fire'],
+  'thermite>fire': ['Reakcja termitowa|Thermite reaction', 'Fe₂O₃ + 2Al → Al₂O₃ + 2Fe. Glin odbiera rdzy tlen i powstaje płynne żelazo. Tak spawa się szyny.|Fe₂O₃ + 2Al → Al₂O₃ + 2Fe. Aluminium takes oxygen from rust, leaving molten iron. Rails are welded this way.', 'ogień|fire'],
+  'rock>gravel': ['Kruszenie skały|Crushing rock', 'Wybuch nie niszczy skały, tylko rozbija ją na kawałki.|An explosion does not destroy rock, it breaks it into pieces.', 'wybuch|explosion'],
+  'glass>shards': ['Tłuczenie szkła|Breaking glass', 'Szkło jest twarde, ale kruche. Stłuczkę można przetopić.|Glass is hard but brittle. The pieces can be melted down again.', 'wybuch|explosion'],
+  'water>hydrogen': ['Elektroliza wody|Electrolysis of water', '2H₂O → 2H₂ + O₂. Prąd rozdziela wodę na wodór i tlen. Wodoru powstaje dwa razy więcej.|2H₂O → 2H₂ + O₂. Current splits water into hydrogen and oxygen, with twice as much hydrogen.', 'prąd|current'],
+  'sand>mglass': ['Topienie piasku|Melting sand', 'Kwarc topi się w bardzo wysokiej temperaturze.|Quartz melts at a very high temperature.'],
+  'mglass>glass': ['Szkło stygnie|Glass cools', 'Szkło nie krystalizuje, tylko gęstnieje, aż staje się twarde.|Glass does not crystallise. It just thickens until it is hard.'],
+  'shards>mglass': ['Recykling szkła|Recycling glass', 'Szkło można przetapiać bez końca i nie traci jakości.|Glass can be melted again and again without losing quality.'],
+  'clay>brick': ['Wypalanie gliny|Firing clay', 'W żarze ziarenka gliny spiekają się i nie rozmiękną już w wodzie.|In great heat clay grains fuse and no longer soften in water.'],
+  'mud>soil': ['Wysychanie błota|Mud dries', 'Woda ucieka jako para, ziemia zostaje.|The water leaves as steam and the soil stays.'],
+  'lime>quicklime': ['Wypalanie wapna|Burning lime', 'CaCO₃ → CaO + CO₂. W żarze wapień oddaje dwutlenek węgla.|CaCO₃ → CaO + CO₂. In great heat limestone gives off carbon dioxide.'],
+  'iron>miron': ['Topnienie żelaza|Melting iron', 'Żelazo topi się w około 1540°C.|Iron melts at about 1540°C.'],
+  'miron>iron': ['Odlew|Casting', 'Płynne żelazo przyjmuje kształt formy i krzepnie.|Molten iron takes the shape of its mould and solidifies.'],
+  'alu>malu': ['Topnienie aluminium|Melting aluminium', 'Aluminium topi się w 660°C, dużo niżej niż żelazo. Dlatego puszki opłaca się przetapiać.|Aluminium melts at 660°C, far more easily than iron. That is why recycling cans pays off.'],
+  'malu>alu': ['Odlew z aluminium|Casting aluminium', 'Stygnący metal zachowuje kształt formy.|Cooling metal keeps the shape of its mould.'],
+  'wax>mwax': ['Topnienie wosku|Melting wax', 'Wosk topi się w niecałych 60°C, więc wystarczy mu ciepło płomyka.|Wax melts below 60°C, so a small flame is enough.'],
+  'mwax>wax': ['Wosk krzepnie|Wax sets', 'Tak odlewa się świece.|Candles are cast this way.'],
+  'snow>water': ['Roztopy|Thaw', 'Śnieg to w większości powietrze, więc wody jest z niego niewiele.|Snow is mostly air, so it gives little water.'],
+  'ln2>air': ['Wrzenie azotu|Boiling nitrogen', 'Azot wrze w −196°C. Pokój jest dla niego jak rozgrzany piec.|Nitrogen boils at −196°C. To it, a room is like a hot oven.']
 };
 KS.lang = 'pl';
 KS.L = s => { s = String(s == null ? '' : s); const i = s.indexOf('|'); return i < 0 ? s : KS.lang === 'en' ? s.slice(i + 1) : s.slice(0, i); };
@@ -221,7 +312,8 @@ class Sim {
   constructor(w, h, substances, reactions, seed) {
     this.w = w; this.h = h; const n = w * h;
     this.type = new Uint8Array(n); this.temp = new Float32Array(n).fill(KS.AMBIENT); this.dT = new Float32Array(n);
-    this.life = new Uint16Array(n); this.shade = new Uint8Array(n); this.stamp = new Uint8Array(n); this.why = new Uint8Array(n);
+    this.life = new Uint16Array(n); this.shade = new Uint8Array(n); this.stamp = new Uint8Array(n); this.why = new Uint16Array(n);
+    this.burn = new Uint16Array(n); this.spark = new Uint8Array(n); this.lit = []; this.vis = new Uint8Array(n); this.booms = [];
     this.tick = 0; this.s = (seed || 1234567) >>> 0; this.emitters = []; this.seen = new Map(); this.events = [];
     this.setRules(substances || KS.SUBSTANCES, reactions || KS.REACTIONS);
     for (let i = 0; i < n; i++) this.shade[i] = this.rnd() * 256;
@@ -241,9 +333,9 @@ class Sim {
     this.whyList = [null]; this.table = new Array(n * n).fill(null);
     reactions.forEach(r => {
       const a = this.idx[r.a], b = this.idx[r.b], ra = this.idx[r.to[0]], rb = this.idx[r.to[1]];
-      if (a == null || b == null || ra == null || rb == null || r.off || this.whyList.length > 190) return;
+      if (a == null || b == null || ra == null || rb == null || r.off || this.whyList.length > 600) return;
       const w = this.whyList.push({ rule: r, id: r.id }) - 1;
-      const mk = (x, y) => ({ ra: x, rb: y, p: +r.chance || 0, lo: r.tmin == null ? -1e9 : +r.tmin, hi: r.tmax == null ? 1e9 : +r.tmax, heat: +r.heat || 0, w });
+      const mk = (x, y) => ({ ra: x, rb: y, p: +r.chance || 0, lo: r.tmin == null ? -1e9 : +r.tmin, hi: r.tmax == null ? 1e9 : +r.tmax, heat: +r.heat || 0, foam: this.idx.foam ? +r.foam || 0 : 0, spark: this.idx.fire ? +r.spark || 0 : 0, gas: this.idx[r.gas] || 0, w });
       (this.table[a * n + b] = this.table[a * n + b] || []).push(mk(ra, rb));
       if (a !== b) (this.table[b * n + a] = this.table[b * n + a] || []).push(mk(rb, ra));
     });
@@ -255,23 +347,32 @@ class Sim {
     if (F != null) for (let b = 0; b < n; b++) if ((this.table[F * n + b] || []).some(r => r.rb === F)) this.fuel[b] = 1;
     substances.forEach((s, i) => ['hot', 'cold'].forEach(f => {
       const p = this[f][i]; if (!p) return;
-      if (this.whyList.length > 254) { this[f][i] = null; return; }
       const to = substances[p.to].id;
       p.w = this.whyList.push({ phase: f, from: s.id, to, t: p.t, id: s.id + '>' + to }) - 1;
     }));
+    /* palenie, zwęglanie, kruszenie, prąd */
+    const flag = f => Uint8Array.from(substances, s => s[f] ? 1 : 0), ev = (from, to) => this.whyList.push({ phase: 'own', from, to, id: from + '>' + to }) - 1, at = id => this.idx[id] == null ? 0 : this.idx[id];
+    this.burnDef = substances.map(s => s.burn ? Object.assign({}, s.burn, { out: at(s.burn.to), w: ev(s.id, 'fire') }) : null);
+    substances.forEach((s, i) => { if (s.burn) this.fuel[i] = 1; });
+    this.char = substances.map(s => s.char && at(s.char) ? { to: at(s.char), w: ev(s.id, s.char) } : null);
+    this.crush = substances.map(s => s.crush && at(s.crush) ? { to: at(s.crush), w: ev(s.id, s.crush) } : null);
+    this.emit = substances.map(s => at(s.emit)); this.warm = num('warm', NaN); this.tough = num('tough', 4); this.cond = flag('cond'); this.perm = flag('perm'); this.wet = flag('wet'); this.grows = flag('grows');
+    this.airy = Uint8Array.from(substances, s => ['air', 'oxygen', 'fire'].includes(s.id) ? 1 : 0); this.elec = at('water') && at('hydrogen') && at('oxygen') ? ev('water', 'hydrogen') : 0;
+    this.digs = Uint8Array.from(substances, s => ['soil', 'mud', 'ash'].includes(s.id) ? 1 : 0);
   }
 
-  clear() { this.type.fill(0); this.temp.fill(KS.AMBIENT); this.life.fill(0); this.why.fill(0); this.emitters = []; this.tick = 0; }
+  clear() { this.type.fill(0); this.temp.fill(KS.AMBIENT); this.life.fill(0); this.why.fill(0); this.burn.fill(0); this.spark.fill(0); this.lit = []; this.front = []; this.emitters = []; this.tick = 0; }
   initLife(i, t) { const s = this.subs[t]; this.life[i] = s.life ? s.life * (0.5 + this.rnd()) : s.energy ? s.energy * (0.7 + 0.6 * this.rnd()) : 0; }
   /* nowy piksel z własną temperaturą */
   put(i, t) {
-    const s = this.subs[t]; this.type[i] = t; this.temp[i] = s.t == null ? KS.AMBIENT : s.t; this.shade[i] = this.rnd() * 256; this.why[i] = 0; this.initLife(i, t);
+    const s = this.subs[t]; this.type[i] = t; this.temp[i] = s.t == null ? KS.AMBIENT : s.t; this.shade[i] = this.rnd() * 256; this.why[i] = 0; this.burn[i] = 0; this.initLife(i, t);
   }
   /* przemiana: temperatura zostaje, chyba że substancja ma swoją */
   turn(i, t, w) {
-    const s = this.subs[t], old = this.type[i]; this.type[i] = t; this.why[i] = w;
+    const s = this.subs[t], old = this.type[i]; this.type[i] = t; this.why[i] = w; this.burn[i] = 0;
     if (s.hold != null) this.temp[i] = s.hold;
     else if (s.id === 'steam') this.temp[i] = Math.max(112, Math.min(this.temp[i], 160));
+    else if (this.warm[t] === this.warm[t]) this.temp[i] = Math.max(this.temp[i], this.warm[t]);
     else if (t === 0) this.temp[i] = Math.min(this.temp[i], 90);
     else if (this.subs[old].id === 'fire') this.temp[i] = Math.min(this.temp[i], 120);
     if (s.life || s.energy) { if (old !== t) this.initLife(i, t); } else this.life[i] = 0;
@@ -281,9 +382,9 @@ class Sim {
     if (this.events.length < 60) this.events.push({ w, i, first: !c });
   }
   swap(i, j) {
-    const { type, temp, life, shade, why } = this; let a;
+    const { type, temp, life, shade, why, burn } = this; let a;
     a = type[i]; type[i] = type[j]; type[j] = a; a = temp[i]; temp[i] = temp[j]; temp[j] = a;
-    a = life[i]; life[i] = life[j]; life[j] = a; a = shade[i]; shade[i] = shade[j]; shade[j] = a; a = why[i]; why[i] = why[j]; why[j] = a;
+    a = life[i]; life[i] = life[j]; life[j] = a; a = shade[i]; shade[i] = shade[j]; shade[j] = a; a = why[i]; why[i] = why[j]; why[j] = a; a = burn[i]; burn[i] = burn[j]; burn[j] = a;
     this.stamp[i] = this.stamp[j] = this.mark;
   }
 
@@ -292,7 +393,7 @@ class Sim {
     for (const e of this.emitters) if (e.left > 0 && this.tick >= (e.delay || 0) && this.tick % (e.every || 1) === 0) {
       const i = e.y * w + e.x, t = this.idx[e.s]; if (t != null && this.st[type[i]] === GAS) { this.put(i, t); e.left--; }
     }
-    this.heat();
+    this.heat(); this.current();
     for (let y = h - 1; y >= 0; y--) {
       const rev = this.rnd() < 0.5;
       for (let c = 0; c < w; c++) { const x = rev ? w - 1 - c : c, i = y * w + x; if (type[i] !== 0 && stamp[i] !== this.mark) this.cell(i, x, y); }
@@ -311,21 +412,34 @@ class Sim {
 
   cell(i, x, y) {
     const { w, h, type, temp, st, life } = this, t = type[i], s = this.subs[t];
+    /* 0. ogień: materiał pali się w miejscu, a nie znika */
+    const B = this.burnDef[t];
+    if (B) {
+      if (this.burn[i]) { if (this.burning(i, x, y, t, B)) return; }
+      else if (temp[i] > B.at || (this.char[t] && temp[i] > B.at - 70)) {
+        if (B.self || this.hasAir(i, x, y)) { if (temp[i] > B.at && this.rnd() < 0.15) this.ignite(i); }
+        else if (this.char[t] && this.rnd() < 0.02) { const c = this.char[t]; this.turn(i, c.to, c.w); this.note(c.w, i); return; }
+      }
+    }
+    if (s.lamp && life[i]) life[i]--;
     /* 1. przemiany stanu skupienia */
     const hot = this.hot[t], cold = this.cold[t];
     if (hot && temp[i] > hot.t && this.rnd() < 0.1) {
       let to = hot.to; if (s.leave && this.idx[s.leave] != null && this.rnd() < 0.5) to = this.idx[s.leave];
-      this.turn(i, to, hot.w); this.note(hot.w, i); return;
+      if (s.chill) for (const j of this.near(i, x, y)) temp[j] = Math.max(-190, temp[j] - s.chill);
+      this.turn(i, to, hot.w); if (this.emit[t]) this.release(i, x, y, this.emit[t]); this.note(hot.w, i); return;
     }
     if (cold && temp[i] < cold.t && this.rnd() < 0.08) { this.turn(i, cold.to, cold.w); this.note(cold.w, i); return; }
     /* 2. czas życia */
-    if (s.life && --life[i] <= 0) { this.turn(i, s.id === 'fire' && this.rnd() < 0.3 && this.idx.smoke ? this.idx.smoke : 0, 0); return; }
+    if (s.life && --life[i] <= 0) { this.turn(i, s.dies ? this.idx[s.dies] || 0 : s.id === 'fire' && this.rnd() < 0.2 && this.idx.smoke ? this.idx.smoke : 0, 0); return; }
     /* 3. reakcja z losowym sąsiadem */
-    const d = (this.rnd() * 4) | 0, nx = x + (d === 0 ? 1 : d === 1 ? -1 : 0), ny = y + (d === 2 ? 1 : d === 3 ? -1 : 0);
+    const d = (this.rnd() * 4) | 0; let nx = x + (d === 0 ? 1 : d === 1 ? -1 : 0), ny = y + (d === 2 ? 1 : d === 3 ? -1 : 0);
+    if (st[t] === LIFE) { nx = x + ((this.rnd() * 5) | 0) - 2; ny = y + ((this.rnd() * 5) | 0) - 2; } /* zwierzę sięga dalej niż piksel */
     if (nx >= 0 && ny >= 0 && nx < w && ny < h) {
       const j = ny * w + nx, list = this.table[t * this.subs.length + type[j]];
       /* para skrapla się na zimnej powierzchni */
       if (cold && s.state === 'gas' && st[type[j]] !== GAS && temp[j] < 8 && this.rnd() < 0.3) { this.turn(i, cold.to, cold.w); temp[i] = 40; this.note(cold.w, i); return; }
+      const C = this.burnDef[type[j]]; if (C && !this.burn[j] && (this.burn[i] ? this.rnd() < C.c * 0.7 : temp[i] > 600 && st[t] !== SOLID && this.rnd() < C.c)) this.ignite(j);
       if (list) for (const r of list) {
         const T = Math.max(temp[i], temp[j]); if (T < r.lo || T > r.hi || this.rnd() >= r.p) continue;
         this.react(i, j, r); return;
@@ -340,21 +454,100 @@ class Sim {
   react(i, j, r) {
     const a = this.type[i], b = this.type[j], sa = this.subs[a], sb = this.subs[b];
     /* roślina nie zalewa wody sobą, tylko wypuszcza pęd w górę */
-    if (r.ra === a && r.rb === a && a !== b && sa.grows) { const g = this.sprout(i, a, r.w, b); if (g) { if (g === 1) this.turn(j, 0, r.w); this.note(r.w, i); } return; }
-    if (r.ra === b && r.rb === b && a !== b && sb.grows) { const g = this.sprout(j, b, r.w, a); if (g) { if (g === 1) this.turn(i, 0, r.w); this.note(r.w, j); } return; }
-    if (r.ra !== a) this.turn(i, r.ra, r.w); else { this.why[i] = r.w; if (sa.energy && r.rb !== b) this.life[i] = Math.min(3000, this.life[i] + sa.food); }
-    if (r.rb !== b) this.turn(j, r.rb, r.w); else { this.why[j] = r.w; if (sb.energy && r.ra !== a) this.life[j] = Math.min(3000, this.life[j] + sb.food); }
+    if (r.ra === a && r.rb === a && a !== b && sa.grows) { const g = this.sprout(i, a, r.w, b, j); if (g) { if (g === 1) this.turn(j, this.dry(b), r.w); this.note(r.w, i); } return; }
+    if (r.ra === b && r.rb === b && a !== b && sb.grows) { const g = this.sprout(j, b, r.w, a, i); if (g) { if (g === 1) this.turn(i, this.dry(a), r.w); this.note(r.w, j); } return; }
+    if (r.ra !== a) this.turn(i, r.ra, r.w); else { this.why[i] = r.w; if (sa.energy && r.rb !== b) this.life[i] = Math.min(60000, this.life[i] + sa.food); }
+    if (r.rb !== b) this.turn(j, r.rb, r.w); else { this.why[j] = r.w; if (sb.energy && r.ra !== a) this.life[j] = Math.min(60000, this.life[j] + sb.food); }
     if (r.heat) { this.temp[i] += r.heat; this.temp[j] += r.heat; }
+    if (r.foam && this.rnd() < r.foam) this.release(i, i % this.w, (i / this.w) | 0, this.idx.foam);
+    if (r.gas) this.release(i, i % this.w, (i / this.w) | 0, r.gas);
+    if (r.spark && this.rnd() < r.spark) this.release(i, i % this.w, (i / this.w) | 0, this.idx.fire);
     this.stamp[i] = this.stamp[j] = this.mark; this.note(r.w, i);
   }
+  dry(t) { return this.subs[t].id === 'mud' ? this.idx.soil || 0 : 0; } /* z błota korzenie zabierają tylko wodę */
+  near(i, x, y) { const o = []; if (x > 0) o.push(i - 1); if (x + 1 < this.w) o.push(i + 1); if (y > 0) o.push(i - this.w); if (y + 1 < this.h) o.push(i + this.w); return o; }
+  hasAir(i, x, y) { const { w, h, type, airy } = this; return (y > 0 && airy[type[i - w]]) || (x > 0 && airy[type[i - 1]]) || (x + 1 < w && airy[type[i + 1]]) || (y + 1 < h && airy[type[i + w]]); }
+  /* wypuszcza piksel gazu, piany albo płomienia w wolne miejsce obok */
+  release(i, x, y, t) {
+    const { w, h, type, st } = this;
+    for (let n = 0; n < 5; n++) { const X = x + ((this.rnd() * 3) | 0) - 1, Y = y - (n < 3 ? 1 : 0); if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (st[type[j]] === GAS && type[j] !== t) { this.put(j, t); this.stamp[j] = this.mark; return true; } }
+    return false;
+  }
+  ignite(i) { const B = this.burnDef[this.type[i]]; if (!B || this.burn[i]) return; this.burn[i] = Math.max(1, B.time * (0.6 + 0.8 * this.rnd())); if (this.why[i] !== B.w) this.note(B.w, i); this.why[i] = B.w; }
+  burning(i, x, y, t, B) {
+    const { w, h, type, temp, burn } = this; temp[i] += (B.T - temp[i]) * 0.15;
+    let air = B.self; const nb = this.near(i, x, y);
+    for (const j of nb) {
+      const u = type[j]; if (this.airy[u]) air = true;
+      if (!B.wet && this.wet[u] && this.rnd() < 0.2) { burn[i] = 0; temp[i] = 60; if (this.subs[u].id !== 'mud' && this.idx.steam) this.turn(j, this.idx.steam, 0); return false; }
+    }
+    if (!air) { if (this.rnd() < 0.05) burn[i] = 0; return false; } /* bez powietrza gaśnie, ale zostaje gorące */
+    if (--burn[i] <= 0) {
+      if (B.boom) { this.boom(x, y, t); return true; }
+      this.turn(i, this.rnd() < B.p ? B.out : 0, B.w); return true;
+    }
+    if (this.idx.fire && this.rnd() < B.fl) { const r = this.rnd(), X = x + (r < 0.2 ? -1 : r < 0.4 ? 1 : 0), Y = y - (r < 0.1 || (r >= 0.2 && r < 0.3) ? 0 : 1); if (X >= 0 && Y >= 0 && X < w) { const j = Y * w + X; if (type[j] === 0 || (this.airy[type[j]] && type[j] !== this.idx.fire)) { this.put(j, this.idx.fire); this.stamp[j] = this.mark; } } }
+    return false;
+  }
+  /* cały proch w pobliżu wybucha naraz: im więcej, tym mocniej */
+  boom(x, y, t) {
+    const { w, h, type } = this; let n = 0, sx = 0, sy = 0;
+    for (let b = Math.max(0, y - 7); b <= Math.min(h - 1, y + 7); b++) for (let a = Math.max(0, x - 7); a <= Math.min(w - 1, x + 7); a++) if (type[b * w + a] === t) { n++; sx += a; sy += b; this.turn(b * w + a, this.idx.smoke && this.rnd() < 0.4 ? this.idx.smoke : 0, 0); }
+    if (n) this.blast(Math.round(sx / n), Math.round(sy / n), Math.min(32, 4 + 2 * Math.sqrt(n)));
+  }
+  blast(x, y, R) {
+    const { w, h, type, temp, st, vis } = this, seen = [], fly = [], N = Math.ceil(R * 7); this.booms.push({ x, y, R }); if (this.booms.length > 20) this.booms.shift();
+    for (let k = 0; k < N; k++) {
+      const a = k / N * 6.2832, cx = Math.cos(a), cy = Math.sin(a); let E = R, last = -1;
+      for (let d = 0; d < R && E > 0; d += 0.7) {
+        const X = Math.round(x + cx * d), Y = Math.round(y + cy * d); if (X < 0 || Y < 0 || X >= w || Y >= h) break; const i = Y * w + X; if (i === last) continue; last = i;
+        const t = type[i], S = st[t]; E -= S === GAS ? 1 : S === LIQUID ? 1.3 : S === SOLID ? this.tough[t] : 1.5; if (vis[i]) continue; vis[i] = 1; seen.push(i); const e = Math.max(0, E / R);
+        if (S === GAS) { if (this.idx.fire && this.airy[t] && d < R * 0.6 && this.rnd() < 0.4) this.put(i, this.idx.fire); continue; }
+        if (S !== LIFE) temp[i] += (S === LIQUID ? 40 : 160) * e;
+        if (this.burnDef[t] && this.rnd() < 0.5) this.ignite(i);
+        if (S === SOLID) { const c = this.crush[t]; if (!c || E <= 0 || this.rnd() > 0.9) continue; this.turn(i, c.to, c.w); if (st[c.to] === SOLID) continue; this.note(c.w, i); }
+        fly.push({ i, d, cx, cy, n: 2 + this.rnd() * R * 0.9 * (0.3 + e) });
+      }
+    }
+    for (const i of seen) vis[i] = 0;
+    fly.sort((a, b) => b.d - a.d); /* najpierw to, co na zewnątrz, żeby zrobić miejsce */
+    for (const q of fly) {
+      let to = -1; const x0 = q.i % w, y0 = (q.i / w) | 0;
+      for (let k = 1; k <= q.n; k++) { const X = Math.round(x0 + q.cx * k), Y = Math.round(y0 + q.cy * k); if (X < 0 || Y < 0 || X >= w || Y >= h) break; const j = Y * w + X; if (j === q.i) continue; if (st[type[j]] !== GAS) break; to = j; }
+      if (to >= 0) this.swap(q.i, to);
+    }
+  }
+  /* prąd: co chwilę z baterii rusza impuls i biegnie po przewodnikach */
+  current() {
+    const { w, h, type, spark, cond, subs } = this, P = this.idx.battery; if (P == null) return;
+    if (this.lit.length) { const l = []; for (const i of this.lit) if (--spark[i] > 0) l.push(i); this.lit = l; }
+    if (this.tick % 14 === 1) { this.front = this.front || []; for (let i = 0; i < type.length; i++) if (type[i] === P) this.front.push(i); }
+    for (let k = 0; k < 5 && this.front && this.front.length; k++) {
+      const next = [];
+      for (const i of this.front) for (const j of this.near(i, i % w, (i / w) | 0)) {
+        const u = type[j];
+        if (!cond[u]) {
+          /* iskra z metalu zapala to, co łatwopalne */
+          if (type[i] !== P && this.st[type[i]] === SOLID && !subs[type[i]].lamp && this.burnDef[u] && this.burnDef[u].c > 0.1 && this.rnd() < 0.04) this.ignite(j);
+          continue;
+        }
+        /* gazy wydzielają się na metalu zanurzonym w wodzie */
+        if (subs[u].id === 'water' && this.elec && this.st[type[i]] === SOLID && this.rnd() < 0.07) { this.turn(j, this.rnd() < 0.667 ? this.idx.hydrogen : this.idx.oxygen, this.elec); this.note(this.elec, j); continue; }
+        if (spark[j]) continue; spark[j] = 11; this.lit.push(j); next.push(j); if (subs[u].lamp) this.life[j] = 32;
+      }
+      this.front = next;
+    }
+  }
   /* 1 – pęd wyrósł w powietrzu, 2 – wypił wodę, w którą wrósł */
-  sprout(i, t, w, drink) {
-    const W = this.w; let x = i % W, y = (i / W) | 0;
+  sprout(i, t, w, drink, from) {
+    const W = this.w; if (this.type[from + W] === drink && this.st[drink] === LIQUID && this.rnd() < 0.985) return 0; /* ze stawu pije powoli, z kałuży szybko */
+     let x = i % W, y = (i / W) | 0; if (y > 0 && this.type[i - W] === drink && this.rnd() < 0.93) return 0; /* pod wodą rośnie powoli */
     for (let n = 0; n < 60; n++) {
       const r = this.rnd(), nx = x + (r < 0.24 ? -1 : r < 0.48 ? 1 : 0), ny = y - (r < 0.12 || (r >= 0.24 && r < 0.36) ? 0 : 1);
       if (nx < 0 || ny < 0 || nx >= W) continue;
       const j = ny * W + nx, u = this.type[j];
       if (u === t) { x = nx; y = ny; continue; }
+      if (u === drink && j >= W && this.type[j - W] === drink && this.rnd() < 0.96) return 0; /* w głębokiej wodzie rośnie bardzo powoli */
       if (u === drink) { this.put(j, t); this.why[j] = w; this.stamp[j] = this.mark; return 2; }
       if (u === 0 || (this.st[u] === GAS && !this.subs[u].life && this.subs[u].id !== 'steam' && this.rnd() < 0.2)) {
         if (ny !== y && nx !== x && this.rnd() < 0.3) continue;
@@ -378,6 +571,8 @@ class Sim {
       if (this.sinks(t, type[b])) return this.swap(i, b);
       const dir = this.rnd() < 0.5 ? 1 : -1;
       for (const d of [dir, -dir]) { const nx = x + d; if (nx >= 0 && nx < w && st[type[i + d]] !== SOLID && this.sinks(t, type[b + d])) return this.swap(i, b + d); }
+      /* woda przesiąka między kamykami */
+      if (this.perm[type[b]] && this.rnd() < 0.12) return this.swap(i, b);
       /* konwekcja: cieplejsza ciecz unosi się */
       if (type[b] === t && temp[b] > temp[i] + 0.5 && this.rnd() < 0.5) { const q = temp[b]; temp[b] = temp[i]; temp[i] = q; }
     }
@@ -391,6 +586,7 @@ class Sim {
       else if (st[u] === LIQUID && den[u] !== den[t] && this.rnd() < 0.3) { best = j; break; }
       else break;
     }
+    if (best < 0 && x + dir >= 0 && x + dir < w && this.perm[type[i + dir]] && this.rnd() < 0.12) best = i + dir;
     if (best >= 0) this.swap(i, best);
   }
   gas(i, x, y, t, s) {
@@ -416,28 +612,54 @@ class Sim {
     }
     return false;
   }
+  /* dokąd zwierzę może wejść: 1 – powietrze, 2 – bezpieczna ciecz, 3 – roślina */
+  open(x, y) {
+    if (x < 0 || y < 0 || x >= this.w || y >= this.h) return 0; const j = y * this.w + x, u = this.type[j]; if (this.temp[j] > 55 || u === this.idx.fire) return 0;
+    return this.st[u] === GAS ? 1 : this.st[u] === LIQUID ? (this.wet[u] && this.subs[u].id !== 'vinegar' ? 2 : 0) : this.grows[u] ? 3 : 0;
+  }
+  /* najbliższe jedzenie w zasięgu wzroku */
+  look(x, y, t, R, V) {
+    let best = null, bd = 1e9; const n = this.subs.length;
+    for (let b = Math.max(0, y - V); b <= Math.min(this.h - 1, y + V); b++) for (let a = Math.max(0, x - R); a <= Math.min(this.w - 1, x + R); a++) if (this.eats[t * n + this.type[b * this.w + a]]) { const d = Math.abs(a - x) + Math.abs(b - y) * 1.5; if (d < bd) { bd = d; best = [a - x, b - y]; } }
+    return best;
+  }
+  crowd(x, y, R) { let n = 0; for (let b = Math.max(0, y - 3); b <= Math.min(this.h - 1, y + 3); b++) for (let a = Math.max(0, x - R); a <= Math.min(this.w - 1, x + R); a++) if (this.st[this.type[b * this.w + a]] === LIFE) n++; return n; }
+  /* najniższy bit „shade” pamięta, w którą stronę zwierzę patrzy */
   creature(i, x, y, t, s) {
-    const { w, h, type, st, life } = this;
-    if (life[i] <= 1) { this.turn(i, this.idx.soil || 0, 0); return; } life[i]--;
-    if (life[i] > s.brood) {
-      const d = this.rnd() < 0.5 ? 1 : -1;
-      if (x + d >= 0 && x + d < w && st[type[i + d]] === GAS) { const e = life[i] >> 1; this.put(i + d, t); life[i + d] = life[i] = e; }
+    const { w, h, type, st, life, shade } = this, mv = s.move || 'crawl'; if (this.temp[i] < -8) return; /* zamarznięte czeka na odwilż */
+    if (!s.hardy) {
+      if (life[i] <= 1) { this.turn(i, this.idx.soil || 0, 0); return; } life[i]--;
+      if (life[i] > s.brood && this.crowd(x, y, 9) < 4) for (const d of [1, -1]) if (this.open(x + d, y) && st[type[i + d]] !== LIFE) { const e = life[i] >> 1, liq = type[i + d]; this.put(i + d, t); life[i + d] = life[i] = e; shade[i + d] = (shade[i] ^ 1); if (st[liq] === LIQUID) this.release(i + d, x + d, y, liq); break; }
     }
-    if (y + 1 < h && st[type[i + w]] === GAS && !this.firm(x, y)) return this.swap(i, i + w);
+    const turn = () => { shade[i] ^= 1; }, go = (a, b) => this.swap(i, b * w + a), below = y + 1 < h ? type[i + w] : -1;
+    let d = shade[i] & 1 ? 1 : -1; const move = this.rnd() < s.speed, hungry = s.hardy || life[i] < s.brood * 0.85;
+    let see = null; if (move && hungry && this.rnd() < 0.2) { see = mv === 'fly' ? this.look(x, y, t, 34, 26) : mv === 'dig' ? this.look(x, y, t, 12, 8) : this.look(x, y, t, 26, mv === 'swim' ? 12 : s.climb ? 9 : 4); if (see && see[0] && Math.sign(see[0]) !== d) { turn(); d = -d; } }
+    else if (move && this.rnd() < 0.012) { turn(); d = -d; }
+
+    if (mv === 'swim') {
+      const wet = this.near(i, x, y).some(j => st[type[j]] === LIQUID && this.wet[type[j]]);
+      if (!wet) { if (below >= 0 && st[below] === GAS) return this.swap(i, i + w); life[i] = Math.max(1, life[i] - 6); if (this.rnd() < 0.06) { turn(); if (this.open(x + d, y - 1) === 1) go(x + d, y - 1); } return; }
+      if (!move) return; const dy = see ? Math.sign(see[1]) : this.rnd() < 0.3 ? (this.rnd() < 0.5 ? 1 : -1) : 0;
+      if (this.open(x + d, y + dy) > 1) return go(x + d, y + dy); if (this.open(x + d, y) > 1) return go(x + d, y); if (dy && this.open(x, y + dy) > 1) return go(x, y + dy); turn(); return;
+    }
+    if (mv === 'fly') {
+      if (st[below] === LIQUID || (y > 0 && st[type[i - w]] === LIQUID)) { if (y > 0 && st[type[i - w]] !== SOLID) this.swap(i, i - w); return; }
+      if (!move) return; let dy = see ? Math.sign(see[1]) : this.rnd() < 0.5 ? (this.rnd() < 0.5 ? 1 : -1) : 0; if (!see && y > h * 0.75) dy = -1; if (y < 5) dy = 1;
+      if (this.open(x + d, y + dy) === 1) return go(x + d, y + dy); if (this.open(x, y + dy) === 1) return go(x, y + dy); if (this.open(x + d, y) === 1) return go(x + d, y); turn(); return;
+    }
+    if (mv === 'dig') {
+      const D = (a, b) => a >= 0 && b >= 0 && a < w && b < h && this.digs[type[b * w + a]];
+      if (below >= 0 && st[below] === GAS) return this.swap(i, i + w); if (!move) return; const top = y > 0 && st[type[i - w]] === GAS, dy = see ? Math.sign(see[1]) : top ? 1 : this.rnd() < 0.35 ? (this.rnd() < 0.5 ? 1 : -1) : 0;
+      if (D(x + d, y + dy)) return go(x + d, y + dy); if (D(x, y + dy)) return go(x, y + dy); if (D(x + d, y)) return go(x + d, y); if (this.open(x + d, y) === 1) return go(x + d, y); turn(); return;
+    }
+    /* chodzące: krok w bok, najwyżej dwa piksele w górę; ślimak także po ścianie */
     if (y > 0 && st[type[i - w]] === LIQUID && this.rnd() < 0.3) return this.swap(i, i - w);
-    if (this.rnd() > s.speed) return;
-    /* rozgląda się w kilku losowych kierunkach za jedzeniem, inaczej błądzi */
-    let dx = ((this.rnd() * 3) | 0) - 1, dy = ((this.rnd() * 3) | 0) - 1;
-    for (let q = 0, hit = false; q < 3 && !hit; q++) {
-      const ax = ((this.rnd() * 3) | 0) - 1, ay = ((this.rnd() * 3) | 0) - 1; if (!ax && !ay) continue;
-      for (let n = 1; n < 14; n++) {
-        const X = x + ax * n, Y = y + ay * n; if (X < 0 || Y < 0 || X >= w || Y >= h) break; const u = type[Y * w + X];
-        if (this.eats[t * this.subs.length + u]) { dx = ax; dy = ay; hit = true; break; } if (st[u] === SOLID && !this.subs[u].grows) break;
-      }
-    }
-    const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) return;
-    const j = ny * w + nx, u = type[j];
-    if ((st[u] === LIQUID && u !== this.idx.acid && u !== this.idx.lava && this.rnd() < 0.5) || (st[u] === GAS && this.subs[u].id !== 'fire' && (ny > y || this.firm(nx, ny))) || (this.subs[u].grows && this.rnd() < 0.5)) this.swap(i, j);
+    if (below >= 0 && st[below] === GAS && !(s.climb && this.firm(x, y))) return this.swap(i, i + w);
+    if (!move) return;
+    for (let k = 1; k < 4; k++) { const X = x + d * k; if (X >= 0 && X < w && st[type[i + d * k]] === LIFE) { if (type[i + d * k] === t) turn(); return; } }
+    if (s.climb && see && see[1] < -2 && this.open(x, y - 1) && this.firm(x, y - 1)) return go(x, y - 1);
+    if (this.open(x + d, y)) return go(x + d, y); if (this.open(x, y - 1)) { if (this.open(x + d, y - 1)) return go(x + d, y - 1); if (this.open(x, y - 2) && this.open(x + d, y - 2)) return go(x + d, y - 2); if (s.climb && this.rnd() < 0.7) return go(x, y - 1); }
+    turn();
   }
 
   /* ---- malowanie i pomiary ---- */
@@ -449,11 +671,25 @@ class Sim {
       if (n >= max) return n;
       if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > R2) continue;
       if (o.allow && !o.allow.some(a => x >= a[0] && y >= a[1] && x < a[0] + a[2] && y < a[1] + a[3])) continue;
-      const i = y * w + x, u = type[i]; if (u === t || (o.soft && st[u] !== GAS)) continue;
-      if (fill < 1 && this.rnd() > fill) continue;
+      const i = y * w + x, u = type[i]; if (u === t) continue;
+      /* pędzel niczego nie ściera: ogień i lawa ogrzewają przeszkodę, a ciecz ustępuje miejsca */
+      if ((o.soft || o.push) && st[u] !== GAS) {
+        const s = this.subs[t], B = this.burnDef[u];
+        if (s.t > 300) { if (B && !this.burn[i] && this.rnd() < 0.3) this.ignite(i); if (o.push && st[u] !== LIFE) this.temp[i] = Math.max(this.temp[i], Math.min(s.t * 0.6, this.temp[i] + 40)); }
+        if ((!o.push && st[t] !== SOLID) || st[u] !== LIQUID || st[t] === GAS || (st[t] === LIQUID && this.rnd() > 0.3)) continue;
+        const k = this.surface(x, y); if (k < 0) continue;
+        if (fill < 1 && this.rnd() > fill) continue; this.swap(i, k); this.put(i, t); n++; continue;
+      }
+      if (fill < 1 && this.rnd() > fill) continue; if (st[t] === LIFE && this.crowd(x, y, 5)) continue;
       this.put(i, t); n++;
     }
     return n;
+  }
+  /* najbliższe wolne miejsce nad lustrem cieczy: tam trafia to, co wyparł nowy piksel */
+  surface(x, y) {
+    const { w, type, st } = this;
+    for (let d = 0; d < 80; d++) for (const X of d ? [x - d, x + d] : [x]) { if (X < 0 || X >= w || st[type[y * w + X]] !== LIQUID) continue; for (let q = y - 1; q >= 0; q--) { const S = st[type[q * w + X]]; if (S === GAS) return q * w + X; if (S !== LIQUID) break; } }
+    return -1;
   }
   rect(id, x, y, w, h) { const t = this.idx[id]; for (let b = y; b < y + h; b++) for (let a = x; a < x + w; a++) if (a >= 0 && b >= 0 && a < this.w && b < this.h) this.put(b * this.w + a, t); }
   line(id, x0, y0, x1, y1, th) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) this.rect(id, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), th || 2, th || 2); }
@@ -477,12 +713,13 @@ class Sim {
     for (let y = z[1]; y < z[1] + z[3]; y++) for (let x = z[0]; x < z[0] + z[2]; x++) { const i = y * w + x; if (type[i] === t) { n++; sy += y; sT += temp[i]; } }
     return { n, y: n ? sy / n : 0, t: n ? sT / n : KS.AMBIENT };
   }
-  save() { return { type: this.type.slice(), temp: this.temp.slice(), life: this.life.slice(), shade: this.shade.slice(), tick: this.tick, em: KS.clone(this.emitters) }; }
-  load(s) { this.type.set(s.type); this.temp.set(s.temp); this.life.set(s.life); this.shade.set(s.shade); this.why.fill(0); this.tick = s.tick; this.emitters = KS.clone(s.em); }
+  save() { return { type: this.type.slice(), temp: this.temp.slice(), life: this.life.slice(), shade: this.shade.slice(), burn: this.burn.slice(), tick: this.tick, em: KS.clone(this.emitters) }; }
+  load(s) { this.type.set(s.type); this.temp.set(s.temp); this.life.set(s.life); this.shade.set(s.shade); this.why.fill(0); this.burn.set(s.burn); this.spark.fill(0); this.lit = []; this.front = []; this.tick = s.tick; this.emitters = KS.clone(s.em); }
 }
 KS.Sim = Sim; KS.ST = { SOLID, POWDER, LIQUID, GAS, LIFE };
 
 /* ---- Kapibara: postać na tablicy, 15×11 pikseli ---- */
+const DANGER = new Set(['fire', 'lava', 'acid', 'miron', 'malu', 'mglass', 'ln2']);
 class Capy {
   constructor(x, y) { this.x = x; this.y = y; this.w = 15; this.h = 11; this.dir = 1; this.mood = 'ok'; this.moodT = 0; this.t = 0; this.walk = 0; this.bath = 0; this.idle = 0; }
   scan(sim, x0, y0, w, h) {
@@ -490,7 +727,7 @@ class Capy {
     for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
       o.n++; if (x < 0 || x >= sim.w || y >= sim.h) { o.solid++; continue; } if (y < 0) continue;
       const i = y * sim.w + x, t = sim.type[i], S = sim.st[t], id = sim.subs[t].id;
-      if (id === 'fire' || id === 'lava' || id === 'acid') o.danger++;
+      if (DANGER.has(id) || sim.burn[i]) o.danger++;
       if (id === 'plant') o.plant++; else if (S === SOLID || S === POWDER) o.solid++;
       if (S === LIQUID) { o.liquid++; if (id === 'water' || id === 'brine') { o.water++; o.temp += sim.temp[i]; } }
     }
@@ -539,7 +776,7 @@ KS.Capy = Capy;
 'use strict';
 const KS = root.KS;
 KS.CHAPTERS = [
-  ['Ciecze i gęstość|Liquids and density', 'water'], ['Ogień i ciepło|Fire and heat', 'fire'], ['Reakcje chemiczne|Chemical reactions', 'acid'], ['Życie|Life', 'plant'], ['Zagadki|Riddles', 'hydrogen']
+  ['Ciecze i gęstość|Liquids and density', 'water'], ['Ogień i ciepło|Fire and heat', 'fire'], ['Reakcje chemiczne|Chemical reactions', 'acid'], ['Życie|Life', 'plant'], ['Prąd i wybuchy|Current and explosions', 'copper'], ['Zagadki|Riddles', 'hydrogen']
 ];
 /* próbka X zachowuje się jak znana substancja, ale wygląda inaczej */
 const disguise = (id, as, name) => ({
@@ -582,7 +819,7 @@ KS.LEVELS = [
 { id: 'spring', ch: 1, title: 'Przyjdź, wiosno|Come, spring', jars: ['lava', 'salt'], budget: [120, 50, 26],
   goal: 'Stop lód, żeby woda spłynęła do nasion i wyrosła roślina.|Melt the ice so that water runs down to the seeds and a plant grows.',
   build: [['rect', 'soil', 0, 90, 160, 10], ['rect', 'cooler', 60, 52, 40, 2], ['rect', 'ice', 60, 34, 40, 18], ['rect', 'cooler', 62, 43, 36, 1], ['rect', 'seed', 40, 88, 18, 2], ['rect', 'seed', 102, 88, 18, 2]],
-  allow: [[50, 4, 60, 48]], goals: [{ s: 'plant', min: 110 }], hold: 30,
+  allow: [[50, 4, 60, 48]], goals: [{ s: 'plant', min: 85 }], hold: 30,
   hints: ['Kropla lawy ma 1200°C. Nie trzeba jej dużo.|A drop of lava is at 1200°C. You do not need much.', 'Sól też topi lód, ale solanka nie podleje nasion.|Salt melts ice too, but brine will not water the seeds.'],
   lesson: 'Topnienie to przemiana fizyczna: woda pozostaje wodą, zmienia się tylko jej stan skupienia. Energia z lawy rozbija kryształ lodu.|Melting is a physical change: water stays water and only its state changes. Energy from the lava breaks up the ice crystal.' },
 { id: 'still', ch: 1, title: 'Słodka woda z morza|Fresh water from the sea', jars: ['heater'], budget: [120, 60, 30],
@@ -597,6 +834,18 @@ KS.LEVELS = [
   goals: [{ s: 'glass', min: 45 }, { s: 'wood', min: 300 }], fail: [{ s: 'wood', min: 260 }], hold: 30,
   hints: ['Szkło powstaje tylko tam, gdzie lawa dotyka piasku.|Glass forms only where lava touches sand.', 'Rozprowadź lawę cienko po całej powierzchni małym pędzlem.|Spread the lava thinly over the whole surface with a small brush.'],
   lesson: 'Szkło to głównie stopiony piasek kwarcowy. W hucie dodaje się sodę, żeby topił się w niższej temperaturze.|Glass is mostly molten quartz sand. Glassworks add soda so that it melts at a lower temperature.' },
+{ id: 'kiln', ch: 1, title: 'Węglarz|The charcoal burner', jars: ['heater'], budget: [160, 90, 60],
+  goal: 'Zamień drewno w węgiel, ale go nie spal.|Turn wood into charcoal without burning it.',
+  build: [['rect', 'iron', 50, 55, 60, 3], ['cup', 'iron', 50, 58, 60, 13, 3], ['rect', 'wood', 53, 58, 54, 10], ['rect', 'brick', 46, 71, 4, 29], ['rect', 'brick', 110, 71, 4, 29]],
+  allow: [[50, 71, 60, 14]], goals: [{ s: 'charcoal', min: 130 }], hold: 30,
+  hints: ['W zamkniętej skrzyni nie ma powietrza, więc drewno nie zapłonie.|There is no air in the closed box, so the wood cannot catch fire.', 'Żelazo świetnie przewodzi ciepło. Przyłóż grzałkę do dna skrzyni.|Iron conducts heat very well. Put the heater against the bottom of the box.'],
+  lesson: 'Drewno ogrzane bez powietrza oddaje gazy i zostaje prawie czysty węgiel. Dawni węglarze robili to w kopcach przykrytych ziemią.|Wood heated without air gives off gases and leaves almost pure carbon. Charcoal burners did this in mounds covered with earth.' },
+{ id: 'foundry', ch: 1, title: 'Odlewnia|The foundry', jars: ['lava'], budget: [400, 200, 130],
+  goal: 'Przetop złom aluminiowy tak, żeby spłynął do formy.|Melt the aluminium scrap so that it runs into the mould.',
+  build: [['line', 'brick', 40, 52, 88, 68, 3], ['rect', 'brick', 38, 34, 3, 20], ['rect', 'alu', 44, 46, 10, 8], ['rect', 'alu', 58, 50, 8, 8], ['cup', 'brick', 86, 78, 36, 18, 3]],
+  allow: [[38, 4, 52, 54]], goals: [{ s: 'alu', z: [89, 70, 30, 25], min: 45 }], hold: 30,
+  hints: ['Aluminium topi się w 660°C, lawa ma 1200°C.|Aluminium melts at 660°C and lava is at 1200°C.', 'Polej lawą każdy kawałek złomu z góry. Reszta spłynie sama.|Pour lava over each piece of scrap. The rest will flow by itself.'],
+  lesson: 'Aluminium topi się łatwo, dlatego recykling puszek zużywa około 95% mniej energii niż produkcja nowego metalu z rudy.|Aluminium melts easily, so recycling cans uses about 95% less energy than making new metal from ore.' },
 /* ---------------- 3. Chemia ---------------- */
 { id: 'gate', ch: 2, title: 'Uwolnij kapibarę|Free the capybara', jars: ['acid', 'base'], budget: [200, 95, 65], capy: [24, 84],
   goal: 'Rozpuść żelazną bramę i wypuść kapibarę na trawę.|Dissolve the iron gate and let the capybara out to the grass.',
@@ -622,6 +871,22 @@ KS.LEVELS = [
   allow: [[48, 23, 64, 73]], goals: [{ s: 'water', z: [48, 60, 64, 36], min: 45 }], hold: 30,
   hints: ['Wodór zbiera się pod samym sufitem.|Hydrogen gathers right under the ceiling.', 'Najpierw wpuść sporo wodoru, dopiero potem jedną iskrę.|Let in plenty of hydrogen first, then add a single spark.'],
   lesson: 'Nazwa „wodór” znaczy „rodzący wodę”. Spalanie wodoru daje tylko wodę, dlatego mówi się o nim jak o czystym paliwie.|“Hydrogen” means “water-maker”. Burning it gives nothing but water, which is why it is called a clean fuel.' },
+{ id: 'volcano', ch: 2, title: 'Kuchenny wulkan|Kitchen volcano', jars: ['soda', 'vinegar'], budget: [700, 420, 300],
+  goal: 'Wypełnij naczynie dwutlenkiem węgla.|Fill the vessel with carbon dioxide.',
+  build: [['cup', 'glass', 54, 44, 52, 52]], allow: [[56, 4, 48, 90]], goals: [{ s: 'co2', z: [56, 40, 48, 54], min: 90 }], hold: 20,
+  hints: ['Wsyp sodę na dno, a potem zalej ją octem.|Put soda on the bottom, then pour vinegar on it.', 'Jeden piksel sody reaguje z jednym pikselem octu. Równe porcje to najmniej odpadów.|One pixel of soda reacts with one pixel of vinegar. Equal amounts waste the least.'],
+  lesson: 'Ocet i soda dają CO₂, wodę i octan sodu. CO₂ jest cięższy od powietrza, więc można go przelewać jak wodę i zgasić nim świeczkę.|Vinegar and soda give CO₂, water and sodium acetate. CO₂ is heavier than air, so you can pour it like water and put out a candle with it.' },
+{ id: 'smelter', ch: 2, title: 'Dymarka|The bloomery', jars: ['charcoal', 'fire', 'oxygen'], budget: [400, 120, 40],
+  goal: 'Odzyskaj żelazo z rdzy.|Win iron back from rust.',
+  build: [['cup', 'brick', 58, 56, 44, 42, 4]].concat(Array.from({ length: 18 }, (_, i) => ['rect', i % 2 ? 'charcoal' : 'rust', 62, 93 - i, 36, 1])), allow: [[62, 30, 36, 64]], goals: [{ s: 'iron', min: 110 }], hold: 30,
+  hints: ['Węgiel odbiera rdzy tlen, ale dopiero w żarze.|Charcoal takes oxygen from rust, but only when very hot.', 'Podpal węgiel od góry. Dalej żar schodzi w dół sam.|Light the charcoal from above. The glow then works its way down.'],
+  lesson: 'To redukcja: węgiel zabiera tlen, a zostaje metal. Tak wytapia się żelazo od trzech tysięcy lat, dziś w wielkich piecach.|This is reduction: carbon takes the oxygen away and the metal remains. Iron has been made like this for three thousand years, today in blast furnaces.' },
+{ id: 'bridge', ch: 2, title: 'Most dla kapibary|A bridge for the capybara', jars: ['cement', 'sand'], budget: [560, 330, 240], capy: [14, 56],
+  goal: 'Zbuduj w rowie przejście dla kapibary.|Build a crossing for the capybara in the ditch.',
+  build: [['rect', 'rock', 0, 70, 64, 30], ['rect', 'rock', 94, 70, 66, 30], ['rect', 'rock', 64, 92, 30, 8], ['rect', 'water', 64, 78, 30, 14], ['rect', 'plant', 120, 67, 36, 3]],
+  allow: [[64, 4, 30, 88]], goals: [{ capyIn: [104, 40, 56, 40] }], hold: 10,
+  hints: ['Cement twardnieje w wodzie, a nie na powietrzu.|Cement hardens in water, not in air.', 'Beton zajmuje też miejsce wody, którą związał. Wystarczy mniej cementu, niż się wydaje.|Concrete also takes up the space of the water it binds, so you need less cement than you think.'],
+  lesson: 'Cement reaguje z wodą i tworzy splecione kryształki. Już Rzymianie budowali z betonu porty, które stoją w morzu do dziś.|Cement reacts with water and forms interlocking crystals. The Romans built concrete harbours that still stand in the sea.' },
 /* ---------------- 4. Życie ---------------- */
 { id: 'garden', ch: 3, title: 'Ogródek na parapecie|Window garden', jars: ['seed', 'water'], budget: [600, 330, 240],
   goal: 'Wyhoduj bujną roślinę.|Grow a lush plant.',
@@ -647,20 +912,51 @@ KS.LEVELS = [
   allow: [[50, 4, 60, 88]], goals: [{ bath: 240 }], hold: 1,
   hints: ['Włącz termowizję i wrzucaj lawę po kropelce, z dala od kapibary.|Turn on thermal view and add lava drop by drop, away from the capybara.', 'Poczekaj, aż ciepło się rozejdzie. Za gorąco? Dorzuć lodu.|Wait for the heat to spread. Too hot? Add ice.'],
   lesson: 'Ciepło płynie od cieplejszego do zimniejszego, aż temperatury się wyrównają. Kapibary naprawdę kąpią się w gorących źródłach, na przykład w japońskich ogrodach zoologicznych.|Heat flows from hot to cold until temperatures even out. Capybaras really do bathe in hot springs, for example in Japanese zoos.' },
-/* ---------------- 5. Zagadki ---------------- */
-Object.assign({ id: 'samplex', ch: 4, title: 'Próbka X|Sample X', jars: ['x', 'water', 'ice', 'fire', 'acid'], budget: [9999, 9999, 9999],
+{ id: 'recyclers', ch: 3, title: 'Leśni sprzątacze|Forest recyclers', jars: ['mushroom'], budget: [60, 26, 14],
+  goal: 'Zamień powalony pień w żyzną ziemię.|Turn the fallen trunk into fertile soil.',
+  build: [['rect', 'soil', 0, 90, 160, 10], ['rect', 'wood', 40, 84, 80, 6], ['rect', 'plant', 4, 87, 26, 3], ['rect', 'plant', 130, 87, 26, 3]],
+  goals: [{ s: 'wood', max: 190 }], hold: 10,
+  hints: ['Grzybnia rośnie tylko tam, gdzie dotyka drewna.|The fungus only grows where it touches wood.', 'Kilka grzybów w różnych miejscach działa szybciej niż jedna kępa.|A few mushrooms in different places work faster than one clump.'],
+  lesson: 'Bez grzybów i bakterii las utonąłby w martwym drewnie. Destruenci oddają składniki mineralne glebie, a korzystają z nich nowe rośliny.|Without fungi and bacteria forests would drown in dead wood. Decomposers return minerals to the soil for new plants to use.' },
+/* ---------------- 5. Prąd i wybuchy ---------------- */
+{ id: 'circuit', ch: 4, title: 'Niech się świeci|Let there be light', jars: ['copper'], budget: [400, 170, 100],
+  goal: 'Doprowadź prąd z baterii do żarówki.|Bring current from the battery to the bulb.',
+  build: [['rect', 'wood', 0, 92, 160, 8], ['rect', 'battery', 12, 80, 8, 12], ['cup', 'glass', 46, 76, 62, 16], ['rect', 'brine', 48, 80, 58, 10], ['rect', 'wood', 134, 62, 16, 30], ['rect', 'lamp', 139, 54, 6, 8]],
+  goals: [{ lit: 30 }], hold: 60,
+  hints: ['Miedź przewodzi prąd, szkło i drewno nie.|Copper conducts current. Glass and wood do not.', 'Słona woda też przewodzi. Zanurz w niej oba końce drutu i oszczędź miedź.|Salt water conducts too. Dip both wire ends in it and save copper.'],
+  lesson: 'W metalu płyną elektrony, w solance jony soli. Prawdziwy obwód musi być zamknięty, tutaj dla uproszczenia wystarczy jeden przewód.|Electrons flow in metal and salt ions flow in brine. A real circuit must be closed. Here, for simplicity, one wire is enough.' },
+{ id: 'split', ch: 4, title: 'Rozbij wodę|Split the water', jars: ['copper', 'brine'], budget: [260, 110, 60],
+  goal: 'Zbierz pod pokrywą wodór z wody.|Collect hydrogen from water under the lid.',
+  build: [['rect', 'glass', 46, 36, 68, 2], ['cup', 'glass', 46, 38, 68, 58], ['rect', 'water', 48, 62, 64, 32], ['rect', 'battery', 76, 38, 8, 4]],
+  allow: [[48, 38, 64, 56]], goals: [{ s: 'hydrogen', min: 90 }], hold: 20,
+  hints: ['Opuść miedziany drut z baterii do wody.|Run a copper wire from the battery down into the water.', 'Bąbelki powstają na powierzchni metalu. Im dłuższy drut w wodzie, tym ich więcej.|Bubbles form on the metal surface. The longer the wire in the water, the more of them.'],
+  lesson: 'Elektroliza to odwrotność spalania wodoru: energia prądu rozdziela wodę. Tak magazynuje się nadwyżki energii ze słońca i wiatru.|Electrolysis is the reverse of burning hydrogen: electrical energy splits water. It is used to store surplus solar and wind energy.' },
+{ id: 'rail', ch: 4, title: 'Spawacz torów|The rail welder', jars: ['thermite', 'fire'], budget: [320, 170, 122],
+  goal: 'Połącz szyny. Szczelinę ma wypełnić żelazo.|Join the rails. Iron must fill the gap.',
+  build: [['rect', 'gravel', 0, 70, 160, 30], ['rect', 'iron', 0, 62, 70, 5], ['rect', 'iron', 88, 62, 72, 5], ['rect', 'brick', 64, 67, 30, 3], ['rect', 'wood', 14, 67, 12, 3], ['rect', 'wood', 40, 67, 12, 3], ['rect', 'wood', 104, 67, 12, 3], ['rect', 'wood', 132, 67, 12, 3]],
+  allow: [[60, 4, 38, 63]], goals: [{ s: 'iron', z: [70, 62, 18, 5], min: 72 }], hold: 40,
+  hints: ['Najpierw nasyp termit w szczelinę, potem go podpal.|First pour thermite into the gap, then light it.', 'Z jednego piksela termitu robi się jeden piksel żelaza.|One pixel of thermite gives one pixel of iron.'],
+  lesson: 'Termit to rdza z pyłem glinu. Glin odbiera tlen i zostaje płynne żelazo. Kolejarze naprawdę tak spawają szyny.|Thermite is rust mixed with aluminium powder. Aluminium takes the oxygen and molten iron remains. Railway workers really do weld rails this way.' },
+{ id: 'quarry', ch: 4, title: 'Przebij skałę|Break the rock', jars: ['gunpowder', 'fire'], budget: [260, 130, 80],
+  goal: 'Wysadź ścianę, żeby woda dopłynęła do nasion i wyrosły rośliny.|Blow up the wall so that water reaches the seeds and plants grow.',
+  build: [['rect', 'rock', 0, 90, 160, 10], ['rect', 'rock', 74, 50, 5, 40], ['rect', 'water', 0, 58, 74, 32], ['rect', 'soil', 100, 86, 60, 4], ['rect', 'seed', 112, 84, 30, 2]],
+  allow: [[79, 10, 60, 80]], goals: [{ s: 'plant', min: 80 }], hold: 30,
+  hints: ['Siła wybuchu rośnie z ilością prochu w jednym miejscu.|The blast grows with the amount of gunpowder in one spot.', 'Usyp kopczyk przy samej ścianie i dopiero potem dorzuć iskrę.|Build a heap right against the wall and only then add a spark.'],
+  lesson: 'Wybuch to bardzo szybkie spalanie: gorące gazy rozprężają się i rozpychają skałę. W kamieniołomach robią to wyłącznie uprawnieni strzałowi.|An explosion is very fast burning: hot gases expand and push the rock apart. In quarries only licensed blasters do this.' },
+/* ---------------- 6. Zagadki ---------------- */
+Object.assign({ id: 'samplex', ch: 5, title: 'Próbka X|Sample X', jars: ['x', 'water', 'ice', 'fire', 'acid'], budget: [9999, 9999, 9999],
   goal: 'Zbadaj nieznany proszek i odpowiedz, czym jest.|Investigate the unknown powder and say what it is.',
   build: [['cup', 'glass', 14, 66, 38, 32], ['cup', 'glass', 61, 66, 38, 32], ['cup', 'glass', 108, 66, 38, 32]],
   quiz: { q: 'Czym jest próbka X?|What is sample X?', a: ['Piasek|Sand', 'Sól|Salt', 'Popiół|Ash', 'Nasiona|Seeds'], ok: 1 },
   hints: ['Wrzuć próbkę do wody i najedź na to, co powstało.|Drop the sample into water and hover over what forms.', 'Sprawdź też, co robi z lodem.|Check what it does to ice as well.'],
   lesson: 'Nie trzeba próbować smaku. Substancję poznaje się po właściwościach: rozpuszczalności, gęstości, reakcjach.|There is no need to taste it. Substances are identified by their properties: solubility, density and reactions.' }, disguise('x', 'salt', 'Próbka X|Sample X')),
-Object.assign({ id: 'sampley', ch: 4, title: 'Próbka Y|Sample Y', jars: ['y', 'fire', 'wood', 'water', 'plant'], budget: [9999, 9999, 9999],
+Object.assign({ id: 'sampley', ch: 5, title: 'Próbka Y|Sample Y', jars: ['y', 'fire', 'wood', 'water', 'plant'], budget: [9999, 9999, 9999],
   goal: 'W zbiorniku jest nieznany gaz. Dowiedz się, jaki.|The tank holds an unknown gas. Find out which one.',
   build: [['cup', 'glass', 30, 62, 44, 36], ['rect', 'y', 32, 78, 40, 18], ['cup', 'glass', 88, 62, 44, 36]],
   quiz: { q: 'Jaki to gaz?|Which gas is it?', a: ['Wodór|Hydrogen', 'Tlen|Oxygen', 'CO₂|CO₂', 'Para wodna|Steam'], ok: 2 },
   hints: ['Wypuść trochę gazu nad zbiornikiem. Unosi się czy opada?|Release some gas above the tank. Does it rise or sink?', 'Włóż do zbiornika ogień i porównaj z drugim naczyniem.|Put fire in the tank and compare it with the other vessel.'],
   lesson: 'Tak samo bada się gazy w szkole: płonące łuczywo w wodorze daje trzask, w tlenie rozbłyska, a w CO₂ gaśnie.|Gases are tested like this at school: a burning splint pops in hydrogen, flares up in oxygen and goes out in CO₂.' }, disguise('y', 'co2', 'Próbka Y|Sample Y')),
-{ id: 'alchemy', ch: 4, title: 'Złoto kapibary|Capybara gold', jars: ['kapiryt', 'bulgot', 'mruk', 'fire', 'water'], budget: [900, 420, 220],
+{ id: 'alchemy', ch: 5, title: 'Złoto kapibary|Capybara gold', jars: ['kapiryt', 'bulgot', 'mruk', 'fire', 'water'], budget: [900, 420, 220],
   goal: 'Na planecie Kapi działają inne reguły. Odkryj, jak zrobić złoto.|Planet Capy has its own rules. Discover how to make gold.',
   build: [['cup', 'glass', 26, 60, 48, 38], ['cup', 'glass', 86, 60, 48, 38]], goals: [{ s: 'gold', min: 50 }], hold: 20,
   subs: [
@@ -691,6 +987,7 @@ KS.goalState = (g, sim, capy) => {
     const m = g.order.map(id => sim.mean(id, g.z)), each = m.map((a, i) => a.n >= g.each && (!i || a.y > m[i - 1].y));
     return { ok: each.every(Boolean), each, n: m.map(a => a.n), kind: 'order', part: m.reduce((a, b) => a + Math.min(1, b.n / g.each), 0) / m.length };
   }
+  if (g.lit) { const t = sim.idx.lamp; let v = 0; for (let i = 0; i < sim.type.length; i++) if (sim.type[i] === t && sim.life[i]) v++; return { ok: v >= g.lit, val: v, part: Math.min(1, v / g.lit), kind: 'lit' }; }
   const v = sim.idx[g.s] == null ? 0 : sim.counts(g.z)[sim.idx[g.s]], ok = (g.min == null || v >= g.min) && (g.max == null || v <= g.max);
   return { ok, val: v, kind: 'count', part: g.min ? Math.min(1, v / g.min) : ok ? 1 : 0 };
 };
@@ -716,10 +1013,11 @@ KS.heatColor = t => {
 
 /* rysuje planszę do ImageData (1 piksel = 1 komórka) */
 KS.paintPixels = (sim, img, thermal, still) => {
-  const d = img.data, { w, h, type, temp, shade, life, st, tick } = sim, pal = sim.pal && sim.palFor === sim.subs ? sim.pal : (sim.palFor = sim.subs, sim.pal = sim.subs.map(s => rgb(s.color)));
-  const id = sim.idx, FIRE = id.fire, LAVA = id.lava, PLANT = id.plant, GLASS = id.glass, T = still ? 0 : tick, air = pal[0];
+  const d = img.data, { w, h, type, temp, shade, life, st, tick, burn, spark } = sim, pal = sim.pal && sim.palFor === sim.subs ? sim.pal : (sim.palFor = sim.subs, sim.pal = sim.subs.map(s => rgb(s.color)));
+  const id = sim.idx, FIRE = id.fire, LAVA = id.lava, PLANT = id.plant, GLASS = id.glass, LAMP = id.lamp, BAT = id.battery, SHROOM = id.mushroom, MG = id.mglass, MI = id.miron, MA = id.malu, COAL = id.charcoal, T = still ? 0 : tick, air = pal[0];
   for (let i = 0, o = 0; i < type.length; i++, o += 4) {
-    const t = type[i], sh = shade[i]; let r, g, b;
+    let t = type[i]; const sh = shade[i]; let r, g, b;
+    if (st[t] === LIFE && !thermal) { const a = i % w ? type[i - 1] : 0, c = i % w < w - 1 ? type[i + 1] : 0, u = i >= w ? type[i - w] : 0; t = st[a] !== LIFE ? a : st[c] !== LIFE ? c : st[u] !== LIFE ? u : 0; } /* zwierzę rysujemy osobno, tu widać jego tło */
     if (thermal) { [r, g, b] = KS.heatColor(temp[i]); if (t === 0) { r *= 0.62; g *= 0.62; b *= 0.62; } }
     else if (t === 0) { const q = (sh & 7) * 0.6, hot = Math.min(40, Math.max(0, temp[i] - 30) * 0.4); r = air[0] + q + hot; g = air[1] + q + hot * 0.3; b = air[2] + q; }
     else {
@@ -733,9 +1031,15 @@ KS.paintPixels = (sim, img, thermal, still) => {
         if (up !== t && (S !== LIQUID || st[up] !== LIQUID)) m += S === LIQUID ? 0.22 : S === SOLID ? 0.16 : 0.05;
         else if (S === SOLID && i + w < type.length && type[i + w] !== t) m -= 0.16;
         if (S === LIQUID && !still && ((sh + (T >> 1)) & 127) === 0) m += 0.25;
-        if (S === LIFE) m = 1 + 0.12 * Math.sin((T + sh) / 9);
         r = c[0] * m; g = c[1] * m; b = c[2] * m;
-        if (temp[i] > 250 && S !== LIQUID) { const f = Math.min(1, (temp[i] - 250) / 700); r += (255 - r) * f; g += (110 - g) * f * 0.8; b *= 1 - f * 0.7; } /* rozżarzone */
+        if (t === MG || t === MI || t === MA) { const f = 0.88 + 0.12 * Math.sin((sh + T) / 18); r = c[0] * f + 12; g = c[1] * f; b = c[2] * f; }
+        else if (t === SHROOM && up === t) { r = 240 * m; g = 226 * m; b = 200 * m; } else if (t === SHROOM && (sh & 3) === 0) { r = 255; g = 245; b = 235; }
+        else if (t === PLANT && st[up] === GAS && sh % 23 === 0) { const q = (sh / 23 | 0) % 3; r = [255, 255, 236][q]; g = [143, 214, 240][q]; b = [184, 84, 255][q]; } /* kwiaty */
+        else if (t === LAMP && life[i]) { r = 255; g = 236 + (sh & 15); b = 150; }
+        else if (t === BAT && ((i % w) >> 1 & 1)) { r *= 0.62; g *= 0.62; b *= 0.62; }
+        if (spark && spark[i] > 6) { r += (255 - r) * 0.65; g += (245 - g) * 0.65; b += (140 - b) * 0.5; } /* impuls prądu */
+        if (burn && burn[i]) { const f = 0.55 + 0.45 * Math.sin((T * 2 + sh * 3) / 14); r = r * 0.35 + 165 * (0.75 + 0.25 * f) * (t === COAL ? 1.35 : 1.2); g = g * 0.35 + 75 * f + 12; b = b * 0.3 + 8; }
+        else if (temp[i] > 250 && S !== LIQUID) { const f = Math.min(1, (temp[i] - 250) / 700); r += (255 - r) * f; g += (110 - g) * f * 0.8; b *= 1 - f * 0.7; } /* rozżarzone */
       }
     }
     d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = 255;
@@ -752,11 +1056,37 @@ KS.drawCapy = (ctx, x, y, s, dir, frame, mood) => {
   if (mood === 'bliss') { px('e', 9, 2); ['.oO', 'ooo'].forEach((r, b) => [...r].forEach((c, a) => c !== '.' && px(c, 10 + a - 0, b - 2))); px('g', 10, -2); }
 };
 
+/* zwierzęta: piksel prowadzi, a wokół niego rysujemy całą postać (stoi na dolnym rzędzie) */
+const ART = {
+  snail: { c: { s: '#c9783f', d: '#8f4d27', l: '#eeb072', b: '#f0d3a6', k: '#3a2418' }, f: [['......k.k', '..sss.b.b', '.slsds.bb', '.sdlss.bb', '.bsssbbbb', 'bbbbbbbb.'], ['.......kk', '..sss..bb', '.slsds.bb', '.sdlss.bb', '..sssbbbb', '.bbbbbbb.']] },
+  hedgehog: { c: { d: '#5f4532', s: '#967451', l: '#c9a67c', f: '#ecc9a0', k: '#21150f' }, f: [['..d.d.d.....', '.dsdsdsd....', 'dsdldldsdf..', 'sdldsdldfkf.', 'dsdldsdsffffk', '.ffffffffff.', '..ff...ff...'], ['..d.d.d.....', '.dsdsdsd....', 'dsdldldsdf..', 'sdldsdldfkf.', 'dsdldsdsffffk', '.ffffffffff.', '...ff.ff....']] },
+  fish: { mid: 1, c: { o: '#ff9b4a', d: '#e06a25', l: '#ffd29a', k: '#23140c' }, f: [['d..ooo..', 'ddoooook', '.dolllo.', 'dd.ooo..'], ['...ooo..', 'ddoooook', 'ddolllo.', 'd..ooo..']] },
+  worm: { mid: 1, c: { p: '#f09a9a', d: '#c96a70' }, f: [['.pp...', 'p..pdp'], ['......', 'ppdppp'], ['...pp.', 'pdp..p']] },
+  bee: { mid: 1, c: { y: '#ffcf2e', k: '#2b2118', w: '#e8f6ff' }, f: [['.ww..', 'ykyky', '.yky.'], ['.....', 'wwkyy', '.yky.']] }
+};
+const artOf = s => ART[s.id] || (s.state === 'life' ? { c: { a: s.color, k: '#1d1410' }, f: [['.aaa.', 'aaaka', '.aaa.']] } : null);
+KS.drawArt = (x, a, X, Y, s, dir, fr) => { const rows = a.f[fr % a.f.length], W = Math.max(...rows.map(r => r.length)); rows.forEach((r, b) => { for (let q = 0; q < r.length; q++) if (r[q] !== '.') { x.fillStyle = a.c[r[q]]; x.fillRect(Math.floor((X + (dir > 0 ? q : W - 1 - q)) * s), Math.floor((Y + b) * s), Math.ceil(s), Math.ceil(s)); } }); };
+KS.drawLife = (sim, x, s, still) => {
+  const { w, type, st, shade, tick } = sim;
+  for (let i = 0; i < type.length; i++) if (st[type[i]] === LIFE) {
+    const a = artOf(sim.subs[type[i]]); if (!a) continue; const rows = a.f[0], W = Math.max(...rows.map(r => r.length)), H = rows.length, frozen = sim.temp[i] < -8, sp = { bee: 3, fish: 9, worm: 14, hedgehog: 8 }[sim.subs[type[i]].id] || 22;
+    KS.drawArt(x, a, i % w - (W >> 1), ((i / w) | 0) - (a.mid ? H >> 1 : H - 1), s, shade[i] & 1 ? 1 : -1, still || frozen ? 0 : ((tick + shade[i]) / sp) | 0);
+  }
+};
+/* znaki nad kapibarą, też z pikseli */
+const MARK = { bliss: ['.XX.XX.', 'XWXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'], scared: ['XX', 'XX', 'XX', '..', 'XX'], hot: ['XX.XX', 'XX.XX', 'XX.XX', '.....', 'XX.XX'], cold: ['..X..', 'X.X.X', '.XXX.', 'X.X.X', '..X..'] }, MC = { bliss: '#ff7f9c', scared: '#ffd75e', hot: '#ff8a4a', cold: '#bfeaff' };
+KS.drawMark = (x, mood, X, Y, s) => {
+  const k = mood === 'yum' ? 'bliss' : mood, m = MARK[k]; if (!m) return; const on = (a, b) => m[b] && m[b][a] && m[b][a] !== '.', W = m[0].length, put = (a, b, c) => { x.fillStyle = c; x.fillRect(Math.floor((X - (W >> 1) + a) * s), Math.floor((Y - m.length + b) * s), Math.ceil(s), Math.ceil(s)); };
+  for (let b = -1; b <= m.length; b++) for (let a = -1; a <= W; a++) if (on(a, b)) put(a, b, m[b][a] === 'W' ? '#ffd9e1' : MC[k]); else if (on(a - 1, b) || on(a + 1, b) || on(a, b - 1) || on(a, b + 1)) put(a, b, '#1b2a26');
+};
+
 class Renderer {
   constructor(canvas) {
     this.c = canvas; this.x = canvas.getContext('2d'); this.off = document.createElement('canvas'); this.off.width = KS.W; this.off.height = KS.H; this.ox = this.off.getContext('2d');
-    this.img = this.ox.createImageData(KS.W, KS.H); this.glow = document.createElement('canvas'); this.glow.width = 40; this.glow.height = 25; this.gx = this.glow.getContext('2d'); this.gi = this.gx.createImageData(40, 25); this.sparks = [];
+    this.img = this.ox.createImageData(KS.W, KS.H); this.glow = document.createElement('canvas'); this.glow.width = 40; this.glow.height = 25; this.gx = this.glow.getContext('2d'); this.gi = this.gx.createImageData(40, 25); this.sparks = []; this.waves = []; this.shake = 0;
   }
+  /* wstrząs i fala po wybuchu */
+  boom(b) { if (this.calm) return; this.waves.push({ x: b.x, y: b.y, R: b.R, t: 0 }); this.shake = Math.min(5, Math.max(this.shake, b.R / 5)); }
   resize() {
     const r = this.c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(KS.W, Math.round(r.width * dpr));
     if (this.c.width !== w) { this.c.width = w; this.c.height = Math.round(w * KS.H / KS.W); }
@@ -765,16 +1095,19 @@ class Renderer {
   draw(o) {
     const { sim, capy, level, tool, cursor, thermal } = o, x = this.x, W = this.c.width, H = this.c.height, s = W / KS.W;
     KS.paintPixels(sim, this.img, thermal, false); this.ox.putImageData(this.img, 0, 0);
-    x.imageSmoothingEnabled = false; x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.drawImage(this.off, 0, 0, W, H);
+    x.imageSmoothingEnabled = false; x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#17332e'; if (this.shake > 0.3 && !this.calm) { x.fillRect(0, 0, W, H); x.setTransform(1, 0, 0, 1, Math.round((Math.random() - 0.5) * this.shake) * s, Math.round((Math.random() - 0.5) * this.shake) * s); this.shake *= 0.86; } else this.shake = 0;
+    x.drawImage(this.off, 0, 0, W, H);
     if (!thermal) this.drawGlow(sim, x, W, H);
+    if (!thermal) KS.drawLife(sim, x, s, false);
     if (capy) {
       const fr = capy.comfy ? 0 : capy.idle > 0 ? 0 : 1 + ((capy.walk >> 1) & 1);
       KS.drawCapy(x, Math.round(capy.x) * s, Math.round(capy.y) * s, s, capy.dir, fr, capy.mood);
-      const m = { bliss: '♥', scared: '!', hot: '!!', cold: 'brr', yum: '♥' }[capy.mood];
-      if (m) this.text(m, (capy.x + (capy.dir > 0 ? 13 : 2)) * s, (capy.y - 3.5 + Math.sin(sim.tick / 12)) * s, 6 * s, capy.mood === 'bliss' || capy.mood === 'yum' ? '#ff9fb0' : capy.mood === 'cold' ? '#bfeaff' : '#ffd75e', 'center');
+      KS.drawMark(x, capy.mood, Math.round(capy.x) + (capy.dir > 0 ? 11 : 3), Math.round(capy.y) - 3 + (Math.floor(sim.tick / 20) & 1), s);
     }
     for (const p of this.sparks) { p.x += p.vx; p.y += p.vy; p.vy += 0.02; p.t -= 0.035; x.globalAlpha = Math.max(0, p.t); x.fillStyle = p.color; x.fillRect(p.x * s, p.y * s, s, s); }
     x.globalAlpha = 1; this.sparks = this.sparks.filter(p => p.t > 0);
+    for (const q of this.waves) { q.t += 0.09; const n = Math.ceil(q.R * 5), rr = q.R * Math.sqrt(q.t); x.globalAlpha = Math.max(0, 0.8 * (1 - q.t)); x.fillStyle = '#fff3c4'; for (let k = 0; k < n; k++) x.fillRect(Math.round(q.x + Math.cos(k / n * 6.283) * rr) * s, Math.round(q.y + Math.sin(k / n * 6.283) * rr) * s, s, s); }
+    x.globalAlpha = 1; this.waves = this.waves.filter(q => q.t < 1); x.setTransform(1, 0, 0, 1, 0, 0);
     if (level) this.overlay(level, s, o.goals || []);
     if (cursor && cursor.on) {
       x.lineWidth = Math.max(1, s * 0.35); x.strokeStyle = tool === 'sponge' ? '#ffd75e' : 'rgba(255,255,255,.85)'; x.setLineDash(tool === 'sponge' ? [s, s] : []);
@@ -785,8 +1118,8 @@ class Renderer {
     if (o.message) { this.text(o.message, W / 2, H * 0.17, Math.min(8 * s, W / 20), '#fffbe8', 'center', W * 0.92); }
   }
   drawGlow(sim, x, W, H) {
-    const d = this.gi.data, F = sim.idx.fire, L = sim.idx.lava, E = sim.idx.heater, acc = this.acc || (this.acc = new Float32Array(1000)); acc.fill(0); let any = 0;
-    for (let i = 0; i < sim.type.length; i++) { const t = sim.type[i], e = t === F ? 1 : t === L ? 0.8 : t === E ? 0.25 : 0; if (e) { acc[((i / KS.W) >> 2) * 40 + ((i % KS.W) >> 2)] += e; any++; } }
+    const d = this.gi.data, F = sim.idx.fire, L = sim.idx.lava, E = sim.idx.heater, B = sim.idx.lamp, acc = this.acc || (this.acc = new Float32Array(1000)); acc.fill(0); let any = 0;
+    for (let i = 0; i < sim.type.length; i++) { const t = sim.type[i], e = t === 0 ? 0 : t === F ? 1 : t === L ? 0.8 : t === E ? 0.25 : t === B ? (sim.life[i] ? 1.2 : 0) : sim.burn[i] ? 0.5 : sim.temp[i] > 650 ? 0.6 : 0; if (e) { acc[((i / KS.W) >> 2) * 40 + ((i % KS.W) >> 2)] += e; any++; } }
     if (!any) return;
     for (let i = 0; i < 1000; i++) { const v = Math.min(1, acc[i] / 8); d[i * 4] = 255; d[i * 4 + 1] = 120; d[i * 4 + 2] = 40; d[i * 4 + 3] = v * 170; }
     this.gx.putImageData(this.gi, 0, 0); x.imageSmoothingEnabled = true; x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.55;
@@ -822,13 +1155,14 @@ KS.Renderer = Renderer;
 /* miniatura zadania albo sceny */
 KS.thumb = (sim, capy) => {
   const c = document.createElement('canvas'); c.width = KS.W; c.height = KS.H; const x = c.getContext('2d'), img = x.createImageData(KS.W, KS.H);
-  KS.paintPixels(sim, img, false, true); x.putImageData(img, 0, 0); if (capy) KS.drawCapy(x, capy.x, capy.y, 1, 1, 0, 'ok'); return c;
+  KS.paintPixels(sim, img, false, true); x.putImageData(img, 0, 0); KS.drawLife(sim, x, 1, true); if (capy) KS.drawCapy(x, capy.x, capy.y, 1, 1, 0, 'ok'); return c;
 };
 /* faktura substancji do słoika */
 const texCache = {};
 KS.texture = s => {
   const key = s.color + s.state + s.id; if (texCache[key]) return texCache[key];
   const c = document.createElement('canvas'); c.width = 12; c.height = 12; const x = c.getContext('2d'), [r, g, b] = rgb(s.color), spread = { liquid: 0.05, gas: 0.1, powder: 0.26, solid: 0.14, life: 0.3 }[s.state];
+  const a = artOf(s); if (a) { c.width = c.height = 14; const W = Math.max(...a.f[0].map(r => r.length)); KS.drawArt(x, a, (14 - W) >> 1, (14 - a.f[0].length) >> 1, 1, 1, 0); return (texCache[key] = c.toDataURL()); }
   let q = 7; for (let i = 0; i < 144; i++) { q = (q * 73 + 41) % 251; let m = 1 + (q / 251 - 0.5) * spread; if (s.state === 'solid' && i % 12 === 11) m -= 0.1; if (s.id === 'fire' || s.id === 'lava') m = 0.75 + (q / 251) * 0.6; x.fillStyle = `rgb(${Math.min(255, r * m) | 0},${Math.min(255, g * m * (s.id === 'fire' ? 1 + q / 251 * 0.7 : 1)) | 0},${Math.min(255, b * m) | 0})`; x.globalAlpha = s.state === 'gas' && s.id !== 'fire' ? 0.5 + q / 500 : 1; x.fillRect(i % 12, (i / 12) | 0, 1, 1); }
   return (texCache[key] = c.toDataURL());
 };
@@ -871,9 +1205,10 @@ S.pour = st => { if (!gate('pour', 70) || !ready()) return; if (st === 'liquid')
 S.sponge = () => { if (gate('sp', 90) && ready()) hiss(0.1, 700, 0.7, 0.15); };
 S.react = id => {
   if (!gate('r', 90) || !ready()) return;
-  if (/steam|acid/.test(id)) hiss(0.18, 5200, 0.9, 0.09, 'highpass'); else if (/hydrogen/.test(id)) { hiss(0.16, 240, 0.8, 0.5, 'lowpass'); tone(120, 0.14, { to: 50, vol: 0.4 }); }
-  else if (/fire|wood|plant/.test(id)) hiss(0.04, 1200 + Math.random() * 1800, 4, 0.22); else if (/snail|hedgehog/.test(id)) tone(420, 0.05, { type: 'square', to: 300, vol: 0.06 });
+  if (/vinegar|soda|peroxide|quicklime|sodium|ln2/.test(id)) hiss(0.16, 4200, 0.8, 0.1, 'highpass'); else if (/steam|acid/.test(id)) hiss(0.18, 5200, 0.9, 0.09, 'highpass'); else if (/hydrogen/.test(id)) { hiss(0.16, 240, 0.8, 0.5, 'lowpass'); tone(120, 0.14, { to: 50, vol: 0.4 }); }
+  else if (/fire|wood>/.test(id)) hiss(0.04, 1200 + Math.random() * 1800, 4, 0.22); else if (/snail|hedgehog|fish/.test(id)) tone(420, 0.05, { type: 'square', to: 300, vol: 0.06 });
 };
+S.boom = R => { if (!gate('b', 60) || !ready()) return; const v = Math.min(1, 0.35 + R / 30); hiss(0.25 + R / 40, 420, 0.5, v, 'lowpass'); tone(95, 0.3 + R / 60, { type: 'sine', to: 32, vol: v }); };
 S.click = () => { if (gate('c', 30) && ready()) tone(540, 0.05, { vol: 0.2 }); };
 S.jar = () => { if (gate('c', 30) && ready()) { tone(1250, 0.12, { type: 'sine', vol: 0.14 }); tone(1880, 0.09, { type: 'sine', vol: 0.07 }); } };
 S.discover = () => { if (ready()) [660, 880, 1320].forEach((f, i) => tone(f, 0.18, { at: i * 0.07, type: 'sine', vol: 0.22 })); };
@@ -909,21 +1244,23 @@ IO.clean = o => {
   if (!o || typeof o !== 'object' || o.width !== KS.W || o.height !== KS.H || typeof o.grid !== 'string' || !Array.isArray(o.ids)) bad();
   let subs = KS.SUBSTANCES, rules = KS.REACTIONS;
   if (o.substances) {
-    if (!Array.isArray(o.substances) || o.substances.length > 60) bad(); const used = new Set();
+    if (!Array.isArray(o.substances) || o.substances.length > 120) bad(); const used = new Set();
     subs = o.substances.map(s => {
       if (!s || !ID.test(s.id) || used.has(s.id) || !KS.STATES[s.state] || !/^#[0-9a-f]{6}$/i.test(s.color)) bad(); used.add(s.id);
       const r = { id: s.id, name: str(s.name, 80), color: s.color, state: s.state, density: num(s.density, 0, 25, 1), k: num(s.k, 0, 1, 0.2), group: KS.GROUPS[s.group] ? s.group : '' };
       if (s.info) r.info = str(s.info, 300);
-      [['t', -200, 2000], ['hold', -200, 2000], ['life', 1, 5000], ['flow', 1, 8], ['energy', 1, 3000], ['food', 0, 3000], ['brood', 10, 3000], ['speed', 0, 1]].forEach(([f, a, b]) => { if (s[f] != null) r[f] = num(s[f], a, b, a); });
-      ['hot', 'cold'].forEach(f => { if (Array.isArray(s[f]) && ID.test(s[f][1])) r[f] = [num(s[f][0], -270, 3000, 0), s[f][1]]; }); if (s.grows) r.grows = true; if (ID.test(s.leave)) r.leave = s.leave; if (s.custom) r.custom = true; return r;
+      [['t', -200, 2000], ['hold', -200, 2000], ['life', 1, 5000], ['flow', 1, 8], ['energy', 1, 30000], ['food', 0, 3000], ['brood', 10, 60000], ['speed', 0, 1], ['warm', 0, 2000], ['tough', 0.5, 20], ['chill', 0, 60]].forEach(([f, a, b]) => { if (s[f] != null) r[f] = num(s[f], a, b, a); });
+      ['hot', 'cold'].forEach(f => { if (Array.isArray(s[f]) && ID.test(s[f][1])) r[f] = [num(s[f][0], -270, 3000, 0), s[f][1]]; }); if (s.grows) r.grows = true; if (ID.test(s.leave)) r.leave = s.leave;
+      ['emit', 'dies', 'char', 'crush'].forEach(f => { if (ID.test(s[f])) r[f] = s[f]; }); ['cond', 'wet', 'lamp', 'climb', 'hardy', 'perm'].forEach(f => { if (s[f]) r[f] = true; }); if (['crawl', 'swim', 'fly', 'dig'].includes(s.move)) r.move = s.move;
+      if (s.burn && typeof s.burn === 'object') { const b = s.burn; r.burn = { at: num(b.at, 30, 3000, 250), time: num(b.time, 1, 5000, 100), T: num(b.T, 50, 2500, 700), to: ID.test(b.to) ? b.to : 'air', p: num(b.p, 0, 1, 0.3), fl: num(b.fl, 0, 1, 0.2), c: num(b.c, 0, 1, 0.1) }; ['self', 'wet', 'boom'].forEach(f => { if (b[f]) r.burn[f] = true; }); } if (s.custom) r.custom = true; return r;
     }); if (!subs.length || subs[0].id !== 'air') bad();
   }
   if (o.reactions) {
-    if (!Array.isArray(o.reactions) || o.reactions.length > 180) bad();
+    if (!Array.isArray(o.reactions) || o.reactions.length > 320) bad();
     rules = o.reactions.map((r, i) => {
       if (!r || !Array.isArray(r.to) || ![r.a, r.b, r.to[0], r.to[1]].every(v => ID.test(v))) bad();
       const c = { id: str(r.id, 60) || 'r' + i, a: r.a, b: r.b, to: [r.to[0], r.to[1]], chance: num(r.chance, 0, 1, 0.1), title: str(r.title, 120), note: str(r.note, 600) };
-      if (r.tmin != null) c.tmin = num(r.tmin, -270, 3000, 0); if (r.tmax != null) c.tmax = num(r.tmax, -270, 3000, 0); if (r.heat) c.heat = num(r.heat, -200, 500, 0); if (r.off) c.off = true; if (r.secret) c.secret = true; return c;
+      if (r.tmin != null) c.tmin = num(r.tmin, -270, 3000, 0); if (r.tmax != null) c.tmax = num(r.tmax, -270, 3000, 0); if (r.heat) c.heat = num(r.heat, -200, 1000, 0); ['foam', 'spark'].forEach(f => { if (r[f]) c[f] = num(r[f], 0, 1, 0); }); if (ID.test(r.gas)) c.gas = r.gas; if (r.off) c.off = true; if (r.secret) c.secret = true; return c;
     });
   }
   if (o.ids.length > 250) bad(); const at = {}; subs.forEach((s, i) => { at[s.id] = i; }); const map = o.ids.map(i => at[i] == null ? 0 : at[i]);
@@ -931,7 +1268,7 @@ IO.clean = o => {
   const w = { subs, rules, grid }; if (Array.isArray(o.capy)) w.capy = [num(o.capy[0], 0, KS.W - 15, 60), num(o.capy[1], 0, KS.H - 11, 20)];
   if (o.task && typeof o.task === 'object') {
     const t = o.task, G = (Array.isArray(t.goals) ? t.goals : []).slice(0, 4).filter(g => g && at[g.s] != null).map(g => { const q = { s: g.s }; if (g.min != null) q.min = num(g.min, 0, 16000, 1); if (g.max != null) q.max = num(g.max, 0, 16000, 0); return q; });
-    const lim = Math.round(num(t.limit, 1, 99999, 99999)); w.task = { id: 'task', custom: true, title: str(t.title, 60), goal: str(t.goal, 400), jars: (Array.isArray(t.jars) ? t.jars : []).filter(j => at[j]).slice(0, 60), goals: G, hold: 30, limit: lim, budget: [lim, Math.round(lim * 0.7), Math.round(lim * 0.45)], hints: [], lesson: str(t.lesson, 400) };
+    const lim = Math.round(num(t.limit, 1, 99999, 99999)); w.task = { id: 'task', custom: true, title: str(t.title, 60), goal: str(t.goal, 400), jars: (Array.isArray(t.jars) ? t.jars : []).filter(j => at[j]).slice(0, 120), goals: G, hold: 30, limit: lim, budget: [lim, Math.round(lim * 0.7), Math.round(lim * 0.45)], hints: [], lesson: str(t.lesson, 400) };
   }
   return w;
 };
@@ -965,7 +1302,7 @@ IO.readImage = file => new Promise((ok, no) => {
     /* najczęstsze kolory, wyraźnie różne od siebie; reszta dołącza do najbliższego */
     const cols = []; for (const [k] of [...count].sort((a, b) => b[1] - a[1])) if (cols.length < 16 && cols.every(q => dist(q, k) > 160)) cols.push(k);
     const near = new Map(); const idx = Int16Array.from(px, p => { if (p < 0) return -1; let r = near.get(p); if (r == null) { r = 0; cols.forEach((q, i) => { if (dist(q, p) < dist(cols[r], p)) r = i; }); near.set(p, r); } return r; });
-    const sub = KS.SUBSTANCES.slice(1).filter(s => !['smoke', 'steam', 'heater', 'cooler', 'snail', 'hedgehog', 'fire', 'co2', 'oxygen', 'hydrogen'].includes(s.id)), hex = k => '#' + k.toString(16).padStart(6, '0');
+    const sub = ['water', 'oil', 'acid', 'base', 'sand', 'soil', 'salt', 'snow', 'charcoal', 'rust', 'iron', 'copper', 'rock', 'glass', 'wood', 'ice', 'brick', 'lava', 'plant'].map(id => KS.SUBSTANCES.find(s => s.id === id)), hex = k => '#' + k.toString(16).padStart(6, '0');
     ok({ idx, colors: cols.map((k, i) => ({ hex: hex(k), n: idx.reduce((a, v) => a + (v === i), 0), to: sub.slice().sort((a, b) => dist(parseInt(a.color.slice(1), 16), k) - dist(parseInt(b.color.slice(1), 16), k))[0].id })) });
   }; im.src = u;
 });
@@ -995,12 +1332,14 @@ const fmt = n => Math.round(n).toLocaleString(KS.lang === 'en' ? 'en-GB' : 'pl-P
 /* ---- stan ---- */
 const store = KS.store = Object.assign({ stars: {}, seen: {}, sound: true, theme: '', lang: (navigator.language || 'pl').toLowerCase().startsWith('pl') ? 'pl' : 'en', hello: false }, (() => { try { return JSON.parse(localStorage.getItem('kapisandlab')) || {}; } catch (e) { return {}; } })());
 const persist = KS.persist = () => { try { localStorage.setItem('kapisandlab', JSON.stringify(store)); } catch (e) { /* tryb prywatny: gramy bez zapisu */ } };
-const A = KS.app = { view: 'lab', level: null, sim: null, capy: null, run: true, started: true, speed: 1, tool: 'brush', sub: 'water', radius: 3, thermal: false, spent: 0, hold: 0, over: '', undo: [], hist: [], every: 15, hint: 0, goals: [], tries: 0, message: '' };
+const A = KS.app = { view: 'lab', level: null, sim: null, capy: null, run: true, started: true, speed: 1, tool: 'brush', sub: 'water', radius: 3, thermal: false, spent: 0, hold: 0, over: '', cat: 'liquid', undo: [], hist: [], every: 15, hint: 0, goals: [], tries: 0, message: '' };
 const cur = { on: false, x: 80, y: 50, r: 3, down: false, px: 0, py: 0 };
 let R, calm = false;
 
 KS.SCENES = [
-  { name: 'Dolina|Valley', capy: [70, 66], build: [['rect', 'soil', 0, 84, 160, 16], ['line', 'soil', 0, 72, 40, 84, 16], ['rect', 'water', 56, 84, 44, 10], ['rect', 'sand', 50, 84, 6, 3], ['rect', 'sand', 100, 84, 6, 3], ['rect', 'plant', 0, 70, 6, 2], ['tree', 'plant', 13, 75], ['tree', 'plant', 36, 82], ['rect', 'rock', 108, 78, 50, 8], ['rect', 'rock', 113, 71, 40, 7], ['rect', 'rock', 118, 64, 30, 7], ['rect', 'rock', 122, 57, 22, 7], ['rect', 'lava', 129, 58, 8, 22]] },
+  { name: 'Dolina|Valley', capy: [66, 66], build: [['rect', 'soil', 0, 84, 160, 16], ['line', 'soil', 0, 72, 40, 84, 16], ['rect', 'water', 56, 84, 44, 10], ['rect', 'sand', 50, 84, 6, 3], ['rect', 'sand', 100, 84, 6, 3], ['rect', 'plant', 0, 70, 6, 2], ['tree', 'plant', 13, 75], ['tree', 'plant', 36, 82], ['rect', 'rock', 108, 78, 50, 8], ['rect', 'rock', 113, 71, 40, 7], ['rect', 'rock', 118, 64, 30, 7], ['rect', 'rock', 122, 57, 22, 7], ['rect', 'lava', 129, 58, 8, 22], ['rect', 'plant', 17, 78, 14, 2], ['rect', 'plant', 60, 91, 4, 3], ['rect', 'plant', 88, 90, 3, 4], ['rect', 'snail', 24, 77, 1, 1], ['rect', 'bee', 26, 60, 1, 1], ['rect', 'fish', 74, 90, 1, 1], ['rect', 'fish', 84, 88, 1, 1], ['rect', 'worm', 16, 94, 1, 1], ['rect', 'worm', 112, 94, 1, 1]] },
+  { name: 'Kuźnia|The forge', build: [['rect', 'brick', 0, 92, 160, 8], ['cup', 'brick', 14, 44, 34, 48, 3], ['rect', 'rust', 17, 80, 28, 9], ['rect', 'charcoal', 17, 70, 28, 10], ['rect', 'rust', 17, 62, 28, 8], ['rect', 'charcoal', 17, 56, 28, 6], ['line', 'brick', 66, 48, 104, 62, 3], ['rect', 'alu', 72, 40, 14, 10], ['cup', 'brick', 102, 72, 40, 20, 3], ['rect', 'rust', 105, 85, 34, 4], ['rect', 'lava', 69, 34, 18, 5]] },
+  { name: 'Elektrownia|Power station', build: [['rect', 'concrete', 0, 92, 160, 8], ['cup', 'glass', 10, 46, 56, 46], ['rect', 'water', 12, 60, 52, 30], ['rect', 'glass', 10, 44, 56, 2], ['rect', 'battery', 72, 60, 10, 6], ['rect', 'copper', 66, 54, 2, 10], ['rect', 'copper', 36, 54, 32, 1], ['rect', 'copper', 36, 54, 2, 32], ['rect', 'copper', 66, 62, 6, 2], ['rect', 'copper', 82, 62, 66, 1], ['rect', 'copper', 100, 63, 1, 8], ['rect', 'copper', 122, 63, 1, 8], ['rect', 'copper', 144, 63, 1, 8], ['rect', 'lamp', 98, 71, 5, 6], ['rect', 'lamp', 120, 71, 5, 6], ['rect', 'lamp', 142, 71, 5, 6]] },
   { name: 'Lodowiec|Glacier', capy: [12, 70], build: [['rect', 'rock', 0, 90, 160, 10], ['rect', 'cooler', 60, 88, 90, 2], ['rect', 'ice', 60, 66, 90, 22], ['rect', 'ice', 78, 54, 60, 12], ['rect', 'ice', 96, 44, 28, 10], ['rect', 'water', 34, 84, 26, 6], ['rect', 'rock', 0, 82, 32, 8], ['rect', 'salt', 100, 40, 12, 3]] },
   { name: 'Morze i wrak|Sea and wreck', build: [['rect', 'sand', 0, 92, 160, 8], ['rect', 'brine', 0, 56, 160, 36], ['rect', 'oil', 92, 52, 50, 4], ['line', 'iron', 40, 74, 50, 88, 3], ['rect', 'iron', 50, 87, 42, 3], ['line', 'iron', 92, 88, 102, 74, 3], ['rect', 'iron', 68, 62, 2, 25], ['rect', 'wood', 54, 76, 12, 11]] },
   { name: 'Łąka|Meadow', capy: [100, 60], build: KS.LEVELS.find(l => l.id === 'balance').build.concat([['rect', 'snail', 50, 82, 1, 1], ['rect', 'snail', 70, 82, 1, 1], ['rect', 'snail', 96, 82, 1, 1], ['rect', 'snail', 60, 82, 1, 1], ['rect', 'snail', 84, 82, 1, 1], ['rect', 'hedgehog', 110, 82, 1, 1]]), emitters: KS.LEVELS.find(l => l.id === 'balance').emitters },
@@ -1010,7 +1349,7 @@ KS.SCENES = [
 
 /* ---- światy ---- */
 const fresh = (subs, rules) => { const s = new KS.Sim(KS.W, KS.H, subs || KS.SUBSTANCES, rules || KS.REACTIONS, (Math.random() * 4e9) | 1); return s; };
-const clearRun = () => { A.undo = []; A.hist = []; A.every = 15; A.hold = 0; A.over = ''; A.spent = 0; A.message = ''; A.touched = false; $('toast').classList.remove('on'); $('result').hidden = true; if (R) R.sparks = []; };
+const clearRun = () => { A.undo = []; A.hist = []; A.every = 15; A.hold = 0; A.over = ''; A.spent = 0; A.message = ''; A.touched = false; $('toast').classList.remove('on'); $('result').hidden = true; if (R) { R.sparks = []; R.waves = []; R.shake = 0; } };
 KS.loadScene = sc => {
   const s = A.sim && !A.level ? A.sim : A.box ? A.box.sim : null; A.level = null; A.box = null; A.sim = fresh(s && s.subs, s && s.rules);
   try { A.sim.build(sc.build); } catch (e) { A.sim.clear(); } A.sim.emitters = KS.clone(sc.emitters || []); A.capy = sc.capy ? new KS.Capy(sc.capy[0], sc.capy[1]) : null; clearRun(); A.run = A.started = true; KS.show('lab');
@@ -1041,7 +1380,7 @@ const dab = (x, y) => {
   if (A.tool === 'sponge') { if (s.paint(x, y, A.radius, 'air')) snd.sponge(); const c = A.capy; if (c && x >= c.x && x < c.x + 15 && y >= c.y && y < c.y + 11) A.capy = null; return; }
   if (A.tool === 'capy') { A.capy = new KS.Capy(Math.max(0, Math.min(KS.W - 15, x - 7)), Math.max(0, Math.min(KS.H - 11, y - 5))); return; }
   if (A.tool !== 'brush') return;
-  if (!lv) { if (s.paint(x, y, A.radius, A.sub)) snd.pour(s.subs[s.idx[A.sub]].state); return; }
+  if (!lv) { if (s.paint(x, y, A.radius, A.sub, { push: true })) snd.pour(s.subs[s.idx[A.sub]].state); return; }
   const left = lv.budget[0] - A.spent; if (left <= 0) { snd.empty(); toast(L('Słoiki są puste. Cofnij ruch albo zacznij od nowa.|The jars are empty. Undo or start again.')); return; }
   const n = s.paint(x, y, A.radius, A.sub, { soft: true, allow: lv.allow, max: left }); A.spent += n;
   if (n) snd.pour(s.subs[s.idx[A.sub]].state);
@@ -1078,6 +1417,7 @@ const tick = () => {
     if (!store.seen[o.id]) discover(o, e.i); if (Math.random() < 0.12) R.spark(e.i % KS.W, (e.i / KS.W) | 0, s.subs[s.type[e.i]] ? (s.type[e.i] ? s.subs[s.type[e.i]].color : '#ffe9a8') : '#fff', 1);
   }
   s.events.length = 0;
+  for (const b of s.booms) { R.boom(b); snd.boom(b.R); } s.booms.length = 0;
   if (s.tick % A.every === 0) { A.hist.push({ t: s.tick, c: s.counts() }); if (A.hist.length > 240) { A.hist = A.hist.filter((_, i) => i % 2 === 0); A.every *= 2; } }
   if (A.level && s.tick % 5 === 0) judge();
 };
@@ -1116,7 +1456,7 @@ const known = () => KS.REACTIONS.map(r => r.id).concat(Object.keys(KS.PHASES));
 KS.knownIds = known;
 const discover = (o, i) => {
   if (o.rule && o.rule.secret) return; if (!A.touched || store.seen[o.id] || !known().includes(o.id)) return; store.seen[o.id] = 1; persist(); snd.discover(); R.spark(i % KS.W, (i / KS.W) | 0, '#ffd75e', 14);
-  toast(L('Nowe w zeszycie: |New in your notebook: ') + KS.ruleTitle(o), () => KS.show('book')); navState();
+  toast(L('Nowe w zeszycie: |New in your notebook: ') + KS.ruleTitle(o), () => KS.show('book')); navState(); mates();
 };
 
 /* ---- panele ---- */
@@ -1137,13 +1477,23 @@ const theme = () => { document.documentElement.dataset.theme = store.theme || (m
 const lang = KS.setLang = () => { KS.lang = store.lang; document.documentElement.lang = KS.lang; document.title = L('KapiSandLab – piaskownica pikseli z chemią i fizyką|KapiSandLab – a pixel sandbox with chemistry and physics'); $('view').setAttribute('aria-label', L('Tablica do malowania substancjami|Board for painting with substances')); $('footNote').textContent = L('Model uproszczony, nie instrukcja doświadczeń.|A simplified model, not instructions for experiments.'); nav(); drawAll(); if (A.view !== 'lab') KS.show(A.view); };
 
 /* półka ze słoikami */
-const jar = s => h('button', { class: 'jar ' + s.state, 'data-s': s.id, 'aria-pressed': A.sub === s.id && A.tool === 'brush', title: L(s.name) + (s.info ? '. ' + L(s.info) : ''), onclick: () => { A.sub = s.id; A.tool = 'brush'; snd.jar(); shelfState(); ledgeState(); } },
+const jar = s => h('button', { class: 'jar ' + s.state, 'data-s': s.id, 'aria-pressed': A.sub === s.id && A.tool === 'brush', title: L(s.name) + (s.info ? '. ' + L(s.info) : ''), onclick: () => { A.sub = s.id; A.tool = 'brush'; snd.jar(); shelfState(); ledgeState(); mates(); } },
   h('span', { class: 'glass' }, h('span', { class: 'fill', style: `background-image:url(${KS.texture(s)})` })), h('span', { class: 'lab-t' }, L(s.name)));
+const pickJar = id => { A.sub = id; A.tool = 'brush'; const s = A.sim.subs[A.sim.idx[id]]; if (s) A.cat = KS.GROUPS[s.group] ? s.group : 'own'; snd.jar(); shelf(); ledgeState(); };
+const ICONS = { liquid: 'water', powder: 'sand', solid: 'rock', gas: 'steam', heat: 'fire', power: 'lamp', boom: 'gunpowder', life: 'snail' };
 const shelf = () => {
   const el = $('shelf'), subs = A.sim.subs; el.classList.toggle('few', !!A.level);
   if (A.level) { el.replaceChildren(h('div', { class: 'grp' }, h('h3', null, L('Twoje słoiki|Your jars')), h('div', { class: 'jars' }, A.level.jars.map(id => subs[A.sim.idx[id]]).filter(Boolean).map(jar)))); return; }
-  const own = subs.filter(s => s.id !== 'air' && !KS.GROUPS[s.group]);
-  el.replaceChildren(...Object.entries(KS.GROUPS).map(([g, n]) => { const l = subs.filter(s => s.group === g); return l.length && h('div', { class: 'grp' }, h('h3', null, L(n)), h('div', { class: 'jars' }, l.map(jar))); }).filter(Boolean), ...(own.length ? [h('div', { class: 'grp' }, h('h3', null, L('Własne|Your own')), h('div', { class: 'jars' }, own.map(jar)))] : []));
+  const own = subs.filter(s => s.id !== 'air' && !KS.GROUPS[s.group]), cats = Object.entries(KS.GROUPS).concat(own.length ? [['own', 'Własne|Your own']] : []), cat = cats.some(c => c[0] === A.cat) ? A.cat : 'liquid', list = cat === 'own' ? own : subs.filter(s => s.group === cat);
+  el.replaceChildren(h('div', { class: 'cats' }, cats.map(([g, n]) => { const s = g === 'own' ? own[0] : subs[A.sim.idx[ICONS[g]]] || subs[1]; return h('button', { 'aria-pressed': g === cat, onclick: () => { A.cat = g; snd.click(); shelf(); const b = document.querySelector('.cats [aria-pressed=true]'); if (b) b.focus({ preventScroll: true }); } }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(s)})` }), L(n)); })),
+    h('div', { class: 'grp' }, h('div', { class: 'jars' }, list.map(jar))), h('div', { id: 'mates', class: 'grp mates' })); mates();
+};
+/* z czym reaguje wybrana substancja: odkryte widać, nieodkryte zachęcają do prób */
+const mates = () => {
+  const el = $('mates'), s = A.sim.subs[A.sim.idx[A.sub]]; if (!el || !s) return;
+  const m = new Map(); for (const r of A.sim.rules) if (!r.off && !r.secret && (r.a === s.id || r.b === s.id)) { const o = r.a === s.id ? r.b : r.a; m.set(o, m.get(o) || !!store.seen[r.id] || !known().includes(r.id)); }
+  const got = [...m.values()].filter(Boolean).length;
+  el.replaceChildren(h('h3', null, L(s.name)), h('p', { class: 'small' }, L(s.info || '')), m.size ? h('p', { class: 'small' }, L('Odkryte reakcje|Reactions discovered') + `: ${got} / ${m.size}`) : '', h('div', { class: 'pairs' }, [...m].sort((a, b) => b[1] - a[1]).map(([id, ok]) => { const o = A.sim.subs[A.sim.idx[id]]; return !o ? '' : ok ? h('button', { title: L(o.name), 'aria-label': L(o.name), onclick: () => pickJar(id) }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(o)})` })) : h('span', { class: 'sw q', title: L('Jeszcze nieodkryte|Not discovered yet') }, '?'); })));
 };
 const shelfState = () => document.querySelectorAll('.jar').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === A.sub && A.tool === 'brush'));
 
@@ -1191,6 +1541,7 @@ const goalLine = (g, q) => {
   if (!q) return ['', 0]; const nm = g.s ? KS.nameOf(g.s) : '';
   if (q.kind === 'taps') return [q.ok ? L('Kran zakręcony|The tap is dry') : L('Z kranu poleci jeszcze|Still to come from the tap') + ` ${fmt(q.val)}`, q.ok ? 1 : 0];
   if (q.kind === 'capy') return [L('Kapibara na trawie|Capybara on the grass'), q.val]; if (q.kind === 'bath') return [L('Kąpiel|Bath') + `: ${(Math.min(g.bath, q.val) / 60).toFixed(1)} / ${g.bath / 60} s` + (q.temp != null ? `, ${Math.round(q.temp)}°C` : ''), q.part];
+  if (q.kind === 'lit') return [L('Świecące piksele żarówki|Glowing bulb pixels') + `: ${q.val} / ${g.lit}`, q.part];
   if (q.kind === 'order') return [g.order.map((id, i) => `${KS.nameOf(id)} ${Math.min(q.n[i], g.each)}/${g.each}`).join(', '), q.part];
   if (g.min != null && g.max != null) return [`${nm}: ${fmt(q.val)} (${fmt(g.min)}–${fmt(g.max)})`, q.part];
   if (g.max != null) return [`${nm}: ${fmt(q.val)}, ` + (g.max ? L('najwyżej|at most') + ' ' + fmt(g.max) : L('ma być 0|must reach 0')), q.ok ? 1 : 0]; return [`${nm}: ${fmt(q.val)} / ${fmt(g.min)}`, q.part];
@@ -1210,7 +1561,7 @@ const lens = () => {
   if (!cur.on || x < 0 || y < 0 || x >= KS.W || y >= KS.H) { if (!el.dataset.e) { el.dataset.e = 1; el.replaceChildren(h('p', { class: 'small' }, L('Najedź na piksel, a zobaczysz jego właściwości i ostatnią reakcję.|Hover over a pixel to see its properties and latest reaction.'))); } return; }
   delete el.dataset.e; const s = A.sim, i = y * KS.W + x, u = s.subs[s.type[i]], w = s.whyList[s.why[i]];
   let why = null; if (w) { const sec = w.rule && w.rule.secret; why = h('div', { class: 'why' }, h('b', null, sec ? L('Ukryta reguła|Hidden rule') : KS.ruleTitle(w)), h('p', null, sec ? L('Tu zaszła reakcja, której jeszcze nie znasz.|A reaction you do not know yet happened here.') : L(w.rule ? w.rule.note : (KS.PHASES[w.id] || ['', ''])[1]))); }
-  el.replaceChildren(h('div', { class: 'lhead' }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(u)})` }), h('div', null, h('b', null, L(u.name)), h('span', null, L(KS.STATES[u.state])))),
+  el.replaceChildren(h('div', { class: 'lhead' }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(u)})` }), h('div', null, h('b', null, L(u.name)), h('span', null, L(KS.STATES[u.state]) + (s.burn[i] ? L(', płonie|, burning') : '') + (s.spark[i] ? L(', płynie prąd|, carrying current') : '')))),
     h('dl', null, h('dt', null, L('Temperatura|Temperature')), h('dd', null, `${Math.round(s.temp[i])}°C`), h('dt', null, L('Gęstość|Density')), h('dd', null, u.density < 0.01 ? L('bardzo mała (gaz)|very low (gas)') : `${String(u.density).replace('.', KS.lang === 'en' ? '.' : ',')} g/cm³`)), why || (u.info ? h('p', { class: 'small' }, L(u.info)) : ''));
 };
 const chart = () => {
@@ -1281,9 +1632,9 @@ P.levels = el => {
 
 /* ---- zeszyt odkryć ---- */
 P.book = el => {
-  const items = KS.REACTIONS.map(r => ({ id: r.id, a: r.a, b: r.b, to: r.to, t: r.title, n: r.note })).concat(Object.entries(KS.PHASES).map(([id, [t, n]]) => { const [a, b] = id.split('>'); return { id, a, to: [b], t, n, phase: true }; }));
+  const items = KS.REACTIONS.map(r => ({ id: r.id, a: r.a, b: r.b, to: r.to, t: r.title, n: r.note })).concat(Object.entries(KS.PHASES).map(([id, [t, n, by]]) => { const [a, b] = id.split('>'); return { id, a, to: [b], t, n, by, phase: true }; }));
   const got = items.filter(i => store.seen[i.id]).length, S = KS.SUBSTANCES;
-  const card = i => { const ok = store.seen[i.id], left = [sw(i.a, S)]; if (!i.phase) left.push(h('span', null, '+'), ok ? sw(i.b, S) : h('span', { class: 'sw q' }, '?')); else left.push(h('span', { class: 'small' }, L('ciepło lub zimno|heat or cold')));
+  const card = i => { const ok = store.seen[i.id], left = [sw(i.a, S)]; if (!i.phase) left.push(h('span', null, '+'), ok ? sw(i.b, S) : h('span', { class: 'sw q' }, '?')); else left.push(h('span', { class: 'small' }, L(i.by || 'ciepło lub zimno|heat or cold')));
     const un = [...new Set(i.to)]; return h('article', { class: 'note' + (ok ? '' : ' lock') }, h('div', { class: 'eq' }, left, h('span', null, '→'), ok ? un.map(x => sw(x, S)) : h('span', { class: 'sw q' }, '?')), h('h4', null, ok ? L(i.t) : L((S.find(s => s.id === i.a) || {}).name) + ' + ?'), h('p', null, ok ? L(i.n) : L('Jeszcze nieodkryte. Eksperymentuj w piaskownicy.|Not discovered yet. Experiment in the sandbox.'))); };
   el.replaceChildren(h('header', { class: 'ph' }, h('h2', null, L('Zeszyt odkryć|Notebook of discoveries')), h('p', null, L(`Masz ${got} z ${items.length} odkryć. Każda nowa reakcja na tablicy dopisuje się tu sama.|You have ${got} of ${items.length} discoveries. Each new reaction on the board is added here automatically.`)), h('div', { class: 'prog' }, h('i', { style: `width:${got / items.length * 100}%` }))),
     h('div', { class: 'notes' }, items.filter(i => store.seen[i.id]).concat(items.filter(i => !store.seen[i.id])).map(card)));
@@ -1305,7 +1656,7 @@ P.rules = el => {
 const edRules = (body, redo) => {
   const sim = box().sim; if (!pick || !sim.rules.some(r => r.id === pick)) pick = (sim.rules[0] || {}).id; const list = h('div', { class: 'rlist' });
   const fill = () => { const q = find.toLowerCase(); list.replaceChildren(...sim.rules.filter(r => !q || (nm(r.a) + ' ' + nm(r.b) + ' ' + nm(r.to[0]) + ' ' + nm(r.to[1]) + ' ' + L(r.title)).toLowerCase().includes(q)).map(r => h('button', { class: 'rrow' + (r.off ? ' off' : ''), 'aria-pressed': r.id === pick, onclick: () => { pick = r.id; redo(); } }, sw(r.a, sim.subs), sw(r.b, sim.subs), h('span', null, '→'), sw(r.to[0], sim.subs), sw(r.to[1], sim.subs), h('b', null, L(r.title) || `${nm(r.a)} + ${nm(r.b)}`), r.secret && h('small', null, L('ukryta|hidden')), r.off && h('small', null, L('wyłączona|off'))))); }; fill();
-  const add = () => { const s = own(); if (s.rules.length >= 180) return; const id = 'r' + Date.now().toString(36); s.rules.unshift({ id, a: 'water', b: 'sand', to: ['water', 'soil'], chance: 0.05, title: '', note: '' }); pick = id; find = ''; commit(); redo(); };
+  const add = () => { const s = own(); if (s.rules.length >= 320) return; const id = 'r' + Date.now().toString(36); s.rules.unshift({ id, a: 'water', b: 'sand', to: ['water', 'soil'], chance: 0.05, title: '', note: '' }); pick = id; find = ''; commit(); redo(); };
   body.replaceChildren(h('div', { class: 'two' }, h('div', { class: 'card' }, h('div', { class: 'row' }, h('input', { type: 'search', placeholder: L('Szukaj, np. lód|Search, e.g. ice'), 'aria-label': L('Szukaj reguły|Search rules'), value: find, oninput: e => { find = e.target.value; fill(); } }), h('button', { class: 'btn main', onclick: add }, icon('plus'), L('Nowa reguła|New rule'))), list), form()));
   const on = list.querySelector('[aria-pressed=true]'); if (on) list.scrollTop = Math.max(0, on.offsetTop - list.offsetTop - 90);
   function form() {
@@ -1326,13 +1677,13 @@ const edRules = (body, redo) => {
 const edSubs = (body, redo) => {
   const sim = box().sim; let s = sim.subs.find(q => q.id === pickS) || sim.subs[1]; pickS = s.id;
   const set = (f, full) => { const m = own(); s = m.subs.find(q => q.id === pickS); f(s); commit(); if (full) redo(); };
-  const add = () => { const m = own(); if (m.subs.length >= 60) return; const id = 's' + Date.now().toString(36); m.subs.push({ id, name: L('Nowa substancja|New substance'), color: '#e58fd0', state: 'powder', density: 1.5, k: 0.2, group: '', custom: true }); pickS = id; commit(); redo(); };
+  const add = () => { const m = own(); if (m.subs.length >= 120) return; const id = 's' + Date.now().toString(36); m.subs.push({ id, name: L('Nowa substancja|New substance'), color: '#e58fd0', state: 'powder', density: 1.5, k: 0.2, group: '', custom: true }); pickS = id; commit(); redo(); };
   const del = () => { const m = own(), k = m.subs.findIndex(q => q.id === pickS); for (const b of [m]) for (let i = 0; i < b.type.length; i++) if (b.type[i] === k) b.type[i] = 0; else if (b.type[i] > k) b.type[i]--; m.subs.splice(k, 1); m.rules = m.rules.filter(r => ![r.a, r.b, ...r.to].includes(pickS)); box().hist = []; box().undo = []; A.undo = []; if (A.sub === pickS) A.sub = 'water'; pickS = 'water'; commit(); redo(); };
   const change = (f, t) => h('div', { class: 'row' }, field(t, numIn(s[f] && s[f][0], v => set(q => { if (v == null) delete q[f]; else q[f] = [v, q[f] ? q[f][1] : 'air']; }, true), { placeholder: L('nigdy|never') })), field(L('zmienia się w|becomes'), subSel(s[f] ? s[f][1] : 'air', v => set(q => { if (q[f]) q[f] = [q[f][0], v]; }), L('Wynik|Result'), true)));
   body.replaceChildren(h('div', { class: 'two' }, h('div', { class: 'card' }, h('button', { class: 'btn main', onclick: add }, icon('plus'), L('Nowa substancja|New substance')), h('div', { class: 'rlist' }, sim.subs.slice(1).map(q => h('button', { class: 'rrow', 'aria-pressed': q.id === pickS, onclick: () => { pickS = q.id; redo(); } }, sw(q.id, sim.subs), h('b', null, L(q.name)), h('small', null, L(KS.STATES[q.state])))))),
     h('div', { class: 'card form' }, h('div', { class: 'row' }, field(L('Nazwa|Name'), h('input', { type: 'text', maxlength: 24, value: L(s.name), onchange: e => set(q => { q.name = e.target.value.replace(/\|/g, '/') || '?'; }, true) })), field(L('Kolor|Colour'), h('input', { type: 'color', value: s.color, onchange: e => set(q => { q.color = e.target.value; }, true) })), field(L('Stan|State'), h('select', { disabled: s.state === 'life', onchange: e => set(q => { q.state = e.target.value; }, true) }, Object.entries(KS.STATES).filter(([k]) => k !== 'life' || s.state === 'life').map(([k, n]) => h('option', { value: k, selected: k === s.state }, L(n)))))),
       h('div', { class: 'row' }, field(L('Gęstość g/cm³ (woda = 1)|Density g/cm³ (water = 1)'), h('input', { type: 'number', step: 'any', min: 0, max: 25, value: s.density, onchange: e => set(q => { q.density = Math.max(0, Math.min(25, +e.target.value || 0)); }) })), field(L('Temperatura na start °C|Starting temperature °C'), numIn(s.t == null ? 20 : s.t, v => set(q => { q.t = v == null ? 20 : v; if (q.hold != null) q.hold = q.t; })))),
-      change('hot', L('Powyżej °C|Above °C')), change('cold', L('Poniżej °C|Below °C')), h('p', { class: 'small' }, L('Gęstość decyduje, co tonie, a co pływa. Spróbuj ustawić olejowi 1,2.|Density decides what sinks and what floats. Try setting oil to 1.2.')), s.custom && h('button', { class: 'btn ghost danger', onclick: del }, L('Usuń substancję|Delete substance')))));
+      change('hot', L('Powyżej °C|Above °C')), s.state !== 'life' && s.state !== 'gas' && h('div', { class: 'row' }, field(L('Zapala się od °C|Catches fire at °C'), numIn(s.burn && s.burn.at, v => set(q => { if (v == null) delete q.burn; else q.burn = Object.assign({ time: 150, T: 750, to: 'ash', p: 0.4, fl: 0.2, c: 0.1 }, q.burn, { at: Math.max(30, v) }); }, true), { placeholder: L('nigdy|never') })), s.burn && field(L('zostaje po niej|leaves behind'), subSel(s.burn.to, v => set(q => { q.burn.to = v; }), L('Wynik spalania|Product of burning'), true))), change('cold', L('Poniżej °C|Below °C')), h('p', { class: 'small' }, L('Gęstość decyduje, co tonie, a co pływa. Spróbuj ustawić olejowi 1,2.|Density decides what sinks and what floats. Try setting oil to 1.2.')), s.custom && h('button', { class: 'btn ghost danger', onclick: del }, L('Usuń substancję|Delete substance')))));
 };
 
 /* ---- zadanie od nauczyciela ---- */
@@ -1377,7 +1728,7 @@ KS.importImage = () => {
   };
 };
 KS.help = () => dlg(L('Jak to działa|How it works'),
-  h('div', { class: 'help' }, h('p', null, L('Wybierz słoik i maluj. Każdy piksel sam wie, czy ma spływać, unosić się, palić czy rosnąć. Gdy spotkają się dwie substancje, sprawdzamy tablicę reakcji.|Pick a jar and paint. Each pixel knows whether to flow, rise, burn or grow. When two substances meet, the reaction table decides.')),
+  h('div', { class: 'help' }, h('p', null, L('Wybierz słoik i maluj. Każdy piksel sam wie, czy ma spływać, unosić się, palić czy rosnąć. Gdy spotkają się dwie substancje, sprawdzamy tablicę reakcji.|Pick a jar and paint. Each pixel knows whether to flow, rise, burn or grow. When two substances meet, the reaction table decides.')), h('p', null, L('Pędzel niczego nie ściera: ogień i lawa rozgrzewają przeszkody, a ciecze ustępują miejsca. Do ścierania służy gąbka.|The brush never erases: fire and lava heat whatever is in the way, and liquids move aside. Use the sponge to wipe things off.')),
     h('h3', null, L('Klawisze|Keys')), h('dl', { class: 'keys' }, [[L('Spacja|Space'), 'Start lub pauza|Play or pause'], ['.', 'Jeden krok|One step'], ['Z', 'Cofnij|Undo'], ['R', 'Od nowa|Start again'], ['[ ]', 'Wielkość pędzla (też kółko myszy)|Brush size (or mouse wheel)'], ['1–9', 'Słoiki|Jars'], ['E', 'Gąbka|Sponge'], ['L', 'Lupa|Lens'], ['T', 'Termowizja|Thermal view'], ['K', 'Kapibara|Capybara'], ['M', 'Dźwięk|Sound'], ['← ↑ ↓ → Enter', 'Malowanie bez myszy, po kliknięciu tablicy|Painting without a mouse, after clicking the board']].flatMap(([k, t]) => [h('dt', null, h('kbd', null, k)), h('dd', null, L(t))])),
     h('h3', null, L('Dla nauczyciela|For teachers')), h('p', null, L('W zakładce Reguły zmienisz reakcje, dodasz własne substancje i ułożysz zadanie z linkiem dla klasy. Ukryta reguła zamienia lekcję w zagadkę badawczą. Dane z wykresu pobierzesz jako CSV.|Under Rules you can change reactions, add substances and build a challenge with a link for your class. A hidden rule turns the lesson into a research riddle. Chart data can be downloaded as CSV.')),
     h('h3', null, L('To jest model|This is a model')), h('p', null, L('Reguły są uproszczone: piksele nie mają prawdziwej masy ani ciśnienia, a reakcje biegną szybciej niż naprawdę. Kwasów i ognia używaj tylko na ekranie. To nie jest instrukcja doświadczeń.|The rules are simplified: pixels have no real mass or pressure, and reactions run faster than in reality. Keep acids and fire on the screen. These are not instructions for experiments.')),

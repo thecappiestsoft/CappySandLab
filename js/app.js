@@ -20,12 +20,14 @@ const fmt = n => Math.round(n).toLocaleString(KS.lang === 'en' ? 'en-GB' : 'pl-P
 /* ---- stan ---- */
 const store = KS.store = Object.assign({ stars: {}, seen: {}, sound: true, theme: '', lang: (navigator.language || 'pl').toLowerCase().startsWith('pl') ? 'pl' : 'en', hello: false }, (() => { try { return JSON.parse(localStorage.getItem('kapisandlab')) || {}; } catch (e) { return {}; } })());
 const persist = KS.persist = () => { try { localStorage.setItem('kapisandlab', JSON.stringify(store)); } catch (e) { /* tryb prywatny: gramy bez zapisu */ } };
-const A = KS.app = { view: 'lab', level: null, sim: null, capy: null, run: true, started: true, speed: 1, tool: 'brush', sub: 'water', radius: 3, thermal: false, spent: 0, hold: 0, over: '', undo: [], hist: [], every: 15, hint: 0, goals: [], tries: 0, message: '' };
+const A = KS.app = { view: 'lab', level: null, sim: null, capy: null, run: true, started: true, speed: 1, tool: 'brush', sub: 'water', radius: 3, thermal: false, spent: 0, hold: 0, over: '', cat: 'liquid', undo: [], hist: [], every: 15, hint: 0, goals: [], tries: 0, message: '' };
 const cur = { on: false, x: 80, y: 50, r: 3, down: false, px: 0, py: 0 };
 let R, calm = false;
 
 KS.SCENES = [
-  { name: 'Dolina|Valley', capy: [70, 66], build: [['rect', 'soil', 0, 84, 160, 16], ['line', 'soil', 0, 72, 40, 84, 16], ['rect', 'water', 56, 84, 44, 10], ['rect', 'sand', 50, 84, 6, 3], ['rect', 'sand', 100, 84, 6, 3], ['rect', 'plant', 0, 70, 6, 2], ['tree', 'plant', 13, 75], ['tree', 'plant', 36, 82], ['rect', 'rock', 108, 78, 50, 8], ['rect', 'rock', 113, 71, 40, 7], ['rect', 'rock', 118, 64, 30, 7], ['rect', 'rock', 122, 57, 22, 7], ['rect', 'lava', 129, 58, 8, 22]] },
+  { name: 'Dolina|Valley', capy: [66, 66], build: [['rect', 'soil', 0, 84, 160, 16], ['line', 'soil', 0, 72, 40, 84, 16], ['rect', 'water', 56, 84, 44, 10], ['rect', 'sand', 50, 84, 6, 3], ['rect', 'sand', 100, 84, 6, 3], ['rect', 'plant', 0, 70, 6, 2], ['tree', 'plant', 13, 75], ['tree', 'plant', 36, 82], ['rect', 'rock', 108, 78, 50, 8], ['rect', 'rock', 113, 71, 40, 7], ['rect', 'rock', 118, 64, 30, 7], ['rect', 'rock', 122, 57, 22, 7], ['rect', 'lava', 129, 58, 8, 22], ['rect', 'plant', 17, 78, 14, 2], ['rect', 'plant', 60, 91, 4, 3], ['rect', 'plant', 88, 90, 3, 4], ['rect', 'snail', 24, 77, 1, 1], ['rect', 'bee', 26, 60, 1, 1], ['rect', 'fish', 74, 90, 1, 1], ['rect', 'fish', 84, 88, 1, 1], ['rect', 'worm', 16, 94, 1, 1], ['rect', 'worm', 112, 94, 1, 1]] },
+  { name: 'Kuźnia|The forge', build: [['rect', 'brick', 0, 92, 160, 8], ['cup', 'brick', 14, 44, 34, 48, 3], ['rect', 'rust', 17, 80, 28, 9], ['rect', 'charcoal', 17, 70, 28, 10], ['rect', 'rust', 17, 62, 28, 8], ['rect', 'charcoal', 17, 56, 28, 6], ['line', 'brick', 66, 48, 104, 62, 3], ['rect', 'alu', 72, 40, 14, 10], ['cup', 'brick', 102, 72, 40, 20, 3], ['rect', 'rust', 105, 85, 34, 4], ['rect', 'lava', 69, 34, 18, 5]] },
+  { name: 'Elektrownia|Power station', build: [['rect', 'concrete', 0, 92, 160, 8], ['cup', 'glass', 10, 46, 56, 46], ['rect', 'water', 12, 60, 52, 30], ['rect', 'glass', 10, 44, 56, 2], ['rect', 'battery', 72, 60, 10, 6], ['rect', 'copper', 66, 54, 2, 10], ['rect', 'copper', 36, 54, 32, 1], ['rect', 'copper', 36, 54, 2, 32], ['rect', 'copper', 66, 62, 6, 2], ['rect', 'copper', 82, 62, 66, 1], ['rect', 'copper', 100, 63, 1, 8], ['rect', 'copper', 122, 63, 1, 8], ['rect', 'copper', 144, 63, 1, 8], ['rect', 'lamp', 98, 71, 5, 6], ['rect', 'lamp', 120, 71, 5, 6], ['rect', 'lamp', 142, 71, 5, 6]] },
   { name: 'Lodowiec|Glacier', capy: [12, 70], build: [['rect', 'rock', 0, 90, 160, 10], ['rect', 'cooler', 60, 88, 90, 2], ['rect', 'ice', 60, 66, 90, 22], ['rect', 'ice', 78, 54, 60, 12], ['rect', 'ice', 96, 44, 28, 10], ['rect', 'water', 34, 84, 26, 6], ['rect', 'rock', 0, 82, 32, 8], ['rect', 'salt', 100, 40, 12, 3]] },
   { name: 'Morze i wrak|Sea and wreck', build: [['rect', 'sand', 0, 92, 160, 8], ['rect', 'brine', 0, 56, 160, 36], ['rect', 'oil', 92, 52, 50, 4], ['line', 'iron', 40, 74, 50, 88, 3], ['rect', 'iron', 50, 87, 42, 3], ['line', 'iron', 92, 88, 102, 74, 3], ['rect', 'iron', 68, 62, 2, 25], ['rect', 'wood', 54, 76, 12, 11]] },
   { name: 'Łąka|Meadow', capy: [100, 60], build: KS.LEVELS.find(l => l.id === 'balance').build.concat([['rect', 'snail', 50, 82, 1, 1], ['rect', 'snail', 70, 82, 1, 1], ['rect', 'snail', 96, 82, 1, 1], ['rect', 'snail', 60, 82, 1, 1], ['rect', 'snail', 84, 82, 1, 1], ['rect', 'hedgehog', 110, 82, 1, 1]]), emitters: KS.LEVELS.find(l => l.id === 'balance').emitters },
@@ -35,7 +37,7 @@ KS.SCENES = [
 
 /* ---- światy ---- */
 const fresh = (subs, rules) => { const s = new KS.Sim(KS.W, KS.H, subs || KS.SUBSTANCES, rules || KS.REACTIONS, (Math.random() * 4e9) | 1); return s; };
-const clearRun = () => { A.undo = []; A.hist = []; A.every = 15; A.hold = 0; A.over = ''; A.spent = 0; A.message = ''; A.touched = false; $('toast').classList.remove('on'); $('result').hidden = true; if (R) R.sparks = []; };
+const clearRun = () => { A.undo = []; A.hist = []; A.every = 15; A.hold = 0; A.over = ''; A.spent = 0; A.message = ''; A.touched = false; $('toast').classList.remove('on'); $('result').hidden = true; if (R) { R.sparks = []; R.waves = []; R.shake = 0; } };
 KS.loadScene = sc => {
   const s = A.sim && !A.level ? A.sim : A.box ? A.box.sim : null; A.level = null; A.box = null; A.sim = fresh(s && s.subs, s && s.rules);
   try { A.sim.build(sc.build); } catch (e) { A.sim.clear(); } A.sim.emitters = KS.clone(sc.emitters || []); A.capy = sc.capy ? new KS.Capy(sc.capy[0], sc.capy[1]) : null; clearRun(); A.run = A.started = true; KS.show('lab');
@@ -66,7 +68,7 @@ const dab = (x, y) => {
   if (A.tool === 'sponge') { if (s.paint(x, y, A.radius, 'air')) snd.sponge(); const c = A.capy; if (c && x >= c.x && x < c.x + 15 && y >= c.y && y < c.y + 11) A.capy = null; return; }
   if (A.tool === 'capy') { A.capy = new KS.Capy(Math.max(0, Math.min(KS.W - 15, x - 7)), Math.max(0, Math.min(KS.H - 11, y - 5))); return; }
   if (A.tool !== 'brush') return;
-  if (!lv) { if (s.paint(x, y, A.radius, A.sub)) snd.pour(s.subs[s.idx[A.sub]].state); return; }
+  if (!lv) { if (s.paint(x, y, A.radius, A.sub, { push: true })) snd.pour(s.subs[s.idx[A.sub]].state); return; }
   const left = lv.budget[0] - A.spent; if (left <= 0) { snd.empty(); toast(L('Słoiki są puste. Cofnij ruch albo zacznij od nowa.|The jars are empty. Undo or start again.')); return; }
   const n = s.paint(x, y, A.radius, A.sub, { soft: true, allow: lv.allow, max: left }); A.spent += n;
   if (n) snd.pour(s.subs[s.idx[A.sub]].state);
@@ -103,6 +105,7 @@ const tick = () => {
     if (!store.seen[o.id]) discover(o, e.i); if (Math.random() < 0.12) R.spark(e.i % KS.W, (e.i / KS.W) | 0, s.subs[s.type[e.i]] ? (s.type[e.i] ? s.subs[s.type[e.i]].color : '#ffe9a8') : '#fff', 1);
   }
   s.events.length = 0;
+  for (const b of s.booms) { R.boom(b); snd.boom(b.R); } s.booms.length = 0;
   if (s.tick % A.every === 0) { A.hist.push({ t: s.tick, c: s.counts() }); if (A.hist.length > 240) { A.hist = A.hist.filter((_, i) => i % 2 === 0); A.every *= 2; } }
   if (A.level && s.tick % 5 === 0) judge();
 };
@@ -141,7 +144,7 @@ const known = () => KS.REACTIONS.map(r => r.id).concat(Object.keys(KS.PHASES));
 KS.knownIds = known;
 const discover = (o, i) => {
   if (o.rule && o.rule.secret) return; if (!A.touched || store.seen[o.id] || !known().includes(o.id)) return; store.seen[o.id] = 1; persist(); snd.discover(); R.spark(i % KS.W, (i / KS.W) | 0, '#ffd75e', 14);
-  toast(L('Nowe w zeszycie: |New in your notebook: ') + KS.ruleTitle(o), () => KS.show('book')); navState();
+  toast(L('Nowe w zeszycie: |New in your notebook: ') + KS.ruleTitle(o), () => KS.show('book')); navState(); mates();
 };
 
 /* ---- panele ---- */
@@ -162,13 +165,23 @@ const theme = () => { document.documentElement.dataset.theme = store.theme || (m
 const lang = KS.setLang = () => { KS.lang = store.lang; document.documentElement.lang = KS.lang; document.title = L('KapiSandLab – piaskownica pikseli z chemią i fizyką|KapiSandLab – a pixel sandbox with chemistry and physics'); $('view').setAttribute('aria-label', L('Tablica do malowania substancjami|Board for painting with substances')); $('footNote').textContent = L('Model uproszczony, nie instrukcja doświadczeń.|A simplified model, not instructions for experiments.'); nav(); drawAll(); if (A.view !== 'lab') KS.show(A.view); };
 
 /* półka ze słoikami */
-const jar = s => h('button', { class: 'jar ' + s.state, 'data-s': s.id, 'aria-pressed': A.sub === s.id && A.tool === 'brush', title: L(s.name) + (s.info ? '. ' + L(s.info) : ''), onclick: () => { A.sub = s.id; A.tool = 'brush'; snd.jar(); shelfState(); ledgeState(); } },
+const jar = s => h('button', { class: 'jar ' + s.state, 'data-s': s.id, 'aria-pressed': A.sub === s.id && A.tool === 'brush', title: L(s.name) + (s.info ? '. ' + L(s.info) : ''), onclick: () => { A.sub = s.id; A.tool = 'brush'; snd.jar(); shelfState(); ledgeState(); mates(); } },
   h('span', { class: 'glass' }, h('span', { class: 'fill', style: `background-image:url(${KS.texture(s)})` })), h('span', { class: 'lab-t' }, L(s.name)));
+const pickJar = id => { A.sub = id; A.tool = 'brush'; const s = A.sim.subs[A.sim.idx[id]]; if (s) A.cat = KS.GROUPS[s.group] ? s.group : 'own'; snd.jar(); shelf(); ledgeState(); };
+const ICONS = { liquid: 'water', powder: 'sand', solid: 'rock', gas: 'steam', heat: 'fire', power: 'lamp', boom: 'gunpowder', life: 'snail' };
 const shelf = () => {
   const el = $('shelf'), subs = A.sim.subs; el.classList.toggle('few', !!A.level);
   if (A.level) { el.replaceChildren(h('div', { class: 'grp' }, h('h3', null, L('Twoje słoiki|Your jars')), h('div', { class: 'jars' }, A.level.jars.map(id => subs[A.sim.idx[id]]).filter(Boolean).map(jar)))); return; }
-  const own = subs.filter(s => s.id !== 'air' && !KS.GROUPS[s.group]);
-  el.replaceChildren(...Object.entries(KS.GROUPS).map(([g, n]) => { const l = subs.filter(s => s.group === g); return l.length && h('div', { class: 'grp' }, h('h3', null, L(n)), h('div', { class: 'jars' }, l.map(jar))); }).filter(Boolean), ...(own.length ? [h('div', { class: 'grp' }, h('h3', null, L('Własne|Your own')), h('div', { class: 'jars' }, own.map(jar)))] : []));
+  const own = subs.filter(s => s.id !== 'air' && !KS.GROUPS[s.group]), cats = Object.entries(KS.GROUPS).concat(own.length ? [['own', 'Własne|Your own']] : []), cat = cats.some(c => c[0] === A.cat) ? A.cat : 'liquid', list = cat === 'own' ? own : subs.filter(s => s.group === cat);
+  el.replaceChildren(h('div', { class: 'cats' }, cats.map(([g, n]) => { const s = g === 'own' ? own[0] : subs[A.sim.idx[ICONS[g]]] || subs[1]; return h('button', { 'aria-pressed': g === cat, onclick: () => { A.cat = g; snd.click(); shelf(); const b = document.querySelector('.cats [aria-pressed=true]'); if (b) b.focus({ preventScroll: true }); } }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(s)})` }), L(n)); })),
+    h('div', { class: 'grp' }, h('div', { class: 'jars' }, list.map(jar))), h('div', { id: 'mates', class: 'grp mates' })); mates();
+};
+/* z czym reaguje wybrana substancja: odkryte widać, nieodkryte zachęcają do prób */
+const mates = () => {
+  const el = $('mates'), s = A.sim.subs[A.sim.idx[A.sub]]; if (!el || !s) return;
+  const m = new Map(); for (const r of A.sim.rules) if (!r.off && !r.secret && (r.a === s.id || r.b === s.id)) { const o = r.a === s.id ? r.b : r.a; m.set(o, m.get(o) || !!store.seen[r.id] || !known().includes(r.id)); }
+  const got = [...m.values()].filter(Boolean).length;
+  el.replaceChildren(h('h3', null, L(s.name)), h('p', { class: 'small' }, L(s.info || '')), m.size ? h('p', { class: 'small' }, L('Odkryte reakcje|Reactions discovered') + `: ${got} / ${m.size}`) : '', h('div', { class: 'pairs' }, [...m].sort((a, b) => b[1] - a[1]).map(([id, ok]) => { const o = A.sim.subs[A.sim.idx[id]]; return !o ? '' : ok ? h('button', { title: L(o.name), 'aria-label': L(o.name), onclick: () => pickJar(id) }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(o)})` })) : h('span', { class: 'sw q', title: L('Jeszcze nieodkryte|Not discovered yet') }, '?'); })));
 };
 const shelfState = () => document.querySelectorAll('.jar').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === A.sub && A.tool === 'brush'));
 
@@ -216,6 +229,7 @@ const goalLine = (g, q) => {
   if (!q) return ['', 0]; const nm = g.s ? KS.nameOf(g.s) : '';
   if (q.kind === 'taps') return [q.ok ? L('Kran zakręcony|The tap is dry') : L('Z kranu poleci jeszcze|Still to come from the tap') + ` ${fmt(q.val)}`, q.ok ? 1 : 0];
   if (q.kind === 'capy') return [L('Kapibara na trawie|Capybara on the grass'), q.val]; if (q.kind === 'bath') return [L('Kąpiel|Bath') + `: ${(Math.min(g.bath, q.val) / 60).toFixed(1)} / ${g.bath / 60} s` + (q.temp != null ? `, ${Math.round(q.temp)}°C` : ''), q.part];
+  if (q.kind === 'lit') return [L('Świecące piksele żarówki|Glowing bulb pixels') + `: ${q.val} / ${g.lit}`, q.part];
   if (q.kind === 'order') return [g.order.map((id, i) => `${KS.nameOf(id)} ${Math.min(q.n[i], g.each)}/${g.each}`).join(', '), q.part];
   if (g.min != null && g.max != null) return [`${nm}: ${fmt(q.val)} (${fmt(g.min)}–${fmt(g.max)})`, q.part];
   if (g.max != null) return [`${nm}: ${fmt(q.val)}, ` + (g.max ? L('najwyżej|at most') + ' ' + fmt(g.max) : L('ma być 0|must reach 0')), q.ok ? 1 : 0]; return [`${nm}: ${fmt(q.val)} / ${fmt(g.min)}`, q.part];
@@ -235,7 +249,7 @@ const lens = () => {
   if (!cur.on || x < 0 || y < 0 || x >= KS.W || y >= KS.H) { if (!el.dataset.e) { el.dataset.e = 1; el.replaceChildren(h('p', { class: 'small' }, L('Najedź na piksel, a zobaczysz jego właściwości i ostatnią reakcję.|Hover over a pixel to see its properties and latest reaction.'))); } return; }
   delete el.dataset.e; const s = A.sim, i = y * KS.W + x, u = s.subs[s.type[i]], w = s.whyList[s.why[i]];
   let why = null; if (w) { const sec = w.rule && w.rule.secret; why = h('div', { class: 'why' }, h('b', null, sec ? L('Ukryta reguła|Hidden rule') : KS.ruleTitle(w)), h('p', null, sec ? L('Tu zaszła reakcja, której jeszcze nie znasz.|A reaction you do not know yet happened here.') : L(w.rule ? w.rule.note : (KS.PHASES[w.id] || ['', ''])[1]))); }
-  el.replaceChildren(h('div', { class: 'lhead' }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(u)})` }), h('div', null, h('b', null, L(u.name)), h('span', null, L(KS.STATES[u.state])))),
+  el.replaceChildren(h('div', { class: 'lhead' }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(u)})` }), h('div', null, h('b', null, L(u.name)), h('span', null, L(KS.STATES[u.state]) + (s.burn[i] ? L(', płonie|, burning') : '') + (s.spark[i] ? L(', płynie prąd|, carrying current') : '')))),
     h('dl', null, h('dt', null, L('Temperatura|Temperature')), h('dd', null, `${Math.round(s.temp[i])}°C`), h('dt', null, L('Gęstość|Density')), h('dd', null, u.density < 0.01 ? L('bardzo mała (gaz)|very low (gas)') : `${String(u.density).replace('.', KS.lang === 'en' ? '.' : ',')} g/cm³`)), why || (u.info ? h('p', { class: 'small' }, L(u.info)) : ''));
 };
 const chart = () => {

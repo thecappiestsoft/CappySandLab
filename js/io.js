@@ -22,21 +22,23 @@ IO.clean = o => {
   if (!o || typeof o !== 'object' || o.width !== KS.W || o.height !== KS.H || typeof o.grid !== 'string' || !Array.isArray(o.ids)) bad();
   let subs = KS.SUBSTANCES, rules = KS.REACTIONS;
   if (o.substances) {
-    if (!Array.isArray(o.substances) || o.substances.length > 60) bad(); const used = new Set();
+    if (!Array.isArray(o.substances) || o.substances.length > 120) bad(); const used = new Set();
     subs = o.substances.map(s => {
       if (!s || !ID.test(s.id) || used.has(s.id) || !KS.STATES[s.state] || !/^#[0-9a-f]{6}$/i.test(s.color)) bad(); used.add(s.id);
       const r = { id: s.id, name: str(s.name, 80), color: s.color, state: s.state, density: num(s.density, 0, 25, 1), k: num(s.k, 0, 1, 0.2), group: KS.GROUPS[s.group] ? s.group : '' };
       if (s.info) r.info = str(s.info, 300);
-      [['t', -200, 2000], ['hold', -200, 2000], ['life', 1, 5000], ['flow', 1, 8], ['energy', 1, 3000], ['food', 0, 3000], ['brood', 10, 3000], ['speed', 0, 1]].forEach(([f, a, b]) => { if (s[f] != null) r[f] = num(s[f], a, b, a); });
-      ['hot', 'cold'].forEach(f => { if (Array.isArray(s[f]) && ID.test(s[f][1])) r[f] = [num(s[f][0], -270, 3000, 0), s[f][1]]; }); if (s.grows) r.grows = true; if (ID.test(s.leave)) r.leave = s.leave; if (s.custom) r.custom = true; return r;
+      [['t', -200, 2000], ['hold', -200, 2000], ['life', 1, 5000], ['flow', 1, 8], ['energy', 1, 30000], ['food', 0, 3000], ['brood', 10, 60000], ['speed', 0, 1], ['warm', 0, 2000], ['tough', 0.5, 20], ['chill', 0, 60]].forEach(([f, a, b]) => { if (s[f] != null) r[f] = num(s[f], a, b, a); });
+      ['hot', 'cold'].forEach(f => { if (Array.isArray(s[f]) && ID.test(s[f][1])) r[f] = [num(s[f][0], -270, 3000, 0), s[f][1]]; }); if (s.grows) r.grows = true; if (ID.test(s.leave)) r.leave = s.leave;
+      ['emit', 'dies', 'char', 'crush'].forEach(f => { if (ID.test(s[f])) r[f] = s[f]; }); ['cond', 'wet', 'lamp', 'climb', 'hardy', 'perm'].forEach(f => { if (s[f]) r[f] = true; }); if (['crawl', 'swim', 'fly', 'dig'].includes(s.move)) r.move = s.move;
+      if (s.burn && typeof s.burn === 'object') { const b = s.burn; r.burn = { at: num(b.at, 30, 3000, 250), time: num(b.time, 1, 5000, 100), T: num(b.T, 50, 2500, 700), to: ID.test(b.to) ? b.to : 'air', p: num(b.p, 0, 1, 0.3), fl: num(b.fl, 0, 1, 0.2), c: num(b.c, 0, 1, 0.1) }; ['self', 'wet', 'boom'].forEach(f => { if (b[f]) r.burn[f] = true; }); } if (s.custom) r.custom = true; return r;
     }); if (!subs.length || subs[0].id !== 'air') bad();
   }
   if (o.reactions) {
-    if (!Array.isArray(o.reactions) || o.reactions.length > 180) bad();
+    if (!Array.isArray(o.reactions) || o.reactions.length > 320) bad();
     rules = o.reactions.map((r, i) => {
       if (!r || !Array.isArray(r.to) || ![r.a, r.b, r.to[0], r.to[1]].every(v => ID.test(v))) bad();
       const c = { id: str(r.id, 60) || 'r' + i, a: r.a, b: r.b, to: [r.to[0], r.to[1]], chance: num(r.chance, 0, 1, 0.1), title: str(r.title, 120), note: str(r.note, 600) };
-      if (r.tmin != null) c.tmin = num(r.tmin, -270, 3000, 0); if (r.tmax != null) c.tmax = num(r.tmax, -270, 3000, 0); if (r.heat) c.heat = num(r.heat, -200, 500, 0); if (r.off) c.off = true; if (r.secret) c.secret = true; return c;
+      if (r.tmin != null) c.tmin = num(r.tmin, -270, 3000, 0); if (r.tmax != null) c.tmax = num(r.tmax, -270, 3000, 0); if (r.heat) c.heat = num(r.heat, -200, 1000, 0); ['foam', 'spark'].forEach(f => { if (r[f]) c[f] = num(r[f], 0, 1, 0); }); if (ID.test(r.gas)) c.gas = r.gas; if (r.off) c.off = true; if (r.secret) c.secret = true; return c;
     });
   }
   if (o.ids.length > 250) bad(); const at = {}; subs.forEach((s, i) => { at[s.id] = i; }); const map = o.ids.map(i => at[i] == null ? 0 : at[i]);
@@ -44,7 +46,7 @@ IO.clean = o => {
   const w = { subs, rules, grid }; if (Array.isArray(o.capy)) w.capy = [num(o.capy[0], 0, KS.W - 15, 60), num(o.capy[1], 0, KS.H - 11, 20)];
   if (o.task && typeof o.task === 'object') {
     const t = o.task, G = (Array.isArray(t.goals) ? t.goals : []).slice(0, 4).filter(g => g && at[g.s] != null).map(g => { const q = { s: g.s }; if (g.min != null) q.min = num(g.min, 0, 16000, 1); if (g.max != null) q.max = num(g.max, 0, 16000, 0); return q; });
-    const lim = Math.round(num(t.limit, 1, 99999, 99999)); w.task = { id: 'task', custom: true, title: str(t.title, 60), goal: str(t.goal, 400), jars: (Array.isArray(t.jars) ? t.jars : []).filter(j => at[j]).slice(0, 60), goals: G, hold: 30, limit: lim, budget: [lim, Math.round(lim * 0.7), Math.round(lim * 0.45)], hints: [], lesson: str(t.lesson, 400) };
+    const lim = Math.round(num(t.limit, 1, 99999, 99999)); w.task = { id: 'task', custom: true, title: str(t.title, 60), goal: str(t.goal, 400), jars: (Array.isArray(t.jars) ? t.jars : []).filter(j => at[j]).slice(0, 120), goals: G, hold: 30, limit: lim, budget: [lim, Math.round(lim * 0.7), Math.round(lim * 0.45)], hints: [], lesson: str(t.lesson, 400) };
   }
   return w;
 };
@@ -78,7 +80,7 @@ IO.readImage = file => new Promise((ok, no) => {
     /* najczęstsze kolory, wyraźnie różne od siebie; reszta dołącza do najbliższego */
     const cols = []; for (const [k] of [...count].sort((a, b) => b[1] - a[1])) if (cols.length < 16 && cols.every(q => dist(q, k) > 160)) cols.push(k);
     const near = new Map(); const idx = Int16Array.from(px, p => { if (p < 0) return -1; let r = near.get(p); if (r == null) { r = 0; cols.forEach((q, i) => { if (dist(q, p) < dist(cols[r], p)) r = i; }); near.set(p, r); } return r; });
-    const sub = KS.SUBSTANCES.slice(1).filter(s => !['smoke', 'steam', 'heater', 'cooler', 'snail', 'hedgehog', 'fire', 'co2', 'oxygen', 'hydrogen'].includes(s.id)), hex = k => '#' + k.toString(16).padStart(6, '0');
+    const sub = ['water', 'oil', 'acid', 'base', 'sand', 'soil', 'salt', 'snow', 'charcoal', 'rust', 'iron', 'copper', 'rock', 'glass', 'wood', 'ice', 'brick', 'lava', 'plant'].map(id => KS.SUBSTANCES.find(s => s.id === id)), hex = k => '#' + k.toString(16).padStart(6, '0');
     ok({ idx, colors: cols.map((k, i) => ({ hex: hex(k), n: idx.reduce((a, v) => a + (v === i), 0), to: sub.slice().sort((a, b) => dist(parseInt(a.color.slice(1), 16), k) - dist(parseInt(b.color.slice(1), 16), k))[0].id })) });
   }; im.src = u;
 });

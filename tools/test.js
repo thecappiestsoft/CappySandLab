@@ -18,7 +18,14 @@ if (!only) {
   s = new KS.Sim(40, 40); s.build([['cup', 'iron', 10, 20, 20, 12]]); s.rect('water', 12, 24, 16, 6); s.rect('heater', 10, 32, 20, 2); run(s, 1500); ok(s.seen.get('water>steam') > 20, 'woda na grzałce wrze');
   s = new KS.Sim(40, 40); s.rect('acid', 0, 30, 20, 10); s.rect('base', 20, 30, 20, 10); run(s, 3000); ok(n(s, 'acid') < 4 && n(s, 'base') < 4, 'kwas i zasada zobojętniają się 1:1');
   s = new KS.Sim(40, 40); s.rect('glass', 0, 30, 40, 10); s.rect('acid', 0, 20, 40, 10); run(s, 1000); ok(n(s, 'glass') === 400, 'kwas nie rusza szkła');
-  s = new KS.Sim(40, 40); s.rect('wood', 5, 20, 30, 20); s.rect('fire', 5, 17, 30, 3); run(s, 4000); ok(n(s, 'wood') < 450, `drewno się pali (zostało ${n(s, 'wood')} z 600)`);
+  s = new KS.Sim(40, 40); s.rect('wood', 5, 20, 30, 20); s.rect('fire', 5, 17, 30, 3); run(s, 4000); ok(n(s, 'wood') < 450 && n(s, 'charcoal') > 50, `drewno się pali i zostawia węgiel (drewno ${n(s, 'wood')}, węgiel ${n(s, 'charcoal')})`);
+  for (const [hot, floor] of [['lava', 'rock'], ['lava', 'soil'], ['fire', 'rock'], ['fire', 'soil']]) { s = new KS.Sim(60, 40); s.rect(floor, 0, 25, 60, 15); for (let i = 0; i < 120; i++) { s.paint(30, 25, 8, hot, { push: true }); s.step(); } run(s, 600); ok(n(s, floor) >= 900, `${hot} nie niszczy: ${floor} (${n(s, floor)}/900)`); }
+  s = new KS.Sim(60, 40); s.rect('water', 0, 20, 60, 20); s.paint(30, 30, 5, 'rock', { push: true }); ok(n(s, 'water') === 1200 && n(s, 'rock') > 60, `skała włożona do wody wypiera ją, a nie kasuje (${n(s, 'water')}, ${n(s, 'rock')})`);
+  s = new KS.Sim(60, 40); s.build([['rect', 'iron', 10, 10, 30, 3], ['cup', 'iron', 10, 13, 30, 14, 3], ['rect', 'wood', 13, 13, 24, 11], ['rect', 'heater', 10, 27, 30, 2]]); run(s, 5000); ok(n(s, 'charcoal') > 60 && !s.seen.get('wood>fire'), `bez powietrza drewno się zwęgla (${n(s, 'charcoal')})`);
+  s = new KS.Sim(80, 60); s.build([['rect', 'rock', 0, 40, 80, 20], ['rect', 'gunpowder', 30, 30, 20, 10], ['rect', 'fire', 30, 28, 20, 2]]); const solid0 = n(s, 'rock'); run(s, 400); ok(n(s, 'gravel') > 40 && n(s, 'rock') + n(s, 'gravel') === solid0, `wybuch kruszy skałę na żwir (${n(s, 'gravel')}), nic nie ginie`);
+  s = new KS.Sim(60, 40); s.build([['rect', 'battery', 2, 20, 4, 4], ['rect', 'copper', 6, 21, 30, 1], ['rect', 'lamp', 36, 20, 3, 3], ['rect', 'lamp', 50, 20, 3, 3]]); run(s, 60); ok(KS.goalState({ lit: 9 }, s).val === 9, 'prąd zapala tylko podłączoną żarówkę');
+  s = new KS.Sim(60, 40); s.build([['rect', 'brick', 0, 34, 60, 6], ['rect', 'rust', 15, 31, 30, 3], ['rect', 'malu', 15, 26, 30, 4]]); run(s, 1500); ok(s.seen.get('malu+rust') > 10 && n(s, 'iron') + n(s, 'miron') > 20, 'płynne aluminium wypiera żelazo z rdzy');
+  s = new KS.Sim(60, 40); s.build([['rect', 'rock', 0, 38, 60, 2], ['rect', 'glass', 20, 20, 1, 18], ['rect', 'plant', 2, 35, 16, 3], ['rect', 'snail', 30, 36, 1, 1]]); run(s, 400); ok(n(s, 'snail') === 1, 'ślimak chodzi i żyje');
   const ids = new Set(KS.SUBSTANCES.map(x => x.id)); ok(KS.REACTIONS.every(r => [r.a, r.b, ...r.to].every(x => ids.has(x))), 'reguły używają istniejących substancji');
   ok(new Set(KS.REACTIONS.map(r => r.id)).size === KS.REACTIONS.length, 'identyfikatory reguł są różne');
   ok(KS.REACTIONS.every(r => r.title.includes('|') && r.note.includes('|')) && KS.LEVELS.every(l => [l.title, l.goal, l.lesson, ...l.hints].every(t => t.split('|').length === 2)), 'wszystkie teksty mają wersję angielską');
@@ -36,6 +43,10 @@ const SOL = {
   neutral: [pour('base', 80, 60, 5, 224)], wreck: [row('salt', 40, 120, 70), pour('water', 80, 40, 8, 440, 120)],
   hydro: [pour('hydrogen', 80, 40, 6, 190), pour('fire', 80, 30, 2, 9, 300)], garden: [row('seed', 60, 100, 70), pour('water', 80, 50, 14, 190, 150)],
   lungs: [row('seed', 46, 114, 80), pour('water', 80, 60, 16, 95, 150)], balance: [pour('snail', 50, 80, 6, 4), pour('snail', 105, 80, 6, 4)],
+  kiln: [row('heater', 52, 107, 71)], foundry: [pour('lava', 49, 42, 3, 65), pour('lava', 62, 46, 3, 55)], volcano: [pour('soda', 80, 60, 10, 130), pour('vinegar', 80, 50, 10, 140, 60)],
+  smelter: [pour('fire', 80, 74, 6, 36)], bridge: [pour('cement', 79, 60, 12, 225)], recyclers: [row('mushroom', 46, 46, 83), row('mushroom', 56, 56, 83), row('mushroom', 66, 66, 83), row('mushroom', 76, 76, 83), row('mushroom', 86, 86, 83), row('mushroom', 96, 96, 83), row('mushroom', 106, 106, 83), row('mushroom', 114, 114, 83)],
+  circuit: [row('copper', 20, 47, 75), wall('copper', 20, 76, 81), wall('copper', 48, 75, 82), wall('copper', 105, 60, 82), row('copper', 106, 138, 60)], split: [wall('copper', 80, 42, 92)],
+  rail: [pour('thermite', 79, 58, 6, 100), pour('fire', 79, 58, 4, 16, 90)], quarry: [pour('gunpowder', 81, 84, 2, 55), pour('fire', 83, 82, 3, 18, 100)],
   onsen: Array.from({ length: 22 }, (_, i) => pour('lava', i % 2 ? 57 : 103, 72, 1, 2, i * 10)), alchemy: [pour('mruk', 50, 50, 4, 60), pour('bulgot', 50, 40, 4, 50, 100), pour('kapiryt', 50, 40, 4, 90, 1500)]
 };
 /* bez argumentu: każde zadanie w osobnym procesie, kilka naraz */

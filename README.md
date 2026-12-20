@@ -6,8 +6,8 @@
 
 ## Co jest w środku
 
-- **Piaskownica**: 29 substancji, 35 reakcji i 7 przemian stanu skupienia, temperatura na całej tablicy, 6 gotowych scenek, kapibara.
-- **19 zadań** w pięciu działach: ciecze i gęstość, ogień i ciepło, reakcje chemiczne, życie, zagadki. Gwiazdki zależą od liczby zużytych pikseli, nie od pośpiechu. Czas rusza dopiero z pierwszym ruchem, a każdy ruch można cofnąć.
+- **Piaskownica**: 65 substancji, 59 reakcji i 32 przemiany pod wpływem ciepła, ognia, prądu lub wybuchu, temperatura na całej tablicy, 8 gotowych scenek, kapibara, ślimaki, jeże, ryby, pszczoły i dżdżownice.
+- **29 zadań** w sześciu działach: ciecze i gęstość, ogień i ciepło, reakcje chemiczne, życie, prąd i wybuchy, zagadki. Gwiazdki zależą od liczby zużytych pikseli, nie od pośpiechu. Czas rusza dopiero z pierwszym ruchem, a każdy ruch można cofnąć.
 - **Zeszyt odkryć**: każda nowa reakcja na tablicy dopisuje się razem z krótkim wyjaśnieniem i równaniem.
 - **Pod lupą**: właściwości wskazanego piksela i reguła, która właśnie zadziałała. Do tego termowizja i wykres ilości substancji w czasie z eksportem CSV.
 - **Reguły świata**: edytor reakcji ułożony jak zdanie („Gdy A dotknie B…”) z próbą na żywo oraz edytor substancji.

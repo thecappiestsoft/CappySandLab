@@ -5,7 +5,7 @@
 'use strict';
 const KS = root.KS;
 KS.CHAPTERS = [
-  ['Ciecze i gęstość|Liquids and density', 'water'], ['Ogień i ciepło|Fire and heat', 'fire'], ['Reakcje chemiczne|Chemical reactions', 'acid'], ['Życie|Life', 'plant'], ['Zagadki|Riddles', 'hydrogen']
+  ['Ciecze i gęstość|Liquids and density', 'water'], ['Ogień i ciepło|Fire and heat', 'fire'], ['Reakcje chemiczne|Chemical reactions', 'acid'], ['Życie|Life', 'plant'], ['Prąd i wybuchy|Current and explosions', 'copper'], ['Zagadki|Riddles', 'hydrogen']
 ];
 /* próbka X zachowuje się jak znana substancja, ale wygląda inaczej */
 const disguise = (id, as, name) => ({
@@ -48,7 +48,7 @@ KS.LEVELS = [
 { id: 'spring', ch: 1, title: 'Przyjdź, wiosno|Come, spring', jars: ['lava', 'salt'], budget: [120, 50, 26],
   goal: 'Stop lód, żeby woda spłynęła do nasion i wyrosła roślina.|Melt the ice so that water runs down to the seeds and a plant grows.',
   build: [['rect', 'soil', 0, 90, 160, 10], ['rect', 'cooler', 60, 52, 40, 2], ['rect', 'ice', 60, 34, 40, 18], ['rect', 'cooler', 62, 43, 36, 1], ['rect', 'seed', 40, 88, 18, 2], ['rect', 'seed', 102, 88, 18, 2]],
-  allow: [[50, 4, 60, 48]], goals: [{ s: 'plant', min: 110 }], hold: 30,
+  allow: [[50, 4, 60, 48]], goals: [{ s: 'plant', min: 85 }], hold: 30,
   hints: ['Kropla lawy ma 1200°C. Nie trzeba jej dużo.|A drop of lava is at 1200°C. You do not need much.', 'Sól też topi lód, ale solanka nie podleje nasion.|Salt melts ice too, but brine will not water the seeds.'],
   lesson: 'Topnienie to przemiana fizyczna: woda pozostaje wodą, zmienia się tylko jej stan skupienia. Energia z lawy rozbija kryształ lodu.|Melting is a physical change: water stays water and only its state changes. Energy from the lava breaks up the ice crystal.' },
 { id: 'still', ch: 1, title: 'Słodka woda z morza|Fresh water from the sea', jars: ['heater'], budget: [120, 60, 30],
@@ -63,6 +63,18 @@ KS.LEVELS = [
   goals: [{ s: 'glass', min: 45 }, { s: 'wood', min: 300 }], fail: [{ s: 'wood', min: 260 }], hold: 30,
   hints: ['Szkło powstaje tylko tam, gdzie lawa dotyka piasku.|Glass forms only where lava touches sand.', 'Rozprowadź lawę cienko po całej powierzchni małym pędzlem.|Spread the lava thinly over the whole surface with a small brush.'],
   lesson: 'Szkło to głównie stopiony piasek kwarcowy. W hucie dodaje się sodę, żeby topił się w niższej temperaturze.|Glass is mostly molten quartz sand. Glassworks add soda so that it melts at a lower temperature.' },
+{ id: 'kiln', ch: 1, title: 'Węglarz|The charcoal burner', jars: ['heater'], budget: [160, 90, 60],
+  goal: 'Zamień drewno w węgiel, ale go nie spal.|Turn wood into charcoal without burning it.',
+  build: [['rect', 'iron', 50, 55, 60, 3], ['cup', 'iron', 50, 58, 60, 13, 3], ['rect', 'wood', 53, 58, 54, 10], ['rect', 'brick', 46, 71, 4, 29], ['rect', 'brick', 110, 71, 4, 29]],
+  allow: [[50, 71, 60, 14]], goals: [{ s: 'charcoal', min: 130 }], hold: 30,
+  hints: ['W zamkniętej skrzyni nie ma powietrza, więc drewno nie zapłonie.|There is no air in the closed box, so the wood cannot catch fire.', 'Żelazo świetnie przewodzi ciepło. Przyłóż grzałkę do dna skrzyni.|Iron conducts heat very well. Put the heater against the bottom of the box.'],
+  lesson: 'Drewno ogrzane bez powietrza oddaje gazy i zostaje prawie czysty węgiel. Dawni węglarze robili to w kopcach przykrytych ziemią.|Wood heated without air gives off gases and leaves almost pure carbon. Charcoal burners did this in mounds covered with earth.' },
+{ id: 'foundry', ch: 1, title: 'Odlewnia|The foundry', jars: ['lava'], budget: [400, 200, 130],
+  goal: 'Przetop złom aluminiowy tak, żeby spłynął do formy.|Melt the aluminium scrap so that it runs into the mould.',
+  build: [['line', 'brick', 40, 52, 88, 68, 3], ['rect', 'brick', 38, 34, 3, 20], ['rect', 'alu', 44, 46, 10, 8], ['rect', 'alu', 58, 50, 8, 8], ['cup', 'brick', 86, 78, 36, 18, 3]],
+  allow: [[38, 4, 52, 54]], goals: [{ s: 'alu', z: [89, 70, 30, 25], min: 45 }], hold: 30,
+  hints: ['Aluminium topi się w 660°C, lawa ma 1200°C.|Aluminium melts at 660°C and lava is at 1200°C.', 'Polej lawą każdy kawałek złomu z góry. Reszta spłynie sama.|Pour lava over each piece of scrap. The rest will flow by itself.'],
+  lesson: 'Aluminium topi się łatwo, dlatego recykling puszek zużywa około 95% mniej energii niż produkcja nowego metalu z rudy.|Aluminium melts easily, so recycling cans uses about 95% less energy than making new metal from ore.' },
 /* ---------------- 3. Chemia ---------------- */
 { id: 'gate', ch: 2, title: 'Uwolnij kapibarę|Free the capybara', jars: ['acid', 'base'], budget: [200, 95, 65], capy: [24, 84],
   goal: 'Rozpuść żelazną bramę i wypuść kapibarę na trawę.|Dissolve the iron gate and let the capybara out to the grass.',
@@ -88,6 +100,22 @@ KS.LEVELS = [
   allow: [[48, 23, 64, 73]], goals: [{ s: 'water', z: [48, 60, 64, 36], min: 45 }], hold: 30,
   hints: ['Wodór zbiera się pod samym sufitem.|Hydrogen gathers right under the ceiling.', 'Najpierw wpuść sporo wodoru, dopiero potem jedną iskrę.|Let in plenty of hydrogen first, then add a single spark.'],
   lesson: 'Nazwa „wodór” znaczy „rodzący wodę”. Spalanie wodoru daje tylko wodę, dlatego mówi się o nim jak o czystym paliwie.|“Hydrogen” means “water-maker”. Burning it gives nothing but water, which is why it is called a clean fuel.' },
+{ id: 'volcano', ch: 2, title: 'Kuchenny wulkan|Kitchen volcano', jars: ['soda', 'vinegar'], budget: [700, 420, 300],
+  goal: 'Wypełnij naczynie dwutlenkiem węgla.|Fill the vessel with carbon dioxide.',
+  build: [['cup', 'glass', 54, 44, 52, 52]], allow: [[56, 4, 48, 90]], goals: [{ s: 'co2', z: [56, 40, 48, 54], min: 90 }], hold: 20,
+  hints: ['Wsyp sodę na dno, a potem zalej ją octem.|Put soda on the bottom, then pour vinegar on it.', 'Jeden piksel sody reaguje z jednym pikselem octu. Równe porcje to najmniej odpadów.|One pixel of soda reacts with one pixel of vinegar. Equal amounts waste the least.'],
+  lesson: 'Ocet i soda dają CO₂, wodę i octan sodu. CO₂ jest cięższy od powietrza, więc można go przelewać jak wodę i zgasić nim świeczkę.|Vinegar and soda give CO₂, water and sodium acetate. CO₂ is heavier than air, so you can pour it like water and put out a candle with it.' },
+{ id: 'smelter', ch: 2, title: 'Dymarka|The bloomery', jars: ['charcoal', 'fire', 'oxygen'], budget: [400, 120, 40],
+  goal: 'Odzyskaj żelazo z rdzy.|Win iron back from rust.',
+  build: [['cup', 'brick', 58, 56, 44, 42, 4]].concat(Array.from({ length: 18 }, (_, i) => ['rect', i % 2 ? 'charcoal' : 'rust', 62, 93 - i, 36, 1])), allow: [[62, 30, 36, 64]], goals: [{ s: 'iron', min: 110 }], hold: 30,
+  hints: ['Węgiel odbiera rdzy tlen, ale dopiero w żarze.|Charcoal takes oxygen from rust, but only when very hot.', 'Podpal węgiel od góry. Dalej żar schodzi w dół sam.|Light the charcoal from above. The glow then works its way down.'],
+  lesson: 'To redukcja: węgiel zabiera tlen, a zostaje metal. Tak wytapia się żelazo od trzech tysięcy lat, dziś w wielkich piecach.|This is reduction: carbon takes the oxygen away and the metal remains. Iron has been made like this for three thousand years, today in blast furnaces.' },
+{ id: 'bridge', ch: 2, title: 'Most dla kapibary|A bridge for the capybara', jars: ['cement', 'sand'], budget: [560, 330, 240], capy: [14, 56],
+  goal: 'Zbuduj w rowie przejście dla kapibary.|Build a crossing for the capybara in the ditch.',
+  build: [['rect', 'rock', 0, 70, 64, 30], ['rect', 'rock', 94, 70, 66, 30], ['rect', 'rock', 64, 92, 30, 8], ['rect', 'water', 64, 78, 30, 14], ['rect', 'plant', 120, 67, 36, 3]],
+  allow: [[64, 4, 30, 88]], goals: [{ capyIn: [104, 40, 56, 40] }], hold: 10,
+  hints: ['Cement twardnieje w wodzie, a nie na powietrzu.|Cement hardens in water, not in air.', 'Beton zajmuje też miejsce wody, którą związał. Wystarczy mniej cementu, niż się wydaje.|Concrete also takes up the space of the water it binds, so you need less cement than you think.'],
+  lesson: 'Cement reaguje z wodą i tworzy splecione kryształki. Już Rzymianie budowali z betonu porty, które stoją w morzu do dziś.|Cement reacts with water and forms interlocking crystals. The Romans built concrete harbours that still stand in the sea.' },
 /* ---------------- 4. Życie ---------------- */
 { id: 'garden', ch: 3, title: 'Ogródek na parapecie|Window garden', jars: ['seed', 'water'], budget: [600, 330, 240],
   goal: 'Wyhoduj bujną roślinę.|Grow a lush plant.',
@@ -113,20 +141,51 @@ KS.LEVELS = [
   allow: [[50, 4, 60, 88]], goals: [{ bath: 240 }], hold: 1,
   hints: ['Włącz termowizję i wrzucaj lawę po kropelce, z dala od kapibary.|Turn on thermal view and add lava drop by drop, away from the capybara.', 'Poczekaj, aż ciepło się rozejdzie. Za gorąco? Dorzuć lodu.|Wait for the heat to spread. Too hot? Add ice.'],
   lesson: 'Ciepło płynie od cieplejszego do zimniejszego, aż temperatury się wyrównają. Kapibary naprawdę kąpią się w gorących źródłach, na przykład w japońskich ogrodach zoologicznych.|Heat flows from hot to cold until temperatures even out. Capybaras really do bathe in hot springs, for example in Japanese zoos.' },
-/* ---------------- 5. Zagadki ---------------- */
-Object.assign({ id: 'samplex', ch: 4, title: 'Próbka X|Sample X', jars: ['x', 'water', 'ice', 'fire', 'acid'], budget: [9999, 9999, 9999],
+{ id: 'recyclers', ch: 3, title: 'Leśni sprzątacze|Forest recyclers', jars: ['mushroom'], budget: [60, 26, 14],
+  goal: 'Zamień powalony pień w żyzną ziemię.|Turn the fallen trunk into fertile soil.',
+  build: [['rect', 'soil', 0, 90, 160, 10], ['rect', 'wood', 40, 84, 80, 6], ['rect', 'plant', 4, 87, 26, 3], ['rect', 'plant', 130, 87, 26, 3]],
+  goals: [{ s: 'wood', max: 190 }], hold: 10,
+  hints: ['Grzybnia rośnie tylko tam, gdzie dotyka drewna.|The fungus only grows where it touches wood.', 'Kilka grzybów w różnych miejscach działa szybciej niż jedna kępa.|A few mushrooms in different places work faster than one clump.'],
+  lesson: 'Bez grzybów i bakterii las utonąłby w martwym drewnie. Destruenci oddają składniki mineralne glebie, a korzystają z nich nowe rośliny.|Without fungi and bacteria forests would drown in dead wood. Decomposers return minerals to the soil for new plants to use.' },
+/* ---------------- 5. Prąd i wybuchy ---------------- */
+{ id: 'circuit', ch: 4, title: 'Niech się świeci|Let there be light', jars: ['copper'], budget: [400, 170, 100],
+  goal: 'Doprowadź prąd z baterii do żarówki.|Bring current from the battery to the bulb.',
+  build: [['rect', 'wood', 0, 92, 160, 8], ['rect', 'battery', 12, 80, 8, 12], ['cup', 'glass', 46, 76, 62, 16], ['rect', 'brine', 48, 80, 58, 10], ['rect', 'wood', 134, 62, 16, 30], ['rect', 'lamp', 139, 54, 6, 8]],
+  goals: [{ lit: 30 }], hold: 60,
+  hints: ['Miedź przewodzi prąd, szkło i drewno nie.|Copper conducts current. Glass and wood do not.', 'Słona woda też przewodzi. Zanurz w niej oba końce drutu i oszczędź miedź.|Salt water conducts too. Dip both wire ends in it and save copper.'],
+  lesson: 'W metalu płyną elektrony, w solance jony soli. Prawdziwy obwód musi być zamknięty, tutaj dla uproszczenia wystarczy jeden przewód.|Electrons flow in metal and salt ions flow in brine. A real circuit must be closed. Here, for simplicity, one wire is enough.' },
+{ id: 'split', ch: 4, title: 'Rozbij wodę|Split the water', jars: ['copper', 'brine'], budget: [260, 110, 60],
+  goal: 'Zbierz pod pokrywą wodór z wody.|Collect hydrogen from water under the lid.',
+  build: [['rect', 'glass', 46, 36, 68, 2], ['cup', 'glass', 46, 38, 68, 58], ['rect', 'water', 48, 62, 64, 32], ['rect', 'battery', 76, 38, 8, 4]],
+  allow: [[48, 38, 64, 56]], goals: [{ s: 'hydrogen', min: 90 }], hold: 20,
+  hints: ['Opuść miedziany drut z baterii do wody.|Run a copper wire from the battery down into the water.', 'Bąbelki powstają na powierzchni metalu. Im dłuższy drut w wodzie, tym ich więcej.|Bubbles form on the metal surface. The longer the wire in the water, the more of them.'],
+  lesson: 'Elektroliza to odwrotność spalania wodoru: energia prądu rozdziela wodę. Tak magazynuje się nadwyżki energii ze słońca i wiatru.|Electrolysis is the reverse of burning hydrogen: electrical energy splits water. It is used to store surplus solar and wind energy.' },
+{ id: 'rail', ch: 4, title: 'Spawacz torów|The rail welder', jars: ['thermite', 'fire'], budget: [320, 170, 122],
+  goal: 'Połącz szyny. Szczelinę ma wypełnić żelazo.|Join the rails. Iron must fill the gap.',
+  build: [['rect', 'gravel', 0, 70, 160, 30], ['rect', 'iron', 0, 62, 70, 5], ['rect', 'iron', 88, 62, 72, 5], ['rect', 'brick', 64, 67, 30, 3], ['rect', 'wood', 14, 67, 12, 3], ['rect', 'wood', 40, 67, 12, 3], ['rect', 'wood', 104, 67, 12, 3], ['rect', 'wood', 132, 67, 12, 3]],
+  allow: [[60, 4, 38, 63]], goals: [{ s: 'iron', z: [70, 62, 18, 5], min: 72 }], hold: 40,
+  hints: ['Najpierw nasyp termit w szczelinę, potem go podpal.|First pour thermite into the gap, then light it.', 'Z jednego piksela termitu robi się jeden piksel żelaza.|One pixel of thermite gives one pixel of iron.'],
+  lesson: 'Termit to rdza z pyłem glinu. Glin odbiera tlen i zostaje płynne żelazo. Kolejarze naprawdę tak spawają szyny.|Thermite is rust mixed with aluminium powder. Aluminium takes the oxygen and molten iron remains. Railway workers really do weld rails this way.' },
+{ id: 'quarry', ch: 4, title: 'Przebij skałę|Break the rock', jars: ['gunpowder', 'fire'], budget: [260, 130, 80],
+  goal: 'Wysadź ścianę, żeby woda dopłynęła do nasion i wyrosły rośliny.|Blow up the wall so that water reaches the seeds and plants grow.',
+  build: [['rect', 'rock', 0, 90, 160, 10], ['rect', 'rock', 74, 50, 5, 40], ['rect', 'water', 0, 58, 74, 32], ['rect', 'soil', 100, 86, 60, 4], ['rect', 'seed', 112, 84, 30, 2]],
+  allow: [[79, 10, 60, 80]], goals: [{ s: 'plant', min: 80 }], hold: 30,
+  hints: ['Siła wybuchu rośnie z ilością prochu w jednym miejscu.|The blast grows with the amount of gunpowder in one spot.', 'Usyp kopczyk przy samej ścianie i dopiero potem dorzuć iskrę.|Build a heap right against the wall and only then add a spark.'],
+  lesson: 'Wybuch to bardzo szybkie spalanie: gorące gazy rozprężają się i rozpychają skałę. W kamieniołomach robią to wyłącznie uprawnieni strzałowi.|An explosion is very fast burning: hot gases expand and push the rock apart. In quarries only licensed blasters do this.' },
+/* ---------------- 6. Zagadki ---------------- */
+Object.assign({ id: 'samplex', ch: 5, title: 'Próbka X|Sample X', jars: ['x', 'water', 'ice', 'fire', 'acid'], budget: [9999, 9999, 9999],
   goal: 'Zbadaj nieznany proszek i odpowiedz, czym jest.|Investigate the unknown powder and say what it is.',
   build: [['cup', 'glass', 14, 66, 38, 32], ['cup', 'glass', 61, 66, 38, 32], ['cup', 'glass', 108, 66, 38, 32]],
   quiz: { q: 'Czym jest próbka X?|What is sample X?', a: ['Piasek|Sand', 'Sól|Salt', 'Popiół|Ash', 'Nasiona|Seeds'], ok: 1 },
   hints: ['Wrzuć próbkę do wody i najedź na to, co powstało.|Drop the sample into water and hover over what forms.', 'Sprawdź też, co robi z lodem.|Check what it does to ice as well.'],
   lesson: 'Nie trzeba próbować smaku. Substancję poznaje się po właściwościach: rozpuszczalności, gęstości, reakcjach.|There is no need to taste it. Substances are identified by their properties: solubility, density and reactions.' }, disguise('x', 'salt', 'Próbka X|Sample X')),
-Object.assign({ id: 'sampley', ch: 4, title: 'Próbka Y|Sample Y', jars: ['y', 'fire', 'wood', 'water', 'plant'], budget: [9999, 9999, 9999],
+Object.assign({ id: 'sampley', ch: 5, title: 'Próbka Y|Sample Y', jars: ['y', 'fire', 'wood', 'water', 'plant'], budget: [9999, 9999, 9999],
   goal: 'W zbiorniku jest nieznany gaz. Dowiedz się, jaki.|The tank holds an unknown gas. Find out which one.',
   build: [['cup', 'glass', 30, 62, 44, 36], ['rect', 'y', 32, 78, 40, 18], ['cup', 'glass', 88, 62, 44, 36]],
   quiz: { q: 'Jaki to gaz?|Which gas is it?', a: ['Wodór|Hydrogen', 'Tlen|Oxygen', 'CO₂|CO₂', 'Para wodna|Steam'], ok: 2 },
   hints: ['Wypuść trochę gazu nad zbiornikiem. Unosi się czy opada?|Release some gas above the tank. Does it rise or sink?', 'Włóż do zbiornika ogień i porównaj z drugim naczyniem.|Put fire in the tank and compare it with the other vessel.'],
   lesson: 'Tak samo bada się gazy w szkole: płonące łuczywo w wodorze daje trzask, w tlenie rozbłyska, a w CO₂ gaśnie.|Gases are tested like this at school: a burning splint pops in hydrogen, flares up in oxygen and goes out in CO₂.' }, disguise('y', 'co2', 'Próbka Y|Sample Y')),
-{ id: 'alchemy', ch: 4, title: 'Złoto kapibary|Capybara gold', jars: ['kapiryt', 'bulgot', 'mruk', 'fire', 'water'], budget: [900, 420, 220],
+{ id: 'alchemy', ch: 5, title: 'Złoto kapibary|Capybara gold', jars: ['kapiryt', 'bulgot', 'mruk', 'fire', 'water'], budget: [900, 420, 220],
   goal: 'Na planecie Kapi działają inne reguły. Odkryj, jak zrobić złoto.|Planet Capy has its own rules. Discover how to make gold.',
   build: [['cup', 'glass', 26, 60, 48, 38], ['cup', 'glass', 86, 60, 48, 38]], goals: [{ s: 'gold', min: 50 }], hold: 20,
   subs: [
@@ -157,6 +216,7 @@ KS.goalState = (g, sim, capy) => {
     const m = g.order.map(id => sim.mean(id, g.z)), each = m.map((a, i) => a.n >= g.each && (!i || a.y > m[i - 1].y));
     return { ok: each.every(Boolean), each, n: m.map(a => a.n), kind: 'order', part: m.reduce((a, b) => a + Math.min(1, b.n / g.each), 0) / m.length };
   }
+  if (g.lit) { const t = sim.idx.lamp; let v = 0; for (let i = 0; i < sim.type.length; i++) if (sim.type[i] === t && sim.life[i]) v++; return { ok: v >= g.lit, val: v, part: Math.min(1, v / g.lit), kind: 'lit' }; }
   const v = sim.idx[g.s] == null ? 0 : sim.counts(g.z)[sim.idx[g.s]], ok = (g.min == null || v >= g.min) && (g.max == null || v <= g.max);
   return { ok, val: v, kind: 'count', part: g.min ? Math.min(1, v / g.min) : ok ? 1 : 0 };
 };
