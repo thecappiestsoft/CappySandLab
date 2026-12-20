@@ -12,12 +12,16 @@ jobs:
       - name: Checkout (SHA-1 albo SHA-256)
         env:
           TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if [ ${#GITHUB_SHA} -eq 64 ]; then FMT=sha256; else FMT=sha1; fi
           git init -q --object-format=$FMT .
           git remote add origin "$URL"
-          git fetch -q --depth=1 origin "${GITHUB_REF}"
+          git fetch -q --depth=1 origin "${GITHUB_REF}" || {
+            # refs/pull/N/merge znika po scaleniu PR (albo GitHub jeszcze go nie wyliczył) – wtedy testujemy commit z gałęzi PR
+            [ -n "$PR_NUMBER" ] && git fetch -q --depth=1 origin "refs/pull/${PR_NUMBER}/head"
+          }
           git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
