@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KapiSandLab – piaskownica pikseli z chemią i fizyką</title>
+  <meta name="description" content="KapiSandLab – gra edukacyjna w przeglądarce: maluj wodą, lawą, kwasem i roślinami, rozwiązuj zadania z chemii, fizyki i biologii, twórz własne reakcje. Za darmo, bez konta. © 2026 CappySoft.pl">
+  <meta name="theme-color" content="#2f7469">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48Y2xpcFBhdGggaWQ9InIiPjxwYXRoIGQ9Ik00IDBoMTZ2MWgydjFoMXYyaDF2MTZoLTF2MmgtMXYxaC0ydjFINHYtMUgydi0xSDF2LTJIMFY0aDFWMmgxVjFoMnoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTAgMGgyNHYxaC0yNHoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCAxaDE4djFoLTE4eiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0xOCAxaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMTkgMWg1djFoLTV6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTAgMmg0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2VmY2Y3YyIgZD0iTTQgMmgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTUgMmgxOXYxaC0xOXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCAzaDE5djFoLTE5eiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0xOSAzaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMjAgM2g0djFoLTR6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTAgNGgyNHYxaC0yNHoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCA1aDV2MWgtNXoiLz48cGF0aCBmaWxsPSIjZmZkNzVlIiBkPSJNNSA1aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNNiA1aDE4djFoLTE4eiIvPjxwYXRoIGZpbGw9IiMxNzMzMmUiIGQ9Ik0wIDZoMjR2MWgtMjR6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTAgN2gxM3YxaC0xM3oiLz48cGF0aCBmaWxsPSIjN2E0ZjMxIiBkPSJNMTMgN2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTE0IDdoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiM3YTRmMzEiIGQ9Ik0xNiA3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMTcgN2gzdjFoLTN6Ii8+PHBhdGggZmlsbD0iI2ZmZDc1ZSIgZD0iTTIwIDdoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMxNzMzMmUiIGQ9Ik0yMSA3aDN2MWgtM3oiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCA4aDN2MWgtM3oiLz48cGF0aCBmaWxsPSIjZWZjZjdjIiBkPSJNMyA4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNNCA4aDh2MWgtOHoiLz48cGF0aCBmaWxsPSIjYjk4MjU4IiBkPSJNMTIgOGg2djFoLTZ6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTE4IDhoNnYxaC02eiIvPjxwYXRoIGZpbGw9IiMxNzMzMmUiIGQ9Ik0wIDloNnYxaC02eiIvPjxwYXRoIGZpbGw9IiNmZmQ3NWUiIGQ9Ik02IDloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNkNmE0N2EiIGQ9Ik03IDloNXYxaC01eiIvPjxwYXRoIGZpbGw9IiNiOTgyNTgiIGQ9Ik0xMiA5aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMmIxYTEwIiBkPSJNMTQgOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2I5ODI1OCIgZD0iTTE1IDloNHYxaC00eiIvPjxwYXRoIGZpbGw9IiMxNzMzMmUiIGQ9Ik0xOSA5aDV2MWgtNXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCAxMGg1djFoLTV6Ii8+PHBhdGggZmlsbD0iI2Q2YTQ3YSIgZD0iTTUgMTBoM3YxaC0zeiIvPjxwYXRoIGZpbGw9IiNiOTgyNTgiIGQ9Ik04IDEwaDl2MWgtOXoiLz48cGF0aCBmaWxsPSIjYTM3MTRiIiBkPSJNMTcgMTBoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzYjI0MTQiIGQ9Ik0xOCAxMGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTE5IDEwaDV2MWgtNXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCAxMWg0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2Q2YTQ3YSIgZD0iTTQgMTFoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiNiOTgyNTgiIGQ9Ik02IDExaDEwdjFoLTEweiIvPjxwYXRoIGZpbGw9IiNhMzcxNGIiIGQ9Ik0xNiAxMWgzdjFoLTN6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTE5IDExaDV2MWgtNXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCAxMmg0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2Q2YTQ3YSIgZD0iTTQgMTJoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNiOTgyNTgiIGQ9Ik01IDEyaDExdjFoLTExeiIvPjxwYXRoIGZpbGw9IiNhMzcxNGIiIGQ9Ik0xNiAxMmgzdjFoLTN6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTE5IDEyaDV2MWgtNXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMCAxM2g0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2I5ODI1OCIgZD0iTTQgMTNoMTN2MWgtMTN6Ii8+PHBhdGggZmlsbD0iI2EzNzE0YiIgZD0iTTE3IDEzaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMTggMTNoNnYxaC02eiIvPjxwYXRoIGZpbGw9IiMxNzMzMmUiIGQ9Ik0wIDE0aDR2MWgtNHoiLz48cGF0aCBmaWxsPSIjYjk4MjU4IiBkPSJNNCAxNGgxM3YxaC0xM3oiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMTcgMTRoN3YxaC03eiIvPjxwYXRoIGZpbGw9IiMxNzMzMmUiIGQ9Ik0wIDE1aDV2MWgtNXoiLz48cGF0aCBmaWxsPSIjYjk4MjU4IiBkPSJNNSAxNWgxMnYxaC0xMnoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMTcgMTVoN3YxaC03eiIvPjxwYXRoIGZpbGw9IiMxNzMzMmUiIGQ9Ik0wIDE2aDV2MWgtNXoiLz48cGF0aCBmaWxsPSIjN2E0ZjMxIiBkPSJNNSAxNmgydjFoLTJ6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTcgMTZoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM4YTVjM2IiIGQ9Ik04IDE2aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMTAgMTZoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0xMiAxNmgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzdhNGYzMSIgZD0iTTEzIDE2aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjZWZjZjdjIiBkPSJNMTUgMTZoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM4YTVjM2IiIGQ9Ik0xNiAxNmgydjFoLTJ6Ii8+PHBhdGggZmlsbD0iI2VmY2Y3YyIgZD0iTTE4IDE2aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNMTkgMTZoNXYxaC01eiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0wIDE3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZTNiZDYyIiBkPSJNMSAxN2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTIgMTdoM3YxaC0zeiIvPjxwYXRoIGZpbGw9IiM3YTRmMzEiIGQ9Ik01IDE3aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjMTczMzJlIiBkPSJNNyAxN2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzhhNWMzYiIgZD0iTTggMTdoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiNlM2JkNjIiIGQ9Ik0xMCAxN2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTExIDE3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZWZjZjdjIiBkPSJNMTIgMTdoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM3YTRmMzEiIGQ9Ik0xMyAxN2gydjFoLTJ6Ii8+PHBhdGggZmlsbD0iI2VmY2Y3YyIgZD0iTTE1IDE3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjOGE1YzNiIiBkPSJNMTYgMTdoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0xOCAxN2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTE5IDE3aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMjAgMTdoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0yMSAxN2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzE3MzMyZSIgZD0iTTIyIDE3aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjZWZjZjdjIiBkPSJNMCAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTEgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmNWRhOTIiIGQ9Ik0yIDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZWZjZjdjIiBkPSJNMyAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTQgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmNWRhOTIiIGQ9Ik01IDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZWZjZjdjIiBkPSJNNiAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTcgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmNWRhOTIiIGQ9Ik04IDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZWZjZjdjIiBkPSJNOSAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTEwIDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMTEgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0xMiAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTEzIDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMTQgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0xNSAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTE2IDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMTcgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0xOCAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTE5IDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMjAgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0yMSAxOGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTIyIDE4aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMjMgMThoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0wIDE5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZTNiZDYyIiBkPSJNMSAxOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTIgMTloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0zIDE5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZTNiZDYyIiBkPSJNNCAxOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTUgMTloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik02IDE5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZTNiZDYyIiBkPSJNNyAxOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTggMTloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik05IDE5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZTNiZDYyIiBkPSJNMTAgMTloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmNWRhOTIiIGQ9Ik0xMSAxOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzNmOWJlOCIgZD0iTTEyIDE5aDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjNmJiNmYyIiBkPSJNMTQgMTloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzZjliZTgiIGQ9Ik0xNSAxOWg0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTE5IDE5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMjAgMTloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0yMSAxOWgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2UzYmQ2MiIgZD0iTTIyIDE5aDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZjVkYTkyIiBkPSJNMjMgMTloMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzZjliZTgiIGQ9Ik0wIDIwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjNmJiNmYyIiBkPSJNMSAyMGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTIgMjBoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik0zIDIwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZTNiZDYyIiBkPSJNNCAyMGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTUgMjBoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNlZmNmN2MiIGQ9Ik02IDIwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZTNiZDYyIiBkPSJNNyAyMGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTggMjBoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzZjliZTgiIGQ9Ik05IDIwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjNmJiNmYyIiBkPSJNMTAgMjBoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzZjliZTgiIGQ9Ik0xMSAyMGg4djFoLTh6Ii8+PHBhdGggZmlsbD0iIzZiYjZmMiIgZD0iTTE5IDIwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjM2Y5YmU4IiBkPSJNMjAgMjBoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiNlM2JkNjIiIGQ9Ik0yMiAyMGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Y1ZGE5MiIgZD0iTTIzIDIwaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjM2Y5YmU4IiBkPSJNMCAyMWg2djFoLTZ6Ii8+PHBhdGggZmlsbD0iIzZiYjZmMiIgZD0iTTYgMjFoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzZjliZTgiIGQ9Ik03IDIxaDh2MWgtOHoiLz48cGF0aCBmaWxsPSIjNmJiNmYyIiBkPSJNMTUgMjFoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiMzZjliZTgiIGQ9Ik0xNiAyMWg4djFoLTh6Ii8+PHBhdGggZmlsbD0iI2ZmNGQyZSIgZD0iTTAgMjJoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmZmIwMmUiIGQ9Ik0xIDIyaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZmY0ZDJlIiBkPSJNMiAyMmg0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2ZmYjAyZSIgZD0iTTYgMjJoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmZjRkMmUiIGQ9Ik03IDIyaDR2MWgtNHoiLz48cGF0aCBmaWxsPSIjZmZiMDJlIiBkPSJNMTEgMjJoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmZjRkMmUiIGQ9Ik0xMiAyMmg0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2ZmYjAyZSIgZD0iTTE2IDIyaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZmY0ZDJlIiBkPSJNMTcgMjJoNHYxaC00eiIvPjxwYXRoIGZpbGw9IiNmZmIwMmUiIGQ9Ik0yMSAyMmgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2ZmNGQyZSIgZD0iTTIyIDIyaDJ2MWgtMnoiLz48cGF0aCBmaWxsPSIjZmY0ZDJlIiBkPSJNMCAyM2g0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2ZmYjAyZSIgZD0iTTQgMjNoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmZjRkMmUiIGQ9Ik01IDIzaDR2MWgtNHoiLz48cGF0aCBmaWxsPSIjZmZiMDJlIiBkPSJNOSAyM2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2ZmNGQyZSIgZD0iTTEwIDIzaDR2MWgtNHoiLz48cGF0aCBmaWxsPSIjZmZiMDJlIiBkPSJNMTQgMjNoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmZjRkMmUiIGQ9Ik0xNSAyM2g0djFoLTR6Ii8+PHBhdGggZmlsbD0iI2ZmYjAyZSIgZD0iTTE5IDIzaDF2MWgtMXoiLz48cGF0aCBmaWxsPSIjZmY0ZDJlIiBkPSJNMjAgMjNoNHYxaC00eiIvPjwvZz48L3N2Zz4K" type="image/svg+xml">
+  <style>
+/* KapiSandLab – szkolna pracownia: jasna ściana, lamperia, tablica w drewnianej ramie, słoiki na półkach. */
+:root{--wall:#dcebe4;--lamp:#2f7469;--lamp2:#286459;--stripe:#1d4a42;--ink:#14312c;--mute:#48655f;--paper:#f8fcfa;--line:#b5cdc4;--soft:#e4f0eb;--wood:#c98f55;--wood2:#a06c39;--wood3:#7d5128;--board:#17332e;--yel:#ffd75e;--red:#c93f29;--ok:#2c7d3c;--star:#e8a200;--focus:#0b63ce;--sh:0 2px 0 rgba(20,49,44,.12),0 8px 22px rgba(20,49,44,.12);
+font-family:"Segoe UI Variable Text","Segoe UI",ui-rounded,system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);font-size:15px;line-height:1.45}
+:root[data-theme=night]{--wall:#1b2b30;--lamp:#12393a;--lamp2:#0f2f30;--stripe:#0a2122;--ink:#e6f3ee;--mute:#a3bdb5;--paper:#22363b;--line:#3d555a;--soft:#2b4248;--wood:#8a6038;--wood2:#6b4826;--wood3:#4c3219;--red:#ff9a86;--ok:#8fe09b;--star:#ffd04a;--focus:#8ec5ff;--sh:0 2px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.28);color-scheme:dark}:root[data-theme=night] input{accent-color:var(--yel)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{height:100%}body{margin:0;min-height:100%;display:flex;flex-direction:column;background:linear-gradient(var(--wall) 0 44vh,var(--stripe) 44vh calc(44vh + 5px),var(--lamp) calc(44vh + 5px)) fixed}
+h1,h2,h3,h4,p,dl,dd,ul{margin:0;padding:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+canvas{image-rendering:pixelated}
+
+/* góra */
+.top{display:flex;align-items:center;gap:20px;padding:10px 18px}.top h1{line-height:0}#logo{height:39px;width:auto;display:block}
+.nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}.nav button{border:0;background:none;padding:8px 14px;border-radius:8px;font-weight:600;white-space:nowrap}.nav button:hover{background:var(--soft)}.nav [aria-current=page]{background:var(--ink);color:var(--wall)}.nav [aria-current=page]:hover{background:var(--ink)}
+.cnt{margin-left:7px;font-size:12px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.top-tools{display:flex;gap:4px}.tb{border:0;background:none;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:700}.tb:hover{background:var(--soft)}
+
+/* pracownia */
+.lab{flex:1;display:grid;grid-template-columns:282px minmax(0,1fr) 290px;gap:14px;padding:4px 18px 16px;align-items:start;width:100%;max-width:1720px;margin:0 auto}
+.stage{--bw:min(100%,calc((100vh - 206px)*1.6));display:flex;flex-direction:column;align-items:center;min-width:0}
+.board{position:relative;width:var(--bw);border:12px solid var(--wood);border-color:var(--wood) var(--wood2) var(--wood2) var(--wood);border-radius:6px;box-shadow:0 0 0 2px var(--wood3),var(--sh);background:var(--board);line-height:0}
+#view{width:100%;aspect-ratio:1.6;display:block;touch-action:none;cursor:crosshair;outline-offset:-3px}
+.ledge{width:calc(var(--bw) + 16px);max-width:100%;margin-top:2px;background:var(--wood);border-bottom:6px solid var(--wood3);border-radius:0 0 10px 10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;box-shadow:var(--sh)}
+.lg{display:flex;gap:6px;align-items:center}.lb{width:42px;height:40px;border:0;border-radius:8px;background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 rgba(60,35,10,.35);transition:transform .08s}.lb:hover{background:var(--soft)}.lb:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(60,35,10,.35)}.lb:disabled{opacity:.45;cursor:default}.lb.big{width:60px;background:var(--yel);color:#14312c}.lb[aria-pressed=true]{background:#14312c;color:var(--yel)}
+.speed select{height:40px;border:0;border-radius:8px;padding:0 6px;background:var(--paper);font-weight:600}.size{display:flex;align-items:center;gap:8px;background:var(--paper);height:40px;border-radius:8px;padding:0 10px}.size input{width:104px;accent-color:var(--lamp)}.size output{width:20px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+
+/* półki */
+.shelf{display:grid;gap:8px;max-height:calc(100vh - 118px);overflow:auto;scrollbar-width:thin;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 10px 14px;box-shadow:var(--sh)}
+.grp h3{font-size:12.500px;font-weight:600;color:var(--mute);margin-bottom:3px}.jars{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:5px solid var(--wood);border-radius:0 0 2px 2px;row-gap:5px}
+.jar{border:0;background:none;padding:2px 0 3px;display:grid;justify-items:center;gap:2px;border-radius:6px;min-width:0}.glass{position:relative;width:30px;height:31px;border:2px solid var(--mute);border-radius:3px 3px 8px 8px;background:var(--soft);display:block;transition:transform .12s}.glass:before{content:"";position:absolute;left:1px;right:1px;top:-6px;height:5px;border-radius:2px;background:var(--wood2)}
+.fill{position:absolute;inset:6px 1px 1px;border-radius:1px 1px 5px 5px;background-size:24px;image-rendering:pixelated}.jar.gas .fill{inset:1px 1px 1px}.jar.solid .fill{inset:9px 3px 2px;border-radius:2px}
+.lab-t{font-size:11px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jar{padding-top:8px}.jar:hover .glass{transform:translateY(-2px)}.jar[aria-pressed=true]{background:var(--yel);color:#14312c}.jar[aria-pressed=true] .glass{transform:translateY(-3px);border-color:#14312c;background:#fff6d6}.jar[aria-pressed=true] .lab-t{font-weight:700}
+.few .jars{grid-template-columns:repeat(2,1fr)}.few .glass{width:52px;height:54px}.few .fill{inset:10px 2px 2px}.few .lab-t{font-size:14px}.few .jar{padding:12px 4px 6px}
+
+/* karty boczne */
+.side{display:grid;gap:12px;max-height:calc(100vh - 118px);overflow:auto;scrollbar-width:thin}.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--sh)}.card h3{font-size:14px;margin-bottom:8px}.card h2{font-size:20px;line-height:1.2;margin:6px 0}.small{font-size:13px;color:var(--mute)}
+.linkb{border:0;background:none;padding:6px 0;display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:13.500px;color:var(--mute)}.linkb:hover{color:var(--ink);text-decoration:underline}.linkb .ic{width:16px;height:16px}
+.lead{font-size:15.500px}.goals{list-style:none;display:grid;gap:8px;margin-top:12px}.goals li{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.goals li i{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:3px}.goals u{display:block;height:100%;background:var(--star);border-radius:4px;transition:width .15s}.goals .ok{color:var(--ok)}.goals .ok u{background:var(--ok)}.goals .ok span:before{content:"✓ "}
+.budget{margin-top:26px}.bar{position:relative;height:12px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}.bar i{display:block;height:100%;border-radius:5px;background:var(--lamp);width:0}:root[data-theme=night] .bar i{background:#5fb8a8}.mk{position:absolute;top:-19px;height:30px;border-right:2px solid var(--ink);transform:translateX(-100%);padding-right:4px;font-size:11px;line-height:14px;color:var(--star)}.budget p{margin-top:5px}
+.hints{margin-top:8px}.hints p{background:var(--soft);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}.quiz{display:grid;gap:6px;margin:12px 0 4px}
+.lensc #lens{min-height:138px}.lhead{display:flex;gap:10px;align-items:center}.lhead b,.lhead span{display:block}.lhead div span{font-size:13px;color:var(--mute)}.sw{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:5px;background-size:26px;image-rendering:pixelated;border:1px solid var(--line);font-weight:700;flex:none}.lhead .sw{width:36px;height:36px;background-size:36px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-size:14px}.card dt{color:var(--mute)}.card dd{font-weight:600;font-variant-numeric:tabular-nums}.why{font-size:13.500px;border-top:1px solid var(--line);padding-top:7px}
+#chart{width:100%;height:auto;border-radius:6px;display:block;image-rendering:auto}.files{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fb{border:1px solid var(--line);background:none;border-radius:8px;padding:8px;display:flex;gap:7px;align-items:center;font-size:13.500px;font-weight:600;text-align:left;line-height:1.2}.fb:hover{background:var(--soft)}.fb:first-child{grid-column:1/-1}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:9px 14px;font-weight:600;display:inline-flex;gap:7px;align-items:center;justify-content:center;text-decoration:none}.btn:hover{background:var(--soft)}.btn:disabled{opacity:.45;text-decoration:line-through}.btn.main{background:var(--yel);border-color:#d9ab1f;color:#14312c}.btn.main:hover{background:#ffe183}.btn.ghost{background:none;border-color:transparent}.danger{color:var(--red)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+
+/* na tablicy */
+.toast{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;line-height:1.3}.toast.on{opacity:1;transform:none;pointer-events:auto}.toast>*{display:block;border:0;background:#fffbe8;color:#14312c;padding:9px 14px;border-radius:8px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.result{position:absolute;inset:auto 0 0;margin:auto;bottom:5%;width:min(500px,92%);max-height:92%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:12px;padding:18px 20px;display:grid;gap:10px;line-height:1.45;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:up .3s ease-out}.result h2{font-size:24px;line-height:1.15;outline:0}@keyframes up{from{transform:translateY(24px);opacity:0}}
+.stars i{font-style:normal;color:var(--line);font-size:17px;letter-spacing:1px}.stars i.on{color:var(--star)}.stars.big i{font-size:46px;line-height:1;display:inline-block}.stars.big i.on{animation:pop .45s backwards cubic-bezier(.3,1.7,.5,1)}.stars.big i:nth-child(1){animation-delay:.4s}.stars.big i:nth-child(2){animation-delay:.64s}.stars.big i:nth-child(3){animation-delay:.88s}@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+
+/* strony */
+.page{flex:1;width:min(1180px,100%);margin:0 auto;padding:6px 18px 28px}.ph{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:10px;justify-items:start;box-shadow:var(--sh);margin-bottom:16px}.ph h2{font-size:27px;line-height:1.1}.ph p{max-width:68ch}
+.chap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 18px;margin-bottom:14px;box-shadow:var(--sh)}.chap h3{margin-bottom:10px;font-size:17px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.lvl{border:0;background:none;padding:0;text-align:left;display:grid;gap:3px;align-content:start}.lvl canvas{width:100%;height:auto;border:5px solid var(--wood);border-radius:5px;transition:transform .12s}.lvl:hover canvas{transform:translateY(-3px)}.lvl.next canvas{border-color:var(--yel);box-shadow:0 0 0 2px var(--ink)}
+.prog{width:100%;height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:var(--star)}.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px}.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 14px;box-shadow:var(--sh)}.note h4{font-size:15.500px;margin:8px 0 3px}.note p{font-size:14px}.eq{display:flex;gap:6px;align-items:center;font-weight:700}.lock h4,.lock p{color:var(--mute)}.q{background:var(--soft);color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 6px;width:100%;align-items:center}.tabs button:not(.linkb){border:1px solid var(--line);background:none;border-radius:8px;padding:7px 14px;font-weight:600}.tabs [aria-pressed=true]{background:var(--ink)!important;color:var(--paper)}.tabs .linkb{margin-left:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}.rlist{display:grid;gap:2px;max-height:520px;overflow:auto;margin-top:10px}.rrow{border:0;background:none;border-radius:7px;padding:5px 7px;display:flex;gap:5px;align-items:center;text-align:left;font-size:14px}.rrow b{flex:1;font-weight:600;margin-left:5px}.rrow:hover{background:var(--soft)}.rrow[aria-pressed=true]{background:var(--yel);color:#14312c}.rrow.off b{text-decoration:line-through;opacity:.6}.rrow .sw{width:22px;height:22px}
+.form{display:grid;gap:14px}.sent{font-size:17px;line-height:2.5}input[type=text],input[type=number],input[type=search],select,textarea{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:7px 9px;max-width:100%}.sent select{font-weight:600;background:var(--soft)}.fld{display:grid;gap:4px;font-size:13.500px;font-weight:600;flex:1;min-width:120px}.fld>*:not(span){font-weight:400;font-size:15px;width:100%}.fld input[type=range]{accent-color:var(--lamp)}.fld input[type=color]{height:38px;padding:3px}.fld output{font-size:13.500px}input[type=search]{flex:1;min-width:140px}
+.chk{display:inline-flex;gap:7px;align-items:center;font-size:14px}.chk input{width:18px;height:18px;accent-color:var(--lamp)}fieldset{border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;padding:8px 12px 12px;margin:0}legend{font-size:13.500px;font-weight:600;padding:0 4px}.trial{display:flex;gap:14px;align-items:center}.trial>div{display:grid;gap:6px;justify-items:start}.mini{width:192px;height:120px;border:5px solid var(--wood);border-radius:4px;flex:none}.two .card>canvas{width:100%;border:6px solid var(--wood);border-radius:5px;margin-bottom:8px}.guess{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px}.guess select{width:calc(50% - 12px)}
+.dlg{border:0;border-radius:14px;padding:20px 22px;width:min(640px,94vw);max-height:90vh;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.45)}.dlg::backdrop{background:rgba(10,28,25,.6)}.dlg[open]{display:grid;gap:14px}.dlg header{display:flex;justify-content:space-between;align-items:start;gap:12px}.dlg h2{font-size:22px;line-height:1.2}.dlg input[type=text]{width:100%}.prev{width:100%;border:6px solid var(--wood);border-radius:5px}.cmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.cmap label{display:flex;gap:7px;align-items:center}.cmap i{width:26px;height:26px;border-radius:5px;border:1px solid var(--line)}.cmap select{flex:1;min-width:0}
+.help{display:grid;gap:10px}.help h3{font-size:16px;margin-top:6px}.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;align-items:center}kbd{background:var(--soft);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 7px;font:600 13px inherit}
+
+/* stopka */
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:9px 18px;background:var(--stripe);color:#d9ece5;font-size:13.500px}.foot a{color:#fff;font-weight:600}
+
+@media (max-width:1180px){.lab{grid-template-columns:282px minmax(0,1fr)}.side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));max-height:none;align-items:start}.stage{--bw:min(100%,calc((100vh - 206px)*1.6))}.shelf{padding:8px}}
+@media (max-width:820px){
+  .top{flex-wrap:wrap;gap:6px 10px;padding:8px 10px}#logo{height:25px}.top-tools{margin-left:auto;gap:0}.tb{width:38px;height:38px}.nav{order:3;flex-basis:100%;flex-wrap:nowrap;gap:2px}.nav button{flex:1;padding:8px 4px;font-size:14px}.nav .cnt{margin-left:4px}
+  .lab{grid-template-columns:minmax(0,1fr);gap:10px;padding:2px 8px 12px}.stage{--bw:100%;order:1}.shelf{order:2;max-height:none}.side{order:3;grid-template-columns:minmax(0,1fr)}.in-level .side{display:contents}.in-level .goal{order:-1}.in-level .card:not(.goal){order:4}.in-level .shelf{order:0;padding:4px 10px 8px}.in-level .shelf h3{display:none}.goal .lead{font-size:14.500px}.goals{margin-top:8px}.budget{margin-top:22px}.hints{margin-top:2px}.quiz{grid-template-columns:1fr 1fr}.quiz p{grid-column:1/-1}.goal .linkb{padding:2px 0}
+  .board{border-width:6px}.ledge{width:100%;gap:8px;padding:8px}.lg{gap:5px}.size input{width:84px}.jars{grid-template-columns:repeat(6,1fr)}.few .jars{grid-template-columns:repeat(4,1fr)}.few .glass{width:34px;height:34px}.few .jar{padding:9px 2px 4px}.few .lab-t{font-size:12.500px}
+  .goal{padding:10px 12px}.goal h2{font-size:18px}.result{position:fixed;bottom:10px;z-index:5;padding:14px 16px}.two{grid-template-columns:minmax(0,1fr)}.rlist{max-height:260px}.page{padding:4px 8px 20px}.cards{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}.trial{flex-wrap:wrap}.tabs .linkb{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+  <header class="top">
+    <h1><canvas id="logo" role="img" aria-label="KapiSandLab"></canvas></h1>
+    <nav id="nav" class="nav"></nav>
+    <div id="topTools" class="top-tools"></div>
+  </header>
+
+  <main id="lab" class="lab">
+    <aside id="shelf" class="shelf"></aside>
+    <section class="stage">
+      <div class="board">
+        <canvas id="view" tabindex="0"></canvas>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="result" class="result" hidden></div>
+      </div>
+      <div id="ledge" class="ledge"></div>
+    </section>
+    <aside id="side" class="side"></aside>
+  </main>
+  <main id="page" class="page" hidden></main>
+
+  <footer class="foot">
+    <span id="footNote"></span>
+    <span>© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a></span>
+  </footer>
+  <dialog id="dlg" class="dlg"></dialog>
+
+  <script>
+/* KapiSandLab – substancje i reguły. Teksty: 'polski|english'. Wszystko tutaj można też zmienić w edytorze reguł. */
+(function (root) {
+'use strict';
+const KS = root.KS = root.KS || {};
+KS.W = 160; KS.H = 100; KS.AMBIENT = 20;
+
+/* state: solid | powder | liquid | gas | life ; k – przewodzenie ciepła 0..1 ; t – temperatura początkowa
+   hot/cold: [próg °C, w co się zmienia] ; hold – stała temperatura ; life – czas życia w krokach */
+KS.SUBSTANCES = [
+  { id: 'air', name: 'Powietrze|Air', color: '#17332e', state: 'gas', density: 0.0012, k: 0.04, group: '' },
+  { id: 'water', name: 'Woda|Water', color: '#3f9be8', state: 'liquid', density: 1, k: 0.6, flow: 5, hot: [100, 'steam'], cold: [-1, 'ice'], group: 'liquid', info: 'Wrze w 100°C, zamarza w 0°C.|Boils at 100°C, freezes at 0°C.' },
+  { id: 'brine', name: 'Solanka|Brine', color: '#36c5c0', state: 'liquid', density: 1.1, k: 0.6, flow: 5, hot: [103, 'steam'], leave: 'salt', group: 'liquid', info: 'Woda z solą. Jest gęstsza od zwykłej wody.|Salty water. Denser than fresh water.' },
+  { id: 'oil', name: 'Olej|Oil', color: '#c98f1d', state: 'liquid', density: 0.9, k: 0.25, flow: 3, group: 'liquid', info: 'Lżejszy od wody i łatwopalny.|Lighter than water and flammable.' },
+  { id: 'acid', name: 'Kwas|Acid', color: '#b9e62e', state: 'liquid', density: 1.05, k: 0.6, flow: 4, group: 'liquid', info: 'Kwas solny. Rozpuszcza żelazo i wapień, szkła nie rusza.|Hydrochloric acid. Dissolves iron and limestone, but not glass.' },
+  { id: 'base', name: 'Zasada|Base', color: '#a98bff', state: 'liquid', density: 1.08, k: 0.6, flow: 4, group: 'liquid', info: 'Zasada sodowa. Zobojętnia kwas.|Sodium hydroxide solution. Neutralises acid.' },
+  { id: 'sand', name: 'Piasek|Sand', color: '#efcf7c', state: 'powder', density: 1.9, k: 0.2, group: 'powder', info: 'Tonie w wodzie, dusi ogień, w żarze zmienia się w szkło.|Sinks in water, smothers fire, turns to glass in great heat.' },
+  { id: 'soil', name: 'Ziemia|Soil', color: '#7a5238', state: 'powder', density: 1.7, k: 0.2, group: 'powder', info: 'Podłoże dla roślin.|Ground for plants.' },
+  { id: 'salt', name: 'Sól|Salt', color: '#f6f1f4', state: 'powder', density: 2.1, k: 0.2, group: 'powder', info: 'Rozpuszcza się w wodzie i topi lód.|Dissolves in water and melts ice.' },
+  { id: 'seed', name: 'Nasiona|Seeds', color: '#ffac4d', state: 'powder', density: 1.15, k: 0.2, group: 'life', info: 'Kiełkują, gdy dotkną wody.|Sprout when they touch water.' },
+  { id: 'ash', name: 'Popiół|Ash', color: '#a9a5a0', state: 'powder', density: 1.2, k: 0.1, group: 'powder', info: 'To, co zostaje po spaleniu.|What is left after burning.' },
+  { id: 'rust', name: 'Rdza|Rust', color: '#c2592b', state: 'powder', density: 3, k: 0.2, group: 'powder', info: 'Krucha, skorodowane żelazo.|Brittle, corroded iron.' },
+  { id: 'iron', name: 'Żelazo|Iron', color: '#8ea3b8', state: 'solid', density: 7.9, k: 1, group: 'solid', info: 'Bardzo dobrze przewodzi ciepło. Rdzewieje.|Conducts heat very well. Rusts.' },
+  { id: 'rock', name: 'Skała|Rock', color: '#757384', state: 'solid', density: 2.7, k: 0.08, hot: [1120, 'lava'], group: 'solid', info: 'Zastygła lawa. Odporna na kwas.|Solidified lava. Resists acid.' },
+  { id: 'lime', name: 'Wapień|Limestone', color: '#ddd5bd', state: 'solid', density: 2.6, k: 0.3, group: 'solid', info: 'Skała z muszli. W kwasie wydziela CO₂.|Rock made of shells. Releases CO₂ in acid.' },
+  { id: 'glass', name: 'Szkło|Glass', color: '#b4dfe0', state: 'solid', density: 2.5, k: 0.5, group: 'solid', info: 'Nie reaguje z kwasem, dlatego robi się z niego probówki.|Does not react with acid, so test tubes are made of it.' },
+  { id: 'wood', name: 'Drewno|Wood', color: '#a8703f', state: 'solid', density: 0.7, k: 0.12, group: 'solid', info: 'Pali się powoli i zostawia popiół.|Burns slowly and leaves ash.' },
+  { id: 'ice', name: 'Lód|Ice', color: '#bfeaff', state: 'solid', density: 0.92, k: 0.5, t: -12, hot: [1, 'water'], group: 'solid', info: 'Woda poniżej 0°C.|Water below 0°C.' },
+  { id: 'steam', name: 'Para|Steam', color: '#d5e6ee', state: 'gas', density: 0.0006, k: 0.002, t: 125, cold: [70, 'water'], group: 'gas', info: 'Woda w stanie gazowym. Skrapla się na zimnym.|Water as a gas. Condenses on cold surfaces.' },
+  { id: 'hydrogen', name: 'Wodór|Hydrogen', color: '#ff9fc6', state: 'gas', density: 0.0001, k: 0.1, group: 'gas', info: 'Najlżejszy gaz. Spala się do wody.|The lightest gas. Burns to form water.' },
+  { id: 'oxygen', name: 'Tlen|Oxygen', color: '#8fb6ff', state: 'gas', density: 0.0014, k: 0.05, group: 'gas', info: 'Podtrzymuje spalanie i oddychanie.|Supports burning and breathing.' },
+  { id: 'co2', name: 'CO₂|CO₂', color: '#8a93a6', state: 'gas', density: 0.0019, k: 0.05, group: 'gas', info: 'Cięższy od powietrza. Gasi ogień, karmi rośliny.|Heavier than air. Puts out fire, feeds plants.' },
+  { id: 'smoke', name: 'Dym|Smoke', color: '#55605f', state: 'gas', density: 0.0009, k: 0.05, life: 160, group: 'gas', info: 'Drobinki z niepełnego spalania.|Tiny particles from incomplete burning.' },
+  { id: 'fire', name: 'Ogień|Fire', color: '#ff7a2f', state: 'gas', density: 0.0005, k: 0.3, t: 750, hold: 750, life: 38, group: 'heat', info: 'Potrzebuje paliwa, tlenu i ciepła.|Needs fuel, oxygen and heat.' },
+  { id: 'lava', name: 'Lawa|Lava', color: '#ff4d2e', state: 'liquid', density: 2.6, k: 0.15, t: 1200, flow: 1, cold: [700, 'rock'], group: 'heat', info: 'Stopiona skała, około 1200°C.|Molten rock, about 1200°C.' },
+  { id: 'heater', name: 'Grzałka|Heater', color: '#ff8f77', state: 'solid', density: 5, k: 1, t: 400, hold: 400, group: 'heat', info: 'Zawsze ma 400°C.|Always at 400°C.' },
+  { id: 'cooler', name: 'Chłodnica|Cooler', color: '#5fd3f5', state: 'solid', density: 5, k: 1, t: -30, hold: -30, group: 'heat', info: 'Zawsze ma −30°C.|Always at −30°C.' },
+  { id: 'plant', name: 'Roślina|Plant', color: '#57bf54', state: 'solid', density: 0.8, k: 0.15, grows: true, group: 'life', info: 'Pije wodę i rośnie. Z CO₂ robi tlen.|Drinks water and grows. Turns CO₂ into oxygen.' },
+  { id: 'snail', name: 'Ślimak|Snail', color: '#ffd0a1', state: 'life', density: 1.3, k: 0.2, energy: 900, food: 45, brood: 1300, speed: 0.12, group: 'life', info: 'Roślinożerca. Głodny ginie, najedzony się rozmnaża.|Herbivore. Dies when hungry, multiplies when full.' },
+  { id: 'hedgehog', name: 'Jeż|Hedgehog', color: '#d779e0', state: 'life', density: 1.3, k: 0.2, energy: 900, food: 420, brood: 1500, speed: 0.3, group: 'life', info: 'Drapieżnik. Zjada ślimaki.|Predator. Eats snails.' }
+];
+KS.GROUPS = { liquid: 'Ciecze|Liquids', powder: 'Sypkie|Powders', solid: 'Ciała stałe|Solids', gas: 'Gazy|Gases', heat: 'Ciepło i zimno|Heat and cold', life: 'Życie|Life' };
+KS.STATES = { solid: 'ciało stałe|solid', powder: 'sypkie ciało stałe|powdered solid', liquid: 'ciecz|liquid', gas: 'gaz|gas', life: 'żywe stworzenie|living creature' };
+
+const R = (a, b, ra, rb, chance, title, note, extra) => Object.assign({ id: a + '+' + b, a, b, to: [ra, rb], chance, title, note }, extra);
+KS.REACTIONS = [
+  R('salt', 'water', 'brine', 'brine', 0.12, 'Rozpuszczanie|Dissolving', 'Woda rozrywa kryształki soli na drobne jony. Sól nie znika: gdy woda wyparuje, wróci.|Water pulls salt crystals apart into tiny ions. The salt is still there: it returns when the water evaporates.'),
+  R('salt', 'ice', 'brine', 'brine', 0.04, 'Sól na lodzie|Salt on ice', 'Słona woda zamarza w niższej temperaturze niż czysta, dlatego zimą sypie się sól na drogi.|Salty water freezes at a lower temperature than fresh water, which is why roads are salted in winter.'),
+  R('acid', 'base', 'brine', 'water', 0.5, 'Zobojętnianie|Neutralisation', 'HCl + NaOH → NaCl + H₂O. Kwas i zasada dają sól i wodę, a mieszanina się ogrzewa.|HCl + NaOH → NaCl + H₂O. An acid and a base give salt and water, and the mixture warms up.', { heat: 12 }),
+  R('acid', 'iron', 'hydrogen', 'brine', 0.2, 'Kwas i metal|Acid and metal', 'Fe + 2HCl → FeCl₂ + H₂. Ucieka wodór, a w wodzie zostaje sól żelaza (w modelu: solanka).|Fe + 2HCl → FeCl₂ + H₂. Hydrogen escapes and an iron salt stays in the water (brine in this model).'),
+  R('acid', 'lime', 'co2', 'brine', 0.08, 'Kwas i wapień|Acid and limestone', 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. Tak geolog rozpoznaje wapień: skała syczy.|CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. This is how geologists spot limestone: it fizzes.'),
+  R('acid', 'rust', 'water', 'brine', 0.06, 'Odrdzewianie|Rust removal', 'Kwas reaguje z tlenkami żelaza, więc potrafi usunąć rdzę.|Acid reacts with iron oxides, so it can remove rust.'),
+  R('acid', 'plant', 'water', 'air', 0.04, 'Kwas niszczy roślinę|Acid harms plants', 'Kwas uszkadza komórki roślin. Podobnie, choć wolniej, działają kwaśne deszcze.|Acid damages plant cells. Acid rain does the same, only more slowly.'),
+  R('acid', 'wood', 'water', 'ash', 0.01, 'Kwas i drewno|Acid and wood', 'Kwas powoli rozkłada włókna drewna.|Acid slowly breaks down wood fibres.'),
+  R('iron', 'water', 'rust', 'water', 0.0012, 'Rdzewienie|Rusting', 'Żelazo, woda i tlen z powietrza tworzą rdzę. To powolne utlenianie, czyli korozja.|Iron, water and oxygen from the air form rust. This slow oxidation is called corrosion.'),
+  R('iron', 'brine', 'rust', 'brine', 0.008, 'Rdza morska|Sea rust', 'Sól przyspiesza korozję, bo słona woda lepiej przewodzi prąd. Dlatego statki szybko rdzewieją.|Salt speeds up corrosion because salty water conducts electricity better. That is why ships rust quickly.'),
+  R('fire', 'water', 'air', 'steam', 0.45, 'Gaszenie wodą|Water puts out fire', 'Woda odbiera ogniowi ciepło i zamienia się w parę.|Water takes heat away from the fire and turns into steam.'),
+  R('fire', 'brine', 'air', 'steam', 0.45, 'Gaszenie solanką|Brine puts out fire', 'Słona woda też chłodzi ogień.|Salty water cools fire too.'),
+  R('fire', 'sand', 'smoke', 'sand', 0.15, 'Gaszenie piaskiem|Sand smothers fire', 'Piasek odcina ogień od tlenu.|Sand cuts the fire off from oxygen.'),
+  R('fire', 'co2', 'smoke', 'co2', 0.5, 'Gaśnica śniegowa|CO₂ extinguisher', 'CO₂ wypiera tlen, a bez tlenu nic się nie pali.|CO₂ pushes oxygen away, and nothing burns without oxygen.'),
+  R('fire', 'oxygen', 'fire', 'fire', 0.5, 'Tlen podsyca ogień|Oxygen feeds fire', 'W czystym tlenie wszystko pali się dużo gwałtowniej.|Everything burns far more fiercely in pure oxygen.'),
+  R('fire', 'hydrogen', 'fire', 'steam', 0.7, 'Spalanie wodoru|Burning hydrogen', '2H₂ + O₂ → 2H₂O. Jedynym produktem jest woda.|2H₂ + O₂ → 2H₂O. Water is the only product.', { heat: 60 }),
+  R('fire', 'plant', 'fire', 'fire', 0.09, 'Spalanie rośliny|Burning plants', 'Sucha roślina to paliwo. Ogień przeskakuje z liścia na liść.|A dry plant is fuel. Fire jumps from leaf to leaf.'),
+  R('fire', 'wood', 'fire', 'fire', 0.12, 'Spalanie drewna|Burning wood', 'Drewno rozkłada się od ciepła na palne gazy, i to one świecą jako płomień.|Heat breaks wood down into flammable gases, and those glow as the flame.'),
+  R('wood', 'fire', 'ash', 'fire', 0.01, 'Popiół|Ash', 'Składniki mineralne drewna nie palą się i zostają jako popiół.|The minerals in wood do not burn and remain as ash.'),
+  R('fire', 'oil', 'fire', 'fire', 0.11, 'Spalanie oleju|Burning oil', 'Olej pływa po wodzie i pali się dalej, więc nigdy nie gaś go wodą.|Oil floats on water and keeps burning, so never use water on an oil fire.'),
+  R('fire', 'seed', 'fire', 'ash', 0.1, 'Spalone nasiona|Burnt seeds', 'Wysoka temperatura niszczy zarodek w nasieniu.|High temperature destroys the embryo inside a seed.'),
+  R('lava', 'water', 'rock', 'steam', 0.3, 'Lawa w wodzie|Lava meets water', 'Lawa gwałtownie stygnie w skałę, a woda wrze. Tak rosną wyspy wulkaniczne.|Lava cools quickly into rock while the water boils. Volcanic islands grow this way.'),
+  R('lava', 'brine', 'rock', 'steam', 0.3, 'Lawa w morzu|Lava meets the sea', 'Morska woda też zamienia lawę w skałę.|Sea water turns lava into rock too.'),
+  R('lava', 'sand', 'lava', 'glass', 0.25, 'Wytapianie szkła|Making glass', 'Stopiony i szybko ostudzony piasek kwarcowy staje się szkłem.|Quartz sand that melts and cools quickly becomes glass.'),
+  R('lava', 'plant', 'lava', 'fire', 0.3, 'Lawa pali roślinę|Lava burns plants', 'Lawa ma ponad 1000°C, więc zapala rośliny przez samo dotknięcie.|Lava is over 1000°C, so it ignites plants on contact.'),
+  R('lava', 'wood', 'lava', 'fire', 0.15, 'Lawa pali drewno|Lava burns wood', 'Drewno zapala się już w około 300°C.|Wood catches fire at around 300°C.'),
+  R('lava', 'oil', 'lava', 'fire', 0.3, 'Lawa pali olej|Lava burns oil', 'Opary oleju zapalają się od żaru.|Oil vapour ignites in the heat.'),
+  R('lava', 'hydrogen', 'lava', 'fire', 0.4, 'Lawa i wodór|Lava and hydrogen', 'Wodorowi wystarczy iskra albo gorąca powierzchnia.|Hydrogen only needs a spark or a hot surface.'),
+  R('seed', 'water', 'plant', 'water', 0.03, 'Kiełkowanie|Germination', 'Woda budzi nasiono: pęcznieje i wypuszcza kiełek.|Water wakes the seed: it swells and sends out a shoot.'),
+  R('plant', 'water', 'plant', 'plant', 0.05, 'Wzrost rośliny|Plant growth', 'Roślina pobiera wodę i buduje z niej nowe komórki.|The plant takes in water and builds new cells.'),
+  R('plant', 'co2', 'plant', 'oxygen', 0.05, 'Fotosynteza|Photosynthesis', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. W świetle roślina zmienia CO₂ i wodę w cukier i tlen.|6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. In light, plants turn CO₂ and water into sugar and oxygen.'),
+  R('snail', 'plant', 'snail', 'co2', 0.09, 'Ślimak je roślinę|Snail eats a plant', 'Roślinożerca czerpie energię z roślin i wydycha CO₂.|A herbivore gets energy from plants and breathes out CO₂.'),
+  R('hedgehog', 'snail', 'hedgehog', 'co2', 0.4, 'Jeż je ślimaka|Hedgehog eats a snail', 'Drapieżnik pilnuje, żeby roślinożerców nie było za dużo.|A predator keeps the number of herbivores in check.'),
+  R('fire', 'snail', 'fire', 'ash', 0.2, 'Ogień i zwierzęta|Fire and animals', 'Pożar zabiera zwierzętom dom i pokarm.|Wildfires take away animals’ homes and food.'),
+  R('salt', 'snail', 'salt', 'soil', 0.02, 'Ślimak nie lubi soli|Snails dislike salt', 'Sól wyciąga wodę z ciała ślimaka (osmoza).|Salt draws water out of a snail’s body (osmosis).')
+];
+/* Przemiany stanu skupienia – opis do zeszytu i lupy. Klucz: substancja>wynik */
+KS.PHASES = {
+  'water>steam': ['Wrzenie|Boiling', 'W 100°C woda zmienia się w parę w całej objętości.|At 100°C water turns into steam throughout its volume.'],
+  'water>ice': ['Krzepnięcie|Freezing', 'Poniżej 0°C cząsteczki wody układają się w kryształ.|Below 0°C water molecules settle into a crystal.'],
+  'ice>water': ['Topnienie|Melting', 'Powyżej 0°C kryształ lodu się rozpada i robi się ciecz.|Above 0°C the ice crystal breaks up into liquid.'],
+  'steam>water': ['Skraplanie|Condensation', 'Ochłodzona para wraca do postaci cieczy. Tak powstają chmury i rosa.|Cooled steam becomes liquid again. Clouds and dew form this way.'],
+  'brine>steam': ['Odparowanie solanki|Evaporating brine', 'Woda odlatuje jako para, a sól zostaje. Tak działa warzelnia soli i destylacja.|The water leaves as steam and the salt stays. Salt works and distillation use this.'],
+  'lava>rock': ['Zastyganie lawy|Lava solidifies', 'Stygnąca lawa staje się skałą magmową, na przykład bazaltem.|Cooling lava becomes igneous rock such as basalt.'],
+  'rock>lava': ['Topnienie skały|Melting rock', 'Skała topi się dopiero w okolicach 1000°C.|Rock only melts at around 1000°C.']
+};
+KS.lang = 'pl';
+KS.L = s => { s = String(s == null ? '' : s); const i = s.indexOf('|'); return i < 0 ? s : KS.lang === 'en' ? s.slice(i + 1) : s.slice(0, i); };
+KS.clone = o => JSON.parse(JSON.stringify(o));
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* KapiSandLab – silnik: automat komórkowy z temperaturą i tablicą reakcji. Bez DOM, działa też w Node. */
+(function (root) {
+'use strict';
+const KS = root.KS;
+const SOLID = 0, POWDER = 1, LIQUID = 2, GAS = 3, LIFE = 4;
+const ST = { solid: SOLID, powder: POWDER, liquid: LIQUID, gas: GAS, life: LIFE };
+
+class Sim {
+  constructor(w, h, substances, reactions, seed) {
+    this.w = w; this.h = h; const n = w * h;
+    this.type = new Uint8Array(n); this.temp = new Float32Array(n).fill(KS.AMBIENT); this.dT = new Float32Array(n);
+    this.life = new Uint16Array(n); this.shade = new Uint8Array(n); this.stamp = new Uint8Array(n); this.why = new Uint8Array(n);
+    this.tick = 0; this.s = (seed || 1234567) >>> 0; this.emitters = []; this.seen = new Map(); this.events = [];
+    this.setRules(substances || KS.SUBSTANCES, reactions || KS.REACTIONS);
+    for (let i = 0; i < n; i++) this.shade[i] = this.rnd() * 256;
+  }
+  rnd() { let s = this.s; s ^= s << 13; s ^= s >>> 17; s ^= s << 5; this.s = s >>> 0; return this.s / 4294967296; }
+
+  setRules(substances, reactions) {
+    this.subs = substances; this.rules = reactions; const n = substances.length;
+    this.idx = {}; substances.forEach((s, i) => { this.idx[s.id] = i; });
+    const num = (f, d) => Float32Array.from(substances, s => s[f] == null ? d : s[f]);
+    this.st = Uint8Array.from(substances, s => ST[s.state] || 0);
+    this.den = num('density', 1); this.k = num('k', 0.2); this.hold = num('hold', NaN); this.flow = num('flow', 4);
+    const ph = f => substances.map(s => s[f] && this.idx[s[f][1]] != null ? { t: +s[f][0], to: this.idx[s[f][1]] } : null);
+    this.hot = ph('hot'); this.cold = ph('cold');
+    this.relax = Float32Array.from(substances, s => s.id === 'air' ? 0.02 : s.id === 'steam' ? 0.001 : s.id === 'water' || s.id === 'brine' ? 0.0002 : s.id === 'lava' ? 0.0004 : s.state === 'gas' ? 0.01 : 0.0005);
+    /* whyList: 0 = nic, dalej reakcje, potem przemiany */
+    this.whyList = [null]; this.table = new Array(n * n).fill(null);
+    reactions.forEach(r => {
+      const a = this.idx[r.a], b = this.idx[r.b], ra = this.idx[r.to[0]], rb = this.idx[r.to[1]];
+      if (a == null || b == null || ra == null || rb == null || r.off || this.whyList.length > 190) return;
+      const w = this.whyList.push({ rule: r, id: r.id }) - 1;
+      const mk = (x, y) => ({ ra: x, rb: y, p: +r.chance || 0, lo: r.tmin == null ? -1e9 : +r.tmin, hi: r.tmax == null ? 1e9 : +r.tmax, heat: +r.heat || 0, w });
+      (this.table[a * n + b] = this.table[a * n + b] || []).push(mk(ra, rb));
+      if (a !== b) (this.table[b * n + a] = this.table[b * n + a] || []).push(mk(rb, ra));
+    });
+    /* pokarm: co zwierzę zjada (zostaje sobą, a druga strona znika) */
+    this.eats = new Uint8Array(n * n);
+    for (let a = 0; a < n; a++) if (substances[a].energy) for (let b = 0; b < n; b++) if ((this.table[a * n + b] || []).some(r => r.ra === a && r.rb !== b && r.rb !== a)) this.eats[a * n + b] = substances[b].id === 'salt' || substances[b].id === 'fire' ? 0 : 1;
+    /* paliwo: płomień trzyma się tego, co od niego płonie */
+    const F = this.idx.fire; this.fuel = new Uint8Array(n);
+    if (F != null) for (let b = 0; b < n; b++) if ((this.table[F * n + b] || []).some(r => r.rb === F)) this.fuel[b] = 1;
+    substances.forEach((s, i) => ['hot', 'cold'].forEach(f => {
+      const p = this[f][i]; if (!p) return;
+      if (this.whyList.length > 254) { this[f][i] = null; return; }
+      const to = substances[p.to].id;
+      p.w = this.whyList.push({ phase: f, from: s.id, to, t: p.t, id: s.id + '>' + to }) - 1;
+    }));
+  }
+
+  clear() { this.type.fill(0); this.temp.fill(KS.AMBIENT); this.life.fill(0); this.why.fill(0); this.emitters = []; this.tick = 0; }
+  initLife(i, t) { const s = this.subs[t]; this.life[i] = s.life ? s.life * (0.5 + this.rnd()) : s.energy ? s.energy * (0.7 + 0.6 * this.rnd()) : 0; }
+  /* nowy piksel z własną temperaturą */
+  put(i, t) {
+    const s = this.subs[t]; this.type[i] = t; this.temp[i] = s.t == null ? KS.AMBIENT : s.t; this.shade[i] = this.rnd() * 256; this.why[i] = 0; this.initLife(i, t);
+  }
+  /* przemiana: temperatura zostaje, chyba że substancja ma swoją */
+  turn(i, t, w) {
+    const s = this.subs[t], old = this.type[i]; this.type[i] = t; this.why[i] = w;
+    if (s.hold != null) this.temp[i] = s.hold;
+    else if (s.id === 'steam') this.temp[i] = Math.max(112, Math.min(this.temp[i], 160));
+    else if (t === 0) this.temp[i] = Math.min(this.temp[i], 90);
+    else if (this.subs[old].id === 'fire') this.temp[i] = Math.min(this.temp[i], 120);
+    if (s.life || s.energy) { if (old !== t) this.initLife(i, t); } else this.life[i] = 0;
+  }
+  note(w, i) {
+    const o = this.whyList[w], c = this.seen.get(o.id) || 0; this.seen.set(o.id, c + 1);
+    if (this.events.length < 60) this.events.push({ w, i, first: !c });
+  }
+  swap(i, j) {
+    const { type, temp, life, shade, why } = this; let a;
+    a = type[i]; type[i] = type[j]; type[j] = a; a = temp[i]; temp[i] = temp[j]; temp[j] = a;
+    a = life[i]; life[i] = life[j]; life[j] = a; a = shade[i]; shade[i] = shade[j]; shade[j] = a; a = why[i]; why[i] = why[j]; why[j] = a;
+    this.stamp[i] = this.stamp[j] = this.mark;
+  }
+
+  step() {
+    const { w, h, type, stamp } = this; this.tick++; this.mark = (this.tick % 255) + 1;
+    for (const e of this.emitters) if (e.left > 0 && this.tick >= (e.delay || 0) && this.tick % (e.every || 1) === 0) {
+      const i = e.y * w + e.x, t = this.idx[e.s]; if (t != null && this.st[type[i]] === GAS) { this.put(i, t); e.left--; }
+    }
+    this.heat();
+    for (let y = h - 1; y >= 0; y--) {
+      const rev = this.rnd() < 0.5;
+      for (let c = 0; c < w; c++) { const x = rev ? w - 1 - c : c, i = y * w + x; if (type[i] !== 0 && stamp[i] !== this.mark) this.cell(i, x, y); }
+    }
+  }
+
+  heat() {
+    const { w, h, type, temp, dT, k, hold, relax } = this, n = w * h; dT.fill(0);
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+      const ki = k[type[i]], ti = temp[i];
+      if (x + 1 < w) { const kj = k[type[i + 1]], f = (ki < kj ? ki : kj) * 0.22 * (temp[i + 1] - ti); dT[i] += f; dT[i + 1] -= f; }
+      if (y + 1 < h) { const j = i + w, kj = k[type[j]], f = (ki < kj ? ki : kj) * 0.22 * (temp[j] - ti); dT[i] += f; dT[j] -= f; }
+    }
+    for (let i = 0; i < n; i++) { const t = type[i], H = hold[t]; temp[i] = H === H ? H : temp[i] + dT[i] + (KS.AMBIENT - temp[i]) * relax[t]; }
+  }
+
+  cell(i, x, y) {
+    const { w, h, type, temp, st, life } = this, t = type[i], s = this.subs[t];
+    /* 1. przemiany stanu skupienia */
+    const hot = this.hot[t], cold = this.cold[t];
+    if (hot && temp[i] > hot.t && this.rnd() < 0.1) {
+      let to = hot.to; if (s.leave && this.idx[s.leave] != null && this.rnd() < 0.5) to = this.idx[s.leave];
+      this.turn(i, to, hot.w); this.note(hot.w, i); return;
+    }
+    if (cold && temp[i] < cold.t && this.rnd() < 0.08) { this.turn(i, cold.to, cold.w); this.note(cold.w, i); return; }
+    /* 2. czas życia */
+    if (s.life && --life[i] <= 0) { this.turn(i, s.id === 'fire' && this.rnd() < 0.3 && this.idx.smoke ? this.idx.smoke : 0, 0); return; }
+    /* 3. reakcja z losowym sąsiadem */
+    const d = (this.rnd() * 4) | 0, nx = x + (d === 0 ? 1 : d === 1 ? -1 : 0), ny = y + (d === 2 ? 1 : d === 3 ? -1 : 0);
+    if (nx >= 0 && ny >= 0 && nx < w && ny < h) {
+      const j = ny * w + nx, list = this.table[t * this.subs.length + type[j]];
+      /* para skrapla się na zimnej powierzchni */
+      if (cold && s.state === 'gas' && st[type[j]] !== GAS && temp[j] < 8 && this.rnd() < 0.3) { this.turn(i, cold.to, cold.w); temp[i] = 40; this.note(cold.w, i); return; }
+      if (list) for (const r of list) {
+        const T = Math.max(temp[i], temp[j]); if (T < r.lo || T > r.hi || this.rnd() >= r.p) continue;
+        this.react(i, j, r); return;
+      }
+    }
+    /* 4. ruch */
+    const S = st[t];
+    if (S === POWDER) this.powder(i, x, y, t); else if (S === LIQUID) this.liquid(i, x, y, t);
+    else if (S === GAS) this.gas(i, x, y, t, s); else if (S === LIFE) this.creature(i, x, y, t, s);
+  }
+
+  react(i, j, r) {
+    const a = this.type[i], b = this.type[j], sa = this.subs[a], sb = this.subs[b];
+    /* roślina nie zalewa wody sobą, tylko wypuszcza pęd w górę */
+    if (r.ra === a && r.rb === a && a !== b && sa.grows) { const g = this.sprout(i, a, r.w, b); if (g) { if (g === 1) this.turn(j, 0, r.w); this.note(r.w, i); } return; }
+    if (r.ra === b && r.rb === b && a !== b && sb.grows) { const g = this.sprout(j, b, r.w, a); if (g) { if (g === 1) this.turn(i, 0, r.w); this.note(r.w, j); } return; }
+    if (r.ra !== a) this.turn(i, r.ra, r.w); else { this.why[i] = r.w; if (sa.energy && r.rb !== b) this.life[i] = Math.min(3000, this.life[i] + sa.food); }
+    if (r.rb !== b) this.turn(j, r.rb, r.w); else { this.why[j] = r.w; if (sb.energy && r.ra !== a) this.life[j] = Math.min(3000, this.life[j] + sb.food); }
+    if (r.heat) { this.temp[i] += r.heat; this.temp[j] += r.heat; }
+    this.stamp[i] = this.stamp[j] = this.mark; this.note(r.w, i);
+  }
+  /* 1 – pęd wyrósł w powietrzu, 2 – wypił wodę, w którą wrósł */
+  sprout(i, t, w, drink) {
+    const W = this.w; let x = i % W, y = (i / W) | 0;
+    for (let n = 0; n < 60; n++) {
+      const r = this.rnd(), nx = x + (r < 0.24 ? -1 : r < 0.48 ? 1 : 0), ny = y - (r < 0.12 || (r >= 0.24 && r < 0.36) ? 0 : 1);
+      if (nx < 0 || ny < 0 || nx >= W) continue;
+      const j = ny * W + nx, u = this.type[j];
+      if (u === t) { x = nx; y = ny; continue; }
+      if (u === drink) { this.put(j, t); this.why[j] = w; this.stamp[j] = this.mark; return 2; }
+      if (u === 0 || (this.st[u] === GAS && !this.subs[u].life && this.subs[u].id !== 'steam' && this.rnd() < 0.2)) {
+        if (ny !== y && nx !== x && this.rnd() < 0.3) continue;
+        this.put(j, t); this.why[j] = w; this.stamp[j] = this.mark; return 1;
+      }
+    }
+    return 0;
+  }
+
+  /* czy piksel t może wejść w miejsce u (opadanie) */
+  sinks(t, u) { const S = this.st[u]; return (S === GAS || S === LIQUID) && this.den[t] > this.den[u] && (S === GAS || this.rnd() < 0.55); }
+  powder(i, x, y, t) {
+    const { w, h, type } = this; if (y + 1 >= h) return; const b = i + w;
+    if (this.sinks(t, type[b])) return this.swap(i, b);
+    const dir = this.rnd() < 0.5 ? 1 : -1;
+    for (const d of [dir, -dir]) { const nx = x + d; if (nx >= 0 && nx < w && this.st[type[i + d]] !== SOLID && this.sinks(t, type[b + d])) return this.swap(i, b + d); }
+  }
+  liquid(i, x, y, t) {
+    const { w, h, type, st, den, temp } = this, b = i + w;
+    if (y + 1 < h) {
+      if (this.sinks(t, type[b])) return this.swap(i, b);
+      const dir = this.rnd() < 0.5 ? 1 : -1;
+      for (const d of [dir, -dir]) { const nx = x + d; if (nx >= 0 && nx < w && st[type[i + d]] !== SOLID && this.sinks(t, type[b + d])) return this.swap(i, b + d); }
+      /* konwekcja: cieplejsza ciecz unosi się */
+      if (type[b] === t && temp[b] > temp[i] + 0.5 && this.rnd() < 0.5) { const q = temp[b]; temp[b] = temp[i]; temp[i] = q; }
+    }
+    /* rozlewanie na boki */
+    const f = this.flow[t]; if (f < 2 && this.rnd() < 0.6) return;
+    const dir = this.rnd() < 0.5 ? 1 : -1; let best = -1;
+    for (let n = 1; n <= f; n++) {
+      const nx = x + dir * n; if (nx < 0 || nx >= w) break; const j = i + dir * n, u = type[j];
+      if (u === t) { if (n === 1 && this.rnd() < 0.5) { const q = temp[j]; temp[j] = temp[i]; temp[i] = q; } break; }
+      if (st[u] === GAS) { best = j; if (y + 1 < h && st[type[j + w]] === GAS) break; }
+      else if (st[u] === LIQUID && den[u] !== den[t] && this.rnd() < 0.3) { best = j; break; }
+      else break;
+    }
+    if (best >= 0) this.swap(i, best);
+  }
+  gas(i, x, y, t, s) {
+    const { w, h, type, st, den } = this;
+    if (s.id === 'fire') {
+      const F = this.fuel, stuck = (y + 1 < h && F[type[i + w]]) || (y > 0 && F[type[i - w]]) || (x > 0 && F[type[i - 1]]) || (x + 1 < w && F[type[i + 1]]);
+      if (this.rnd() < (stuck ? 0.93 : 0.55)) return;
+    }
+    if (y === 0 && !s.life && this.rnd() < 0.02) { this.put(i, 0); return; } /* tablica jest otwarta u góry */
+    const up = den[t] < den[0], r = this.rnd();
+    const dx = r < 0.25 ? -1 : r < 0.5 ? 1 : 0, dy = this.rnd() < 0.75 ? (up ? -1 : 1) : 0;
+    /* bąbel w cieczy zawsze idzie w górę */
+    if (y > 0 && st[type[i - w]] === LIQUID && this.rnd() < 0.6) return this.swap(i, i - w);
+    const nx = x + dx, ny = y + dy; if (nx < 0 || nx >= w || ny < 0 || ny >= h || (!dx && !dy)) return;
+    const j = ny * w + nx, u = type[j]; if (st[u] !== GAS || u === t) return;
+    if (dx && dy && st[type[i + dx]] === SOLID && st[type[i + dy * w]] === SOLID) return;
+    if (dy === 0 || (dy < 0 ? den[t] < den[u] : den[t] > den[u]) || this.rnd() < 0.1) this.swap(i, j);
+  }
+  firm(px, py) {
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
+      const X = px + a, Y = py + b; if ((!a && !b) || X < 0 || Y < 0 || X >= this.w || Y >= this.h) continue;
+      const S = this.st[this.type[Y * this.w + X]]; if (S === SOLID || S === POWDER) return true;
+    }
+    return false;
+  }
+  creature(i, x, y, t, s) {
+    const { w, h, type, st, life } = this;
+    if (life[i] <= 1) { this.turn(i, this.idx.soil || 0, 0); return; } life[i]--;
+    if (life[i] > s.brood) {
+      const d = this.rnd() < 0.5 ? 1 : -1;
+      if (x + d >= 0 && x + d < w && st[type[i + d]] === GAS) { const e = life[i] >> 1; this.put(i + d, t); life[i + d] = life[i] = e; }
+    }
+    if (y + 1 < h && st[type[i + w]] === GAS && !this.firm(x, y)) return this.swap(i, i + w);
+    if (y > 0 && st[type[i - w]] === LIQUID && this.rnd() < 0.3) return this.swap(i, i - w);
+    if (this.rnd() > s.speed) return;
+    /* rozgląda się w kilku losowych kierunkach za jedzeniem, inaczej błądzi */
+    let dx = ((this.rnd() * 3) | 0) - 1, dy = ((this.rnd() * 3) | 0) - 1;
+    for (let q = 0, hit = false; q < 3 && !hit; q++) {
+      const ax = ((this.rnd() * 3) | 0) - 1, ay = ((this.rnd() * 3) | 0) - 1; if (!ax && !ay) continue;
+      for (let n = 1; n < 14; n++) {
+        const X = x + ax * n, Y = y + ay * n; if (X < 0 || Y < 0 || X >= w || Y >= h) break; const u = type[Y * w + X];
+        if (this.eats[t * this.subs.length + u]) { dx = ax; dy = ay; hit = true; break; } if (st[u] === SOLID && !this.subs[u].grows) break;
+      }
+    }
+    const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) return;
+    const j = ny * w + nx, u = type[j];
+    if ((st[u] === LIQUID && u !== this.idx.acid && u !== this.idx.lava && this.rnd() < 0.5) || (st[u] === GAS && this.subs[u].id !== 'fire' && (ny > y || this.firm(nx, ny))) || (this.subs[u].grows && this.rnd() < 0.5)) this.swap(i, j);
+  }
+
+  /* ---- malowanie i pomiary ---- */
+  paint(cx, cy, r, id, o) {
+    o = o || {}; const { w, h, type, st } = this, t = this.idx[id]; if (t == null) return 0; let n = 0;
+    const R2 = (r + 0.3) * (r + 0.3), max = o.max == null ? 1e9 : o.max;
+    const fill = o.fill != null ? o.fill : t === 0 || st[t] === SOLID ? 1 : st[t] === LIFE ? 0.12 : r < 1 ? 1 : 0.3;
+    for (let y = Math.max(0, Math.ceil(cy - r)); y <= Math.min(h - 1, cy + r); y++) for (let x = Math.max(0, Math.ceil(cx - r)); x <= Math.min(w - 1, cx + r); x++) {
+      if (n >= max) return n;
+      if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > R2) continue;
+      if (o.allow && !o.allow.some(a => x >= a[0] && y >= a[1] && x < a[0] + a[2] && y < a[1] + a[3])) continue;
+      const i = y * w + x, u = type[i]; if (u === t || (o.soft && st[u] !== GAS)) continue;
+      if (fill < 1 && this.rnd() > fill) continue;
+      this.put(i, t); n++;
+    }
+    return n;
+  }
+  rect(id, x, y, w, h) { const t = this.idx[id]; for (let b = y; b < y + h; b++) for (let a = x; a < x + w; a++) if (a >= 0 && b >= 0 && a < this.w && b < this.h) this.put(b * this.w + a, t); }
+  line(id, x0, y0, x1, y1, th) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) this.rect(id, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), th || 2, th || 2); }
+  disc(id, cx, cy, r) { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.6) this.rect(id, cx + x, cy + y, 1, 1); }
+  build(ops) {
+    for (const [op, id, ...a] of ops) {
+      if (op === 'rect') this.rect(id, ...a); else if (op === 'line') this.line(id, ...a); else if (op === 'disc') this.disc(id, ...a);
+      else if (op === 'cup') { const [x, y, w, h, th = 2] = a; this.rect(id, x, y, th, h); this.rect(id, x + w - th, y, th, h); this.rect(id, x, y + h - th, w, th); }
+      else if (op === 'tree') { const [x, y] = a; this.rect('wood', x - 1, y - 12, 3, 12); this.disc(id, x, y - 17, 7); this.disc(id, x - 5, y - 13, 4); this.disc(id, x + 5, y - 13, 4); }
+    }
+  }
+  counts(z) {
+    const c = new Uint32Array(this.subs.length), { w, type } = this;
+    if (!z) { for (let i = 0; i < type.length; i++) c[type[i]]++; return c; }
+    for (let y = z[1]; y < z[1] + z[3]; y++) for (let x = z[0]; x < z[0] + z[2]; x++) c[type[y * w + x]]++;
+    return c;
+  }
+  /* liczba, średnia wysokość i średnia temperatura substancji */
+  mean(id, z) {
+    const t = this.idx[id], { w, h, type, temp } = this; let n = 0, sy = 0, sT = 0; z = z || [0, 0, w, h];
+    for (let y = z[1]; y < z[1] + z[3]; y++) for (let x = z[0]; x < z[0] + z[2]; x++) { const i = y * w + x; if (type[i] === t) { n++; sy += y; sT += temp[i]; } }
+    return { n, y: n ? sy / n : 0, t: n ? sT / n : KS.AMBIENT };
+  }
+  save() { return { type: this.type.slice(), temp: this.temp.slice(), life: this.life.slice(), shade: this.shade.slice(), tick: this.tick, em: KS.clone(this.emitters) }; }
+  load(s) { this.type.set(s.type); this.temp.set(s.temp); this.life.set(s.life); this.shade.set(s.shade); this.why.fill(0); this.tick = s.tick; this.emitters = KS.clone(s.em); }
+}
+KS.Sim = Sim; KS.ST = { SOLID, POWDER, LIQUID, GAS, LIFE };
+
+/* ---- Kapibara: postać na tablicy, 15×11 pikseli ---- */
+class Capy {
+  constructor(x, y) { this.x = x; this.y = y; this.w = 15; this.h = 11; this.dir = 1; this.mood = 'ok'; this.moodT = 0; this.t = 0; this.walk = 0; this.bath = 0; this.idle = 0; }
+  scan(sim, x0, y0, w, h) {
+    const o = { solid: 0, liquid: 0, water: 0, temp: 0, danger: 0, plant: 0, n: 0 };
+    for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
+      o.n++; if (x < 0 || x >= sim.w || y >= sim.h) { o.solid++; continue; } if (y < 0) continue;
+      const i = y * sim.w + x, t = sim.type[i], S = sim.st[t], id = sim.subs[t].id;
+      if (id === 'fire' || id === 'lava' || id === 'acid') o.danger++;
+      if (id === 'plant') o.plant++; else if (S === SOLID || S === POWDER) o.solid++;
+      if (S === LIQUID) { o.liquid++; if (id === 'water' || id === 'brine') { o.water++; o.temp += sim.temp[i]; } }
+    }
+    if (o.water) o.temp /= o.water; return o;
+  }
+  step(sim) {
+    this.t++; const X = Math.floor(this.x), Y = Math.floor(this.y), W = this.w, H = this.h;
+    const body = this.scan(sim, X + 1, Y + 2, W - 2, H - 2), feet = this.scan(sim, X + 2, Y + H, W - 4, 1), sub = body.liquid / body.n;
+    if (body.solid > 6 && Y > 0 && this.scan(sim, X, Y - 1, W, 1).solid < 4) this.y--;
+    else if (sub > 0.5) { if (this.t % 2 === 0) this.y--; }
+    else if (feet.solid === 0 && sub < 0.42) this.y += sub > 0.1 ? 0.5 : 1;
+    const wet = sub > 0.2; this.temp = body.water ? body.temp : null;
+    this.comfy = wet && body.water > 20 && body.temp >= 36 && body.temp <= 44; this.bath = this.comfy ? this.bath + 1 : 0;
+    if (this.moodT > 0) this.moodT--; else this.mood = this.comfy ? 'bliss' : wet && body.temp > 50 ? 'hot' : wet && body.temp < 12 ? 'cold' : 'ok';
+    if (this.scan(sim, X - 2, Y - 2, W + 4, H + 3).danger) { this.mood = 'scared'; this.moodT = 50; this.dir = this.scan(sim, X - 6, Y - 2, 12, H + 2).danger ? 1 : -1; this.idle = 0; }
+    if (this.comfy) return;
+    if (this.idle > 0) { this.idle--; return; }
+    if (this.t % (this.mood === 'scared' ? 2 : 6)) return;
+    const fx = this.dir > 0 ? X + W : X - 1;
+    if (this.mood !== 'scared' && this.scan(sim, this.dir > 0 ? X + W : X - 9, Y, 9, H + 1).danger) { this.dir *= -1; this.mood = 'scared'; this.moodT = 40; return; }
+    const ahead = this.scan(sim, fx, Y, 1, H - 3);
+    if (ahead.plant && sim.rnd() < 0.5) {
+      for (let y = Y; y < Y + H; y++) if (fx >= 0 && fx < sim.w && y >= 0 && y < sim.h && sim.subs[sim.type[y * sim.w + fx]].id === 'plant') { sim.put(y * sim.w + fx, 0); this.mood = 'yum'; this.moodT = 40; this.idle = 14; return; }
+    }
+    if (ahead.solid) {
+      /* pojedyncze resztki żelaza kapibara po prostu zdeptuje */
+      const z = this.dir > 0 ? X + W : X - 6, loose = []; let iron = 0;
+      for (let y = Math.max(0, Y); y < Math.min(sim.h, Y + H); y++) for (let x = Math.max(0, z); x < Math.min(sim.w, z + 6); x++) if (sim.type[y * sim.w + x] === sim.idx.iron) { iron++; if (x === fx) loose.push(y * sim.w + x); }
+      if (iron > 5 || loose.length < ahead.solid) { this.dir *= -1; return; }
+      loose.forEach(i => sim.put(i, 0));
+    }
+    this.y -= this.scan(sim, fx, Y + H - 3, 1, 3).solid;
+    this.x += this.dir; this.walk++;
+    if (sim.rnd() < 0.008) this.idle = 90; if (sim.rnd() < 0.006) this.dir *= -1;
+  }
+}
+KS.Capy = Capy;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* KapiSandLab – zadania. Każde uczy jednego pomysłu; gwiazdki zależą tylko od liczby zużytych pikseli.
+   budget: [limit, najwyżej na 2 gwiazdki, najwyżej na 3 gwiazdki]
+   goals: { s, z?, min?, max? } | { order:[od góry], each } | { temp:[od,do], s, z, min } | { capyIn:z } | { bath:1 } | { taps:1 } ; hold – ile kroków cel musi trwać (60 = 1 s) */
+(function (root) {
+'use strict';
+const KS = root.KS;
+KS.CHAPTERS = [
+  ['Ciecze i gęstość|Liquids and density', 'water'], ['Ogień i ciepło|Fire and heat', 'fire'], ['Reakcje chemiczne|Chemical reactions', 'acid'], ['Życie|Life', 'plant'], ['Zagadki|Riddles', 'hydrogen']
+];
+/* próbka X zachowuje się jak znana substancja, ale wygląda inaczej */
+const disguise = (id, as, name) => ({
+  subs: [Object.assign(KS.clone(KS.SUBSTANCES.find(s => s.id === as)), { id, name, color: '#e58fd0', info: 'Nieznana próbka. Sprawdź, jak się zachowuje.|An unknown sample. Find out how it behaves.' })],
+  rules: KS.REACTIONS.filter(r => r.a === as || r.b === as).map(r => { const c = KS.clone(r), m = v => v === as ? id : v; c.id = id + ':' + r.id; c.a = m(r.a); c.b = m(r.b); c.to = r.to.map(m); c.secret = true; return c; })
+});
+
+KS.LEVELS = [
+/* ---------------- 1. Ciecze ---------------- */
+{ id: 'tub', ch: 0, title: 'Pierwsza kropla|First drops', jars: ['water'], budget: [1100, 760, 590],
+  goal: 'Nalej wodę do naczynia, aż sięgnie kreski.|Pour water into the vessel until it reaches the line.',
+  build: [['cup', 'glass', 58, 58, 44, 40]], mark: [60, 82, 40], goals: [{ s: 'water', z: [60, 58, 40, 38], min: 540 }], hold: 30,
+  hints: ['Przytrzymaj przycisk myszy albo palec nad naczyniem.|Hold the mouse button or your finger above the vessel.', 'Mniejszy pędzel mniej rozlewa.|A smaller brush spills less.'],
+  lesson: 'Ciecz nie ma własnego kształtu. Przyjmuje kształt naczynia, a jej powierzchnia sama się wyrównuje.|A liquid has no shape of its own. It takes the shape of its container and its surface levels out.' },
+{ id: 'lift', ch: 0, title: 'Winda dla oleju|A lift for oil', jars: ['water'], budget: [1200, 900, 740],
+  goal: 'Przenieś olej do prawego naczynia. Masz tylko wodę.|Move the oil into the right-hand vessel. All you have is water.',
+  build: [['rect', 'glass', 44, 48, 2, 50], ['rect', 'glass', 44, 96, 40, 2], ['rect', 'glass', 82, 68, 2, 30], ['cup', 'glass', 84, 74, 34, 24], ['rect', 'oil', 46, 80, 36, 16]],
+  allow: [[44, 2, 40, 44]], goals: [{ s: 'oil', z: [86, 60, 30, 36], min: 220 }], hold: 30,
+  hints: ['Co się stanie z olejem, gdy pod spodem pojawi się woda?|What happens to the oil when water gets underneath it?', 'Lej wodę do lewego naczynia. Olej wypłynie na wierzch i przeleje się przez niższą ściankę.|Pour water into the left vessel. The oil floats up and spills over the lower wall.'],
+  lesson: 'Olej ma mniejszą gęstość niż woda (około 0,9 g/cm³), więc woda go wypiera w górę. Tak działa też wypór, który unosi statki.|Oil is less dense than water (about 0.9 g/cm³), so water pushes it up. The same buoyancy keeps ships afloat.' },
+{ id: 'dam', ch: 0, title: 'Sól na sucho|Keep the salt dry', jars: ['rock', 'sand'], budget: [260, 110, 60],
+  goal: 'Zbuduj tamę, zanim woda dopłynie do soli. Wytrzymaj, aż kran się zakręci.|Build a dam before the water reaches the salt. Hold out until the tap runs dry.',
+  build: [['line', 'soil', 0, 86, 60, 96, 14], ['rect', 'soil', 0, 96, 160, 4], ['rect', 'salt', 136, 90, 14, 6], ['rect', 'iron', 0, 20, 12, 3], ['rect', 'iron', 12, 20, 3, 6]],
+  emitters: [{ s: 'water', x: 13, y: 27, every: 2, left: 420, delay: 200 }, { s: 'water', x: 14, y: 27, every: 2, left: 420, delay: 200 }],
+  allow: [[62, 40, 56, 60]], goals: [{ taps: 1 }, { s: 'salt', min: 72 }], fail: [{ s: 'salt', min: 62 }], hold: 240,
+  hints: ['Woda rozlewa się równo, więc tama nie musi być gruba, tylko wystarczająco wysoka.|Water spreads out evenly, so the dam only needs to be high enough, not thick.', 'Skała nie osypuje się jak piasek. Wystarczy cienka pionowa ścianka.|Rock does not slump like sand. A thin vertical wall is enough.'],
+  lesson: 'Nacisk wody zależy od jej głębokości. Prawdziwe tamy są u podstawy szersze, bo tam woda napiera najmocniej.|Water pressure depends on depth. Real dams are wider at the base, where the water pushes hardest.' },
+{ id: 'layers', ch: 0, title: 'Koktajl gęstości|Density cocktail', jars: ['water', 'salt', 'oil'], budget: [800, 480, 330],
+  goal: 'Ułóż w cylindrze trzy warstwy: olej, pod nim woda, na dnie solanka.|Make three layers in the cylinder: oil, then water, with brine at the bottom.',
+  build: [['cup', 'glass', 66, 34, 28, 64]], allow: [[66, 4, 28, 92]], goals: [{ order: ['oil', 'water', 'brine'], z: [68, 34, 24, 62], each: 55 }], hold: 90,
+  hints: ['Solanki nie ma na półce. Z czego ją zrobisz?|There is no brine on the shelf. What can you make it from?', 'Najpierw woda, potem szczypta soli z góry, na koniec olej. Za dużo soli zamieni całą wodę w solankę.|Water first, then a pinch of salt from above, then oil. Too much salt turns all the water into brine.'],
+  lesson: 'Ciecze układają się według gęstości: najcięższa na dole. W Morzu Martwym solanka jest tak gęsta, że człowiek sam się na niej unosi.|Liquids stack by density with the heaviest at the bottom. The Dead Sea is so dense that people float on it.' },
+/* ---------------- 2. Ciepło ---------------- */
+{ id: 'forest', ch: 1, title: 'Pożar w lesie|Forest fire', jars: ['water', 'sand'], budget: [900, 500, 340],
+  goal: 'Ugaś pożar i ocal drzewa.|Put out the fire and save the trees.',
+  build: [['rect', 'soil', 0, 92, 160, 8], ['rect', 'plant', 0, 84, 160, 8], ['tree', 'plant', 22, 92], ['tree', 'plant', 50, 92], ['tree', 'plant', 78, 92], ['tree', 'plant', 106, 92], ['tree', 'plant', 134, 92], ['disc', 'fire', 3, 84, 3]],
+  goals: [{ s: 'fire', max: 0 }, { s: 'plant', min: 1300 }], fail: [{ s: 'plant', min: 900 }], hold: 60,
+  hints: ['Zatrzymaj grę spacją i dobrze wyceluj. Malować można też na pauzie.|Pause with Space and aim carefully. You can paint while paused.', 'Najważniejsze to nie dopuścić ognia do kolejnego drzewa.|What matters most is keeping the fire from reaching the next tree.'],
+  lesson: 'Ogień potrzebuje trzech rzeczy: paliwa, tlenu i ciepła. Woda zabiera ciepło, piasek odcina tlen, a przerwa między drzewami to brak paliwa.|Fire needs fuel, oxygen and heat. Water removes heat, sand cuts off oxygen, and a gap between trees removes fuel.' },
+{ id: 'spring', ch: 1, title: 'Przyjdź, wiosno|Come, spring', jars: ['lava', 'salt'], budget: [120, 50, 26],
+  goal: 'Stop lód, żeby woda spłynęła do nasion i wyrosła roślina.|Melt the ice so that water runs down to the seeds and a plant grows.',
+  build: [['rect', 'soil', 0, 90, 160, 10], ['rect', 'cooler', 60, 52, 40, 2], ['rect', 'ice', 60, 34, 40, 18], ['rect', 'cooler', 62, 43, 36, 1], ['rect', 'seed', 40, 88, 18, 2], ['rect', 'seed', 102, 88, 18, 2]],
+  allow: [[50, 4, 60, 48]], goals: [{ s: 'plant', min: 110 }], hold: 30,
+  hints: ['Kropla lawy ma 1200°C. Nie trzeba jej dużo.|A drop of lava is at 1200°C. You do not need much.', 'Sól też topi lód, ale solanka nie podleje nasion.|Salt melts ice too, but brine will not water the seeds.'],
+  lesson: 'Topnienie to przemiana fizyczna: woda pozostaje wodą, zmienia się tylko jej stan skupienia. Energia z lawy rozbija kryształ lodu.|Melting is a physical change: water stays water and only its state changes. Energy from the lava breaks up the ice crystal.' },
+{ id: 'still', ch: 1, title: 'Słodka woda z morza|Fresh water from the sea', jars: ['heater'], budget: [120, 60, 30],
+  goal: 'Zbierz słodką wodę w prawym naczyniu. Podgrzej solankę.|Collect fresh water in the right-hand vessel. Heat the brine.',
+  build: [['cup', 'glass', 22, 56, 40, 22], ['rect', 'brine', 24, 62, 36, 14], ['line', 'rock', 20, 40, 83, 12, 2], ['rect', 'glass', 20, 40, 2, 38], ['rect', 'cooler', 86, 10, 34, 3], ['rect', 'glass', 120, 10, 2, 88], ['rect', 'glass', 62, 56, 2, 42], ['line', 'glass', 63, 56, 78, 72, 2], ['cup', 'glass', 78, 72, 44, 26]],
+  allow: [[20, 78, 44, 14]], goals: [{ s: 'water', z: [80, 60, 40, 36], min: 50 }], hold: 30,
+  hints: ['Grzałka działa przez szkło. Przyłóż ją do dna naczynia.|The heater works through glass. Place it against the bottom of the vessel.', 'Im szersza grzałka przy samym dnie, tym szybciej leci para. Grubość nic nie daje.|A wider heater touching the bottom makes steam faster. Making it thicker does not help.'],
+  lesson: 'To destylacja: woda wyparowuje, sól zostaje, a para skrapla się na zimnym. W ten sposób odsala się wodę morską.|This is distillation: water evaporates, salt stays behind, and steam condenses on the cold surface. Sea water is desalinated this way.' },
+{ id: 'glassworks', ch: 1, title: 'Huta szkła|Glassworks', jars: ['lava'], budget: [320, 130, 75],
+  goal: 'Wytop szkło z piasku. Uważaj na drewniane rusztowanie.|Make glass from sand. Mind the wooden scaffolding.',
+  build: [['rect', 'rock', 50, 78, 60, 3], ['rect', 'rock', 50, 62, 3, 16], ['rect', 'rock', 107, 62, 3, 16], ['rect', 'sand', 53, 70, 54, 8], ['rect', 'wood', 40, 56, 4, 44], ['rect', 'wood', 116, 56, 4, 44]],
+  goals: [{ s: 'glass', min: 45 }, { s: 'wood', min: 300 }], fail: [{ s: 'wood', min: 260 }], hold: 30,
+  hints: ['Szkło powstaje tylko tam, gdzie lawa dotyka piasku.|Glass forms only where lava touches sand.', 'Rozprowadź lawę cienko po całej powierzchni małym pędzlem.|Spread the lava thinly over the whole surface with a small brush.'],
+  lesson: 'Szkło to głównie stopiony piasek kwarcowy. W hucie dodaje się sodę, żeby topił się w niższej temperaturze.|Glass is mostly molten quartz sand. Glassworks add soda so that it melts at a lower temperature.' },
+/* ---------------- 3. Chemia ---------------- */
+{ id: 'gate', ch: 2, title: 'Uwolnij kapibarę|Free the capybara', jars: ['acid', 'base'], budget: [200, 95, 65], capy: [24, 84],
+  goal: 'Rozpuść żelazną bramę i wypuść kapibarę na trawę.|Dissolve the iron gate and let the capybara out to the grass.',
+  build: [['rect', 'rock', 0, 95, 160, 5], ['rect', 'lime', 46, 95, 46, 3], ['rect', 'rock', 0, 68, 64, 13], ['rect', 'rock', 72, 68, 12, 13], ['rect', 'glass', 64, 44, 2, 37], ['rect', 'glass', 70, 44, 2, 37], ['rect', 'iron', 67, 81, 2, 14], ['rect', 'plant', 118, 92, 34, 3]],
+  allow: [[66, 4, 4, 62]], goals: [{ capyIn: [100, 60, 60, 40] }], hold: 10,
+  hints: ['Lej kwas przez szklany komin, prosto na bramę.|Pour acid down the glass chimney, straight onto the gate.', 'Kapibara boi się kwasu. Jeśli jakiś zostanie na ziemi, zobojętnij go zasadą.|The capybara fears acid. If any stays on the floor, neutralise it with base.'],
+  lesson: 'Żelazo reaguje z kwasem i wydziela wodór. Szkło nie reaguje, dlatego kwasy trzyma się w szklanych butelkach.|Iron reacts with acid and gives off hydrogen. Glass does not react, which is why acids are kept in glass bottles.' },
+{ id: 'neutral', ch: 2, title: 'Na zero|Down to zero', jars: ['base', 'acid'], budget: [460, 290, 250],
+  goal: 'Zobojętnij kwas. Na końcu nie może zostać ani kwas, ani zasada.|Neutralise the acid. Neither acid nor base may be left at the end.',
+  build: [['cup', 'glass', 50, 60, 60, 38], ['rect', 'acid', 52, 92, 56, 4]], allow: [[50, 4, 60, 90]],
+  goals: [{ s: 'acid', max: 4 }, { s: 'base', max: 4 }, { s: 'brine', min: 60 }], hold: 60,
+  hints: ['Jeden piksel zasady zobojętnia jeden piksel kwasu.|One pixel of base neutralises one pixel of acid.', 'Pod koniec dolewaj po jednym pikselu. Gdy przesadzisz, popraw kwasem.|Near the end add one pixel at a time. If you overshoot, correct it with acid.'],
+  lesson: 'Właśnie wykonałeś miareczkowanie: chemik dolewa zasadę kropla po kropli i z jej ilości odczytuje, ile było kwasu.|That was a titration: a chemist adds base drop by drop and works out from its amount how much acid there was.' },
+{ id: 'wreck', ch: 2, title: 'Stary wrak|The old wreck', jars: ['water', 'salt'], budget: [1100, 750, 560],
+  goal: 'Przyspiesz rdzewienie wraku.|Make the wreck rust faster.',
+  build: [['cup', 'glass', 34, 66, 92, 32], ['line', 'iron', 52, 80, 62, 92, 3], ['rect', 'iron', 62, 91, 36, 3], ['line', 'iron', 97, 92, 108, 80, 3], ['rect', 'iron', 78, 72, 2, 19], ['rect', 'iron', 66, 82, 28, 2]],
+  allow: [[34, 4, 92, 92]], goals: [{ s: 'rust', min: 110 }], hold: 20,
+  hints: ['Porównaj, jak szybko rdzewieje żelazo w wodzie i w solance.|Compare how fast iron rusts in water and in brine.', 'Posyp dno solą, potem dolej wody.|Sprinkle salt on the bottom, then add water.'],
+  lesson: 'Rdza to uwodnione tlenki żelaza. Sól przyspiesza korozję, dlatego samochody zimą i statki na morzu wymagają ochrony.|Rust is hydrated iron oxide. Salt speeds up corrosion, so cars in winter and ships at sea need protection.' },
+{ id: 'hydro', ch: 2, title: 'Woda z ognia|Water from fire', jars: ['hydrogen', 'fire'], budget: [700, 320, 210],
+  goal: 'Zbierz wodę, nie mając wody. Spal wodór pod kloszem.|Collect water without having any. Burn hydrogen under the dome.',
+  build: [['rect', 'glass', 46, 20, 68, 2], ['rect', 'glass', 46, 22, 2, 76], ['rect', 'glass', 112, 22, 2, 76], ['rect', 'glass', 46, 96, 68, 2], ['rect', 'cooler', 56, 22, 48, 1]],
+  allow: [[48, 23, 64, 73]], goals: [{ s: 'water', z: [48, 60, 64, 36], min: 45 }], hold: 30,
+  hints: ['Wodór zbiera się pod samym sufitem.|Hydrogen gathers right under the ceiling.', 'Najpierw wpuść sporo wodoru, dopiero potem jedną iskrę.|Let in plenty of hydrogen first, then add a single spark.'],
+  lesson: 'Nazwa „wodór” znaczy „rodzący wodę”. Spalanie wodoru daje tylko wodę, dlatego mówi się o nim jak o czystym paliwie.|“Hydrogen” means “water-maker”. Burning it gives nothing but water, which is why it is called a clean fuel.' },
+/* ---------------- 4. Życie ---------------- */
+{ id: 'garden', ch: 3, title: 'Ogródek na parapecie|Window garden', jars: ['seed', 'water'], budget: [600, 330, 240],
+  goal: 'Wyhoduj bujną roślinę.|Grow a lush plant.',
+  build: [['cup', 'wood', 54, 80, 52, 18, 3], ['rect', 'soil', 57, 86, 46, 9]], allow: [[54, 4, 52, 92]], goals: [{ s: 'plant', min: 190 }], hold: 20,
+  hints: ['Kilka nasion wystarczy. Potem liczy się woda.|A few seeds are enough. After that, water is what counts.', 'Podlewaj tak, żeby woda stała przy łodygach, a nie wylewała się z doniczki.|Water so that it stays around the stems and does not spill out of the box.'],
+  lesson: 'Nasiono ma własny zapas pokarmu na start. Później roślina buduje się z wody i dwutlenku węgla, a nie z ziemi.|A seed carries its own food to get started. Later a plant is built from water and carbon dioxide, not from soil.' },
+{ id: 'lungs', ch: 3, title: 'Zielone płuca|Green lungs', jars: ['seed', 'water'], budget: [500, 260, 170],
+  goal: 'W szklanej kuli jest sam CO₂. Niech rośliny zmienią go w tlen.|The glass dome is full of CO₂. Let plants turn it into oxygen.',
+  build: [['rect', 'glass', 42, 40, 76, 2], ['rect', 'glass', 42, 40, 2, 58], ['rect', 'glass', 116, 40, 2, 58], ['rect', 'glass', 42, 96, 76, 2], ['rect', 'co2', 44, 42, 72, 54], ['rect', 'soil', 44, 90, 72, 6]],
+  allow: [[44, 42, 72, 54]], goals: [{ s: 'oxygen', min: 900 }], hold: 20,
+  hints: ['Im więcej liści dotyka gazu, tym szybciej powstaje tlen.|The more leaves touch the gas, the faster oxygen forms.', 'Rozsiej nasiona szeroko zamiast w jednym miejscu.|Scatter the seeds widely instead of in one spot.'],
+  lesson: 'Fotosynteza zużywa CO₂ i wodę, a oddaje tlen. Około połowy tlenu na Ziemi wytwarzają glony i plankton w oceanach.|Photosynthesis uses CO₂ and water and releases oxygen. About half of Earth’s oxygen production comes from algae and plankton.' },
+{ id: 'balance', ch: 3, title: 'Równowaga|Balance', jars: ['snail', 'hedgehog', 'seed'], budget: [40, 18, 10],
+  goal: 'Wpuść ślimaki tak, żeby przez 20 sekund żyły i nie zjadły całej łąki.|Let snails in so that they survive for 20 seconds without eating the whole meadow.',
+  build: [['rect', 'glass', 20, 36, 2, 62], ['rect', 'glass', 138, 36, 2, 62], ['rect', 'glass', 20, 96, 120, 2], ['rect', 'soil', 22, 88, 116, 8], ['rect', 'plant', 24, 84, 112, 4], ['rect', 'plant', 40, 74, 3, 10], ['rect', 'plant', 76, 72, 3, 12], ['rect', 'plant', 112, 74, 3, 10]],
+  emitters: [{ s: 'water', x: 35, y: 30, every: 16, left: 99999 }, { s: 'water', x: 60, y: 30, every: 16, left: 99999 }, { s: 'water', x: 98, y: 30, every: 16, left: 99999 }, { s: 'water', x: 124, y: 30, every: 16, left: 99999 }],
+  allow: [[22, 20, 116, 70]], goals: [{ s: 'snail', min: 3, max: 60 }, { s: 'plant', min: 120 }], hold: 1200,
+  hints: ['Zacznij od kilku ślimaków. Same się rozmnożą.|Start with a few snails. They will multiply by themselves.', 'Gdy ślimaków jest za dużo, pomoże jeden jeż.|When there are too many snails, one hedgehog helps.'],
+  lesson: 'Liczba zwierząt w przyrodzie faluje: dużo pokarmu to więcej roślinożerców, a więcej roślinożerców to mniej pokarmu. Zobacz to na wykresie.|Animal numbers rise and fall in waves: more food means more herbivores, and more herbivores mean less food. Look at the chart.' },
+{ id: 'onsen', ch: 3, title: 'Gorące źródło|Hot spring', jars: ['lava', 'ice', 'water'], budget: [400, 120, 60], capy: [72, 60],
+  goal: 'Przygotuj kapibarze kąpiel: od 36 do 44°C. Niech posiedzi w niej 4 sekundy.|Run a bath for the capybara at 36 to 44°C and let it soak for 4 seconds.',
+  build: [['rect', 'rock', 0, 92, 160, 8], ['rect', 'rock', 0, 70, 52, 22], ['rect', 'rock', 108, 70, 52, 22], ['rect', 'rock', 52, 88, 56, 4], ['rect', 'water', 52, 77, 56, 11], ['rect', 'plant', 10, 66, 22, 4], ['rect', 'plant', 130, 66, 20, 4]],
+  allow: [[50, 4, 60, 88]], goals: [{ bath: 240 }], hold: 1,
+  hints: ['Włącz termowizję i wrzucaj lawę po kropelce, z dala od kapibary.|Turn on thermal view and add lava drop by drop, away from the capybara.', 'Poczekaj, aż ciepło się rozejdzie. Za gorąco? Dorzuć lodu.|Wait for the heat to spread. Too hot? Add ice.'],
+  lesson: 'Ciepło płynie od cieplejszego do zimniejszego, aż temperatury się wyrównają. Kapibary naprawdę kąpią się w gorących źródłach, na przykład w japońskich ogrodach zoologicznych.|Heat flows from hot to cold until temperatures even out. Capybaras really do bathe in hot springs, for example in Japanese zoos.' },
+/* ---------------- 5. Zagadki ---------------- */
+Object.assign({ id: 'samplex', ch: 4, title: 'Próbka X|Sample X', jars: ['x', 'water', 'ice', 'fire', 'acid'], budget: [9999, 9999, 9999],
+  goal: 'Zbadaj nieznany proszek i odpowiedz, czym jest.|Investigate the unknown powder and say what it is.',
+  build: [['cup', 'glass', 14, 66, 38, 32], ['cup', 'glass', 61, 66, 38, 32], ['cup', 'glass', 108, 66, 38, 32]],
+  quiz: { q: 'Czym jest próbka X?|What is sample X?', a: ['Piasek|Sand', 'Sól|Salt', 'Popiół|Ash', 'Nasiona|Seeds'], ok: 1 },
+  hints: ['Wrzuć próbkę do wody i najedź na to, co powstało.|Drop the sample into water and hover over what forms.', 'Sprawdź też, co robi z lodem.|Check what it does to ice as well.'],
+  lesson: 'Nie trzeba próbować smaku. Substancję poznaje się po właściwościach: rozpuszczalności, gęstości, reakcjach.|There is no need to taste it. Substances are identified by their properties: solubility, density and reactions.' }, disguise('x', 'salt', 'Próbka X|Sample X')),
+Object.assign({ id: 'sampley', ch: 4, title: 'Próbka Y|Sample Y', jars: ['y', 'fire', 'wood', 'water', 'plant'], budget: [9999, 9999, 9999],
+  goal: 'W zbiorniku jest nieznany gaz. Dowiedz się, jaki.|The tank holds an unknown gas. Find out which one.',
+  build: [['cup', 'glass', 30, 62, 44, 36], ['rect', 'y', 32, 78, 40, 18], ['cup', 'glass', 88, 62, 44, 36]],
+  quiz: { q: 'Jaki to gaz?|Which gas is it?', a: ['Wodór|Hydrogen', 'Tlen|Oxygen', 'CO₂|CO₂', 'Para wodna|Steam'], ok: 2 },
+  hints: ['Wypuść trochę gazu nad zbiornikiem. Unosi się czy opada?|Release some gas above the tank. Does it rise or sink?', 'Włóż do zbiornika ogień i porównaj z drugim naczyniem.|Put fire in the tank and compare it with the other vessel.'],
+  lesson: 'Tak samo bada się gazy w szkole: płonące łuczywo w wodorze daje trzask, w tlenie rozbłyska, a w CO₂ gaśnie.|Gases are tested like this at school: a burning splint pops in hydrogen, flares up in oxygen and goes out in CO₂.' }, disguise('y', 'co2', 'Próbka Y|Sample Y')),
+{ id: 'alchemy', ch: 4, title: 'Złoto kapibary|Capybara gold', jars: ['kapiryt', 'bulgot', 'mruk', 'fire', 'water'], budget: [900, 420, 220],
+  goal: 'Na planecie Kapi działają inne reguły. Odkryj, jak zrobić złoto.|Planet Capy has its own rules. Discover how to make gold.',
+  build: [['cup', 'glass', 26, 60, 48, 38], ['cup', 'glass', 86, 60, 48, 38]], goals: [{ s: 'gold', min: 50 }], hold: 20,
+  subs: [
+    { id: 'kapiryt', name: 'Kapiryt|Capyrite', color: '#e08a5a', state: 'powder', density: 1.8, k: 0.2, group: 'powder', info: 'Proszek z planety Kapi.|A powder from planet Capy.' },
+    { id: 'bulgot', name: 'Bulgot|Gloop', color: '#62d6a4', state: 'liquid', density: 1.2, k: 0.4, flow: 4, group: 'liquid', info: 'Ciecz z planety Kapi.|A liquid from planet Capy.' },
+    { id: 'mruk', name: 'Mruk|Purrium', color: '#9c8cf0', state: 'powder', density: 1.4, k: 0.2, group: 'powder', info: 'Proszek z planety Kapi.|A powder from planet Capy.' },
+    { id: 'ciasto', name: 'Różowy syrop|Pink syrup', color: '#ff8fb8', state: 'liquid', density: 1.3, k: 0.3, flow: 3, group: 'liquid', info: 'Nowa substancja! Co dalej?|A new substance! What next?' },
+    { id: 'gold', name: 'Złoto kapibary|Capybara gold', color: '#ffd23f', state: 'powder', density: 5, k: 0.9, group: 'powder', info: 'Błyszczy.|Shiny.' }],
+  rules: [
+    { id: 'kapi1', a: 'mruk', b: 'bulgot', to: ['ciasto', 'ciasto'], chance: 0.08, secret: true, title: 'Mruk + Bulgot|Purrium + Gloop', note: 'Mruk i Bulgot łączą się w różowy syrop.|Purrium and Gloop combine into pink syrup.' },
+    { id: 'kapi2', a: 'ciasto', b: 'kapiryt', to: ['gold', 'gold'], chance: 0.25, secret: true, title: 'Syrop + Kapiryt|Syrup + Capyrite', note: 'Syrop i Kapiryt dają złoto kapibary.|Syrup and Capyrite give capybara gold.' },
+    { id: 'kapi3', a: 'kapiryt', b: 'bulgot', to: ['smoke', 'bulgot'], chance: 0.05, secret: true, title: 'Kapiryt + Bulgot|Capyrite + Gloop', note: 'Bulgot niszczy Kapiryt. Trzeba zadbać o kolejność.|Gloop destroys Capyrite. The order matters.' }],
+  hints: ['Sprawdzaj po dwie substancje naraz, w osobnych naczyniach.|Test two substances at a time in separate vessels.', 'Najpierw połącz Mruk z Bulgotem tak, żeby Bulgot się skończył. Potem dodaj trzeci składnik.|First combine Purrium and Gloop until the Gloop is used up. Then add the third ingredient.'],
+  lesson: 'Zmieniałeś jedną rzecz naraz i patrzyłeś na skutek. To metoda badawcza, której używa każdy naukowiec.|You changed one thing at a time and watched the result. Every scientist uses this method.' }
+];
+
+/* ---- sprawdzanie celów ---- */
+KS.levelWorld = L => ({ subs: KS.SUBSTANCES.concat(L.subs || []), rules: KS.REACTIONS.concat(L.rules || []) });
+KS.startLevel = (L, seed) => {
+  const w = KS.levelWorld(L), sim = new KS.Sim(KS.W, KS.H, w.subs, w.rules, seed || 77); sim.build(L.build || []); sim.emitters = KS.clone(L.emitters || []);
+  return { sim, capy: L.capy ? new KS.Capy(L.capy[0], L.capy[1]) : null };
+};
+KS.goalState = (g, sim, capy) => {
+  if (g.taps) { const left = sim.emitters.reduce((a, e) => a + e.left, 0); return { ok: left <= 0, val: left, kind: 'taps' }; }
+  if (g.capyIn) { const z = g.capyIn, ok = !!capy && capy.x >= z[0] && capy.x < z[0] + z[2] && capy.y >= z[1]; return { ok, val: ok ? 1 : 0, kind: 'capy' }; }
+  if (g.bath) { const v = capy ? capy.bath : 0; return { ok: v >= g.bath, val: v, part: v / g.bath, kind: 'bath', temp: capy && capy.temp }; }
+  if (g.order) {
+    const m = g.order.map(id => sim.mean(id, g.z)), each = m.map((a, i) => a.n >= g.each && (!i || a.y > m[i - 1].y));
+    return { ok: each.every(Boolean), each, n: m.map(a => a.n), kind: 'order', part: m.reduce((a, b) => a + Math.min(1, b.n / g.each), 0) / m.length };
+  }
+  const v = sim.idx[g.s] == null ? 0 : sim.counts(g.z)[sim.idx[g.s]], ok = (g.min == null || v >= g.min) && (g.max == null || v <= g.max);
+  return { ok, val: v, kind: 'count', part: g.min ? Math.min(1, v / g.min) : ok ? 1 : 0 };
+};
+KS.stars = (L, spent) => spent <= L.budget[2] ? 3 : spent <= L.budget[1] ? 2 : 1;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* KapiSandLab – rysowanie: piksele, żar, kreda, kapibara, logo. */
+(function () {
+'use strict';
+const KS = window.KS, { SOLID, POWDER, LIQUID, GAS, LIFE } = KS.ST;
+const rgb = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+KS.CHALK_FONT = '"Chalkboard SE","Segoe Print","Bradley Hand","Comic Sans MS",cursive';
+
+/* skala termowizji: [°C, r, g, b] */
+const HEAT = [[-40, 70, 40, 150], [0, 40, 90, 220], [20, 18, 60, 90], [40, 30, 170, 130], [80, 190, 210, 70], [150, 255, 190, 50], [400, 255, 100, 40], [800, 255, 70, 90], [1200, 255, 245, 230]];
+KS.heatColor = t => {
+  if (t <= HEAT[0][0]) return HEAT[0].slice(1);
+  for (let i = 1; i < HEAT.length; i++) if (t <= HEAT[i][0]) { const a = HEAT[i - 1], b = HEAT[i], f = (t - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(k => a[k] + (b[k] - a[k]) * f); }
+  return HEAT[HEAT.length - 1].slice(1);
+};
+
+/* rysuje planszę do ImageData (1 piksel = 1 komórka) */
+KS.paintPixels = (sim, img, thermal, still) => {
+  const d = img.data, { w, h, type, temp, shade, life, st, tick } = sim, pal = sim.pal && sim.palFor === sim.subs ? sim.pal : (sim.palFor = sim.subs, sim.pal = sim.subs.map(s => rgb(s.color)));
+  const id = sim.idx, FIRE = id.fire, LAVA = id.lava, PLANT = id.plant, GLASS = id.glass, T = still ? 0 : tick, air = pal[0];
+  for (let i = 0, o = 0; i < type.length; i++, o += 4) {
+    const t = type[i], sh = shade[i]; let r, g, b;
+    if (thermal) { [r, g, b] = KS.heatColor(temp[i]); if (t === 0) { r *= 0.62; g *= 0.62; b *= 0.62; } }
+    else if (t === 0) { const q = (sh & 7) * 0.6, hot = Math.min(40, Math.max(0, temp[i] - 30) * 0.4); r = air[0] + q + hot; g = air[1] + q + hot * 0.3; b = air[2] + q; }
+    else {
+      const c = pal[t], S = st[t], up = i >= w ? type[i - w] : t; let m;
+      if (t === FIRE) { const f = life[i] / 44; r = 255; g = 70 + 170 * f + (sh & 31); b = 30 + 90 * Math.max(0, f - 0.5); m = 1; }
+      else if (t === LAVA) { const f = 0.5 + 0.5 * Math.sin((sh + T * 1.5) / 24), k = Math.max(0.45, Math.min(1, (temp[i] - 600) / 500)); r = 255 * k; g = (70 + 110 * f) * k; b = 35 * k; m = 1; }
+      else if (S === GAS) { const a = 0.4 + (sh & 63) / 190; r = air[0] + (c[0] - air[0]) * a; g = air[1] + (c[1] - air[1]) * a; b = air[2] + (c[2] - air[2]) * a; m = 1; }
+      else {
+        const spread = S === LIQUID ? 0.06 : t === PLANT ? 0.34 : S === POWDER ? 0.22 : t === GLASS ? 0.05 : 0.14;
+        m = 1 + ((sh & 63) / 63 - 0.5) * spread;
+        if (up !== t && (S !== LIQUID || st[up] !== LIQUID)) m += S === LIQUID ? 0.22 : S === SOLID ? 0.16 : 0.05;
+        else if (S === SOLID && i + w < type.length && type[i + w] !== t) m -= 0.16;
+        if (S === LIQUID && !still && ((sh + (T >> 1)) & 127) === 0) m += 0.25;
+        if (S === LIFE) m = 1 + 0.12 * Math.sin((T + sh) / 9);
+        r = c[0] * m; g = c[1] * m; b = c[2] * m;
+        if (temp[i] > 250 && S !== LIQUID) { const f = Math.min(1, (temp[i] - 250) / 700); r += (255 - r) * f; g += (110 - g) * f * 0.8; b *= 1 - f * 0.7; } /* rozżarzone */
+      }
+    }
+    d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = 255;
+  }
+};
+
+/* kapibara: h jasne futro, b futro, s pysk, e ucho, k oko, n nos, l/L nogi */
+const CAPY = ['.........e..e..', '........bbbbbb.', '...hhhhhbbkbbbb', '.hhhbbbbbbbbbsn', 'hhbbbbbbbbbbsss', 'hbbbbbbbbbbbsss', 'bbbbbbbbbbbbbs.', 'bbbbbbbbbbbbb..', '.bbbbbbbbbbbb..'];
+const LEGS = [['.ll.LL...ll.LL.', '.ll.LL...ll.LL.'], ['..ll.LL.ll.LL..', '..l...L.l...L..'], ['.LL.ll...LL.ll.', '.L...l...L...l.']];
+const CC = { h: '#d6a47a', b: '#b98258', s: '#a3714b', e: '#7a4f31', k: '#2b1a10', n: '#3b2414', l: '#7a4f31', L: '#8a5c3b', o: '#ffa24a', O: '#ffcf5c', g: '#57bf54' };
+KS.drawCapy = (ctx, x, y, s, dir, frame, mood) => {
+  const rows = CAPY.concat(LEGS[frame]), px = (c, a, b) => { ctx.fillStyle = CC[c]; ctx.fillRect(Math.floor(x + (dir > 0 ? a : 14 - a) * s), Math.floor(y + b * s), Math.ceil(s), Math.ceil(s)); };
+  rows.forEach((r, b) => { for (let a = 0; a < 15; a++) { const c = r[a]; if (c === '.' || c === undefined) continue; px(mood === 'bliss' && c === 'k' ? 'e' : c, a, b); } });
+  if (mood === 'bliss') { px('e', 9, 2); ['.oO', 'ooo'].forEach((r, b) => [...r].forEach((c, a) => c !== '.' && px(c, 10 + a - 0, b - 2))); px('g', 10, -2); }
+};
+
+class Renderer {
+  constructor(canvas) {
+    this.c = canvas; this.x = canvas.getContext('2d'); this.off = document.createElement('canvas'); this.off.width = KS.W; this.off.height = KS.H; this.ox = this.off.getContext('2d');
+    this.img = this.ox.createImageData(KS.W, KS.H); this.glow = document.createElement('canvas'); this.glow.width = 40; this.glow.height = 25; this.gx = this.glow.getContext('2d'); this.gi = this.gx.createImageData(40, 25); this.sparks = [];
+  }
+  resize() {
+    const r = this.c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(KS.W, Math.round(r.width * dpr));
+    if (this.c.width !== w) { this.c.width = w; this.c.height = Math.round(w * KS.H / KS.W); }
+  }
+  spark(x, y, color, n) { if (this.calm) return; for (let i = 0; i < n && this.sparks.length < 160; i++) { const a = Math.random() * 6.28, v = 0.15 + Math.random() * 0.5; this.sparks.push({ x: x + 0.5, y: y + 0.5, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.25, t: 1, color }); } }
+  draw(o) {
+    const { sim, capy, level, tool, cursor, thermal } = o, x = this.x, W = this.c.width, H = this.c.height, s = W / KS.W;
+    KS.paintPixels(sim, this.img, thermal, false); this.ox.putImageData(this.img, 0, 0);
+    x.imageSmoothingEnabled = false; x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.drawImage(this.off, 0, 0, W, H);
+    if (!thermal) this.drawGlow(sim, x, W, H);
+    if (capy) {
+      const fr = capy.comfy ? 0 : capy.idle > 0 ? 0 : 1 + ((capy.walk >> 1) & 1);
+      KS.drawCapy(x, Math.round(capy.x) * s, Math.round(capy.y) * s, s, capy.dir, fr, capy.mood);
+      const m = { bliss: '♥', scared: '!', hot: '!!', cold: 'brr', yum: '♥' }[capy.mood];
+      if (m) this.text(m, (capy.x + (capy.dir > 0 ? 13 : 2)) * s, (capy.y - 3.5 + Math.sin(sim.tick / 12)) * s, 6 * s, capy.mood === 'bliss' || capy.mood === 'yum' ? '#ff9fb0' : capy.mood === 'cold' ? '#bfeaff' : '#ffd75e', 'center');
+    }
+    for (const p of this.sparks) { p.x += p.vx; p.y += p.vy; p.vy += 0.02; p.t -= 0.035; x.globalAlpha = Math.max(0, p.t); x.fillStyle = p.color; x.fillRect(p.x * s, p.y * s, s, s); }
+    x.globalAlpha = 1; this.sparks = this.sparks.filter(p => p.t > 0);
+    if (level) this.overlay(level, s, o.goals || []);
+    if (cursor && cursor.on) {
+      x.lineWidth = Math.max(1, s * 0.35); x.strokeStyle = tool === 'sponge' ? '#ffd75e' : 'rgba(255,255,255,.85)'; x.setLineDash(tool === 'sponge' ? [s, s] : []);
+      const X = (Math.round(cursor.x) + 0.5) * s, Y = (Math.round(cursor.y) + 0.5) * s;
+      if (tool === 'lens') x.strokeRect(X - s, Y - s, 2 * s, 2 * s); else if (tool === 'capy') x.strokeRect(X - 7.5 * s, Y - 5.5 * s, 15 * s, 11 * s); else { x.beginPath(); x.arc(X, Y, (cursor.r + 0.6) * s, 0, 7); x.stroke(); }
+      x.setLineDash([]);
+    }
+    if (o.message) { this.text(o.message, W / 2, H * 0.17, Math.min(8 * s, W / 20), '#fffbe8', 'center', W * 0.92); }
+  }
+  drawGlow(sim, x, W, H) {
+    const d = this.gi.data, F = sim.idx.fire, L = sim.idx.lava, E = sim.idx.heater, acc = this.acc || (this.acc = new Float32Array(1000)); acc.fill(0); let any = 0;
+    for (let i = 0; i < sim.type.length; i++) { const t = sim.type[i], e = t === F ? 1 : t === L ? 0.8 : t === E ? 0.25 : 0; if (e) { acc[((i / KS.W) >> 2) * 40 + ((i % KS.W) >> 2)] += e; any++; } }
+    if (!any) return;
+    for (let i = 0; i < 1000; i++) { const v = Math.min(1, acc[i] / 8); d[i * 4] = 255; d[i * 4 + 1] = 120; d[i * 4 + 2] = 40; d[i * 4 + 3] = v * 170; }
+    this.gx.putImageData(this.gi, 0, 0); x.imageSmoothingEnabled = true; x.globalCompositeOperation = 'lighter'; x.globalAlpha = 0.55;
+    x.drawImage(this.glow, -W * 0.02, -H * 0.04, W * 1.04, H * 1.04); x.globalAlpha = 0.25; x.drawImage(this.glow, -W * 0.06, -H * 0.12, W * 1.12, H * 1.16);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.imageSmoothingEnabled = false;
+  }
+  text(t, X, Y, size, color, align, max) {
+    const x = this.x; x.font = `700 ${size}px ${KS.CHALK_FONT}`; x.textAlign = align || 'left'; x.textBaseline = 'middle';
+    const words = String(t).split(' '), lines = ['']; for (const w of words) { const c = lines[lines.length - 1], n = c ? c + ' ' + w : w; if (max && c && x.measureText(n).width > max) lines.push(w); else lines[lines.length - 1] = n; }
+    lines.forEach((l, i) => { const yy = Y + i * size * 1.3; x.lineWidth = size / 5; x.lineJoin = 'round'; x.strokeStyle = 'rgba(12,30,27,.8)'; x.strokeText(l, X, yy); x.fillStyle = color; x.fillText(l, X, yy); });
+  }
+  chalk(pts, s, color, dash) {
+    const x = this.x; x.strokeStyle = color; x.lineCap = 'round'; x.lineJoin = 'round'; x.setLineDash(dash ? [s * 2.2, s * 2] : []);
+    for (const [lw, a, off] of [[0.75, 0.85, 0], [0.35, 0.5, 0.45]]) { x.globalAlpha = a; x.lineWidth = s * lw; x.beginPath(); pts.forEach((p, i) => x[i ? 'lineTo' : 'moveTo']((p[0] + off) * s, (p[1] - off) * s)); x.stroke(); }
+    x.globalAlpha = 1; x.setLineDash([]);
+  }
+  overlay(L, s, goals) {
+    const x = this.x;
+    if (L.allow) { /* poza obszarem rysowania: skośne kreski */
+      x.save(); x.beginPath(); x.rect(0, 0, this.c.width, this.c.height); L.allow.forEach(a => x.rect(a[0] * s, a[1] * s, a[2] * s, a[3] * s)); x.clip('evenodd');
+      x.strokeStyle = 'rgba(255,255,255,.075)'; x.lineWidth = s * 0.5; x.beginPath(); for (let q = -KS.H; q < KS.W; q += 5) { x.moveTo(q * s, 0); x.lineTo((q + KS.H) * s, KS.H * s); } x.stroke(); x.restore();
+      L.allow.forEach(a => this.chalk([[a[0], a[1]], [a[0] + a[2], a[1]], [a[0] + a[2], a[1] + a[3]], [a[0], a[1] + a[3]], [a[0], a[1]]], s, 'rgba(255,255,255,.55)', true));
+    }
+    if (L.mark) this.chalk([[L.mark[0], L.mark[1]], [L.mark[0] + L.mark[2], L.mark[1]]], s, '#ffd75e', true);
+    (L.goals || []).forEach((g, i) => {
+      const z = g.z || g.capyIn; if (!z || L.mark || g.order) return; const ok = goals[i] && goals[i].ok, c = ok ? '#9cf08d' : '#ffd75e', q = 4;
+      for (const [a, b, u, v] of [[z[0], z[1], 1, 1], [z[0] + z[2], z[1], -1, 1], [z[0], z[1] + z[3], 1, -1], [z[0] + z[2], z[1] + z[3], -1, -1]]) this.chalk([[a + u * q, b], [a, b], [a, b + v * q]], s, c);
+    });
+  }
+}
+KS.Renderer = Renderer;
+
+/* miniatura zadania albo sceny */
+KS.thumb = (sim, capy) => {
+  const c = document.createElement('canvas'); c.width = KS.W; c.height = KS.H; const x = c.getContext('2d'), img = x.createImageData(KS.W, KS.H);
+  KS.paintPixels(sim, img, false, true); x.putImageData(img, 0, 0); if (capy) KS.drawCapy(x, capy.x, capy.y, 1, 1, 0, 'ok'); return c;
+};
+/* faktura substancji do słoika */
+const texCache = {};
+KS.texture = s => {
+  const key = s.color + s.state + s.id; if (texCache[key]) return texCache[key];
+  const c = document.createElement('canvas'); c.width = 12; c.height = 12; const x = c.getContext('2d'), [r, g, b] = rgb(s.color), spread = { liquid: 0.05, gas: 0.1, powder: 0.26, solid: 0.14, life: 0.3 }[s.state];
+  let q = 7; for (let i = 0; i < 144; i++) { q = (q * 73 + 41) % 251; let m = 1 + (q / 251 - 0.5) * spread; if (s.state === 'solid' && i % 12 === 11) m -= 0.1; if (s.id === 'fire' || s.id === 'lava') m = 0.75 + (q / 251) * 0.6; x.fillStyle = `rgb(${Math.min(255, r * m) | 0},${Math.min(255, g * m * (s.id === 'fire' ? 1 + q / 251 * 0.7 : 1)) | 0},${Math.min(255, b * m) | 0})`; x.globalAlpha = s.state === 'gas' && s.id !== 'fire' ? 0.5 + q / 500 : 1; x.fillRect(i % 12, (i / 12) | 0, 1, 1); }
+  return (texCache[key] = c.toDataURL());
+};
+
+/* logo z pikseli 5×7 */
+const G = { K: '10001 10010 10100 11000 10100 10010 10001', A: '01110 10001 10001 11111 10001 10001 10001', P: '11110 10001 10001 11110 10000 10000 10000', I: '111 010 010 010 010 010 111', S: '01111 10000 10000 01110 00001 00001 11110', N: '10001 11001 10101 10011 10001 10001 10001', D: '11110 10001 10001 10001 10001 10001 11110', L: '10000 10000 10000 10000 10000 10000 11111', B: '11110 10001 10001 11110 10001 10001 11110' };
+KS.logo = canvas => {
+  const word = 'KAPISANDLAB', s = 3; let w = 0; for (const c of word) w += G[c].split(' ')[0].length + 1; canvas.width = (w + 17) * s; canvas.height = 13 * s; const x = canvas.getContext('2d');
+  KS.drawCapy(x, 0, 1 * s, s, 1, 0, 'ok'); let X = 17; const sand = ['#f3b83f', '#e8a22c', '#dc8c22'], ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#14312c';
+  [...word].forEach((c, n) => { const rows = G[c].split(' '); rows.forEach((r, y) => [...r].forEach((v, a) => { if (v === '1') { x.fillStyle = n < 4 ? ink : n < 8 ? sand[(a * 7 + y * 5 + n) % 3] : '#e5533d'; x.fillRect((X + a) * s, (y + 4) * s, s, s); } })); X += rows[0].length + 1; });
+};
+})();
+
+</script>
+  <script>
+/* KapiSandLab – dźwięki tworzone w locie (Web Audio), bez plików. */
+(function () {
+'use strict';
+const KS = window.KS; let ac = null, out = null, noise = null; const last = {};
+const S = KS.sound = { on: true };
+const ready = () => {
+  if (!S.on) return false;
+  if (!ac) {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
+    ac = new A(); out = ac.createGain(); out.gain.value = 0.28; out.connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ac.state === 'suspended') ac.resume(); return true;
+};
+const gate = (k, ms) => { const n = performance.now(); if (last[k] && n - last[k] < ms) return false; last[k] = n; return true; };
+const tone = (f, len, o = {}) => {
+  const t = ac.currentTime + (o.at || 0), g = ac.createGain(), v = ac.createOscillator(); v.type = o.type || 'triangle'; v.frequency.setValueAtTime(f, t); if (o.to) v.frequency.exponentialRampToValueAtTime(o.to, t + len);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.vol || 0.4, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + len); v.connect(g).connect(out); v.start(t); v.stop(t + len + 0.02);
+};
+const hiss = (len, f, q, vol, type) => {
+  const t = ac.currentTime, b = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); b.buffer = noise; fl.type = type || 'bandpass'; fl.frequency.value = f; fl.Q.value = q;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + len); b.connect(fl).connect(g).connect(out); b.start(t, Math.random() * 0.5); b.stop(t + len + 0.02);
+};
+S.pour = st => { if (!gate('pour', 70) || !ready()) return; if (st === 'liquid') { tone(300 + Math.random() * 500, 0.09, { type: 'sine', to: 700 + Math.random() * 500, vol: 0.13 }); hiss(0.1, 900, 1, 0.1); } else if (st === 'powder') hiss(0.09, 4200, 0.8, 0.2); else if (st === 'gas') hiss(0.14, 1800, 0.5, 0.1); else if (st === 'life') tone(700 + Math.random() * 300, 0.06, { type: 'square', vol: 0.08 }); else tone(160 + Math.random() * 60, 0.05, { vol: 0.25 }); };
+S.sponge = () => { if (gate('sp', 90) && ready()) hiss(0.1, 700, 0.7, 0.15); };
+S.react = id => {
+  if (!gate('r', 90) || !ready()) return;
+  if (/steam|acid/.test(id)) hiss(0.18, 5200, 0.9, 0.09, 'highpass'); else if (/hydrogen/.test(id)) { hiss(0.16, 240, 0.8, 0.5, 'lowpass'); tone(120, 0.14, { to: 50, vol: 0.4 }); }
+  else if (/fire|wood|plant/.test(id)) hiss(0.04, 1200 + Math.random() * 1800, 4, 0.22); else if (/snail|hedgehog/.test(id)) tone(420, 0.05, { type: 'square', to: 300, vol: 0.06 });
+};
+S.click = () => { if (gate('c', 30) && ready()) tone(540, 0.05, { vol: 0.2 }); };
+S.jar = () => { if (gate('c', 30) && ready()) { tone(1250, 0.12, { type: 'sine', vol: 0.14 }); tone(1880, 0.09, { type: 'sine', vol: 0.07 }); } };
+S.discover = () => { if (ready()) [660, 880, 1320].forEach((f, i) => tone(f, 0.18, { at: i * 0.07, type: 'sine', vol: 0.22 })); };
+S.win = () => { if (ready()) [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.32, { at: i * 0.11, vol: 0.34 })); };
+S.star = n => { if (ready()) tone([784, 988, 1319][n], 0.3, { vol: 0.35 }); };
+S.fail = () => { if (ready()) [330, 262].forEach((f, i) => tone(f, 0.25, { at: i * 0.15, vol: 0.28 })); };
+S.empty = () => { if (gate('e', 500) && ready()) tone(180, 0.12, { type: 'square', to: 120, vol: 0.12 }); };
+})();
+
+</script>
+  <script>
+/* KapiSandLab – zapis świata do pliku i linku oraz sprawdzanie danych z zewnątrz. */
+(function (root) {
+'use strict';
+const KS = root.KS, IO = KS.io = {}, MAX = 400000;
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
+const un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const url = s => s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), unurl = s => s.replace(/-/g, '+').replace(/_/g, '/');
+
+IO.same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+IO.pack = (sim, capy, extra) => {
+  const rle = []; let i = 0; while (i < sim.type.length) { const t = sim.type[i]; let n = 1; while (n < 255 && sim.type[i + n] === t) n++; rle.push(t, n); i += n; }
+  const o = { app: 'KapiSandLab', version: 1, width: sim.w, height: sim.h };
+  if (!IO.same(sim.subs, KS.SUBSTANCES)) o.substances = sim.subs; if (!IO.same(sim.rules, KS.REACTIONS)) o.reactions = sim.rules;
+  o.ids = sim.subs.map(s => s.id); o.grid = b64(Uint8Array.from(rle)); if (capy) o.capy = [Math.round(capy.x), Math.round(capy.y)]; return Object.assign(o, extra);
+};
+
+/* Dane z pliku albo linku mogą pochodzić od obcych: bierzemy tylko znane pola i bezpieczne wartości. */
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '', num = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+const ID = /^[a-z0-9_]{1,24}$/;
+const bad = () => { throw new Error('format'); };
+IO.clean = o => {
+  if (!o || typeof o !== 'object' || o.width !== KS.W || o.height !== KS.H || typeof o.grid !== 'string' || !Array.isArray(o.ids)) bad();
+  let subs = KS.SUBSTANCES, rules = KS.REACTIONS;
+  if (o.substances) {
+    if (!Array.isArray(o.substances) || o.substances.length > 60) bad(); const used = new Set();
+    subs = o.substances.map(s => {
+      if (!s || !ID.test(s.id) || used.has(s.id) || !KS.STATES[s.state] || !/^#[0-9a-f]{6}$/i.test(s.color)) bad(); used.add(s.id);
+      const r = { id: s.id, name: str(s.name, 80), color: s.color, state: s.state, density: num(s.density, 0, 25, 1), k: num(s.k, 0, 1, 0.2), group: KS.GROUPS[s.group] ? s.group : '' };
+      if (s.info) r.info = str(s.info, 300);
+      [['t', -200, 2000], ['hold', -200, 2000], ['life', 1, 5000], ['flow', 1, 8], ['energy', 1, 3000], ['food', 0, 3000], ['brood', 10, 3000], ['speed', 0, 1]].forEach(([f, a, b]) => { if (s[f] != null) r[f] = num(s[f], a, b, a); });
+      ['hot', 'cold'].forEach(f => { if (Array.isArray(s[f]) && ID.test(s[f][1])) r[f] = [num(s[f][0], -270, 3000, 0), s[f][1]]; }); if (s.grows) r.grows = true; if (ID.test(s.leave)) r.leave = s.leave; if (s.custom) r.custom = true; return r;
+    }); if (!subs.length || subs[0].id !== 'air') bad();
+  }
+  if (o.reactions) {
+    if (!Array.isArray(o.reactions) || o.reactions.length > 180) bad();
+    rules = o.reactions.map((r, i) => {
+      if (!r || !Array.isArray(r.to) || ![r.a, r.b, r.to[0], r.to[1]].every(v => ID.test(v))) bad();
+      const c = { id: str(r.id, 60) || 'r' + i, a: r.a, b: r.b, to: [r.to[0], r.to[1]], chance: num(r.chance, 0, 1, 0.1), title: str(r.title, 120), note: str(r.note, 600) };
+      if (r.tmin != null) c.tmin = num(r.tmin, -270, 3000, 0); if (r.tmax != null) c.tmax = num(r.tmax, -270, 3000, 0); if (r.heat) c.heat = num(r.heat, -200, 500, 0); if (r.off) c.off = true; if (r.secret) c.secret = true; return c;
+    });
+  }
+  if (o.ids.length > 250) bad(); const at = {}; subs.forEach((s, i) => { at[s.id] = i; }); const map = o.ids.map(i => at[i] == null ? 0 : at[i]);
+  const rle = un64(o.grid), grid = new Uint8Array(KS.W * KS.H); let p = 0; for (let i = 0; i + 1 < rle.length && p < grid.length; i += 2) { grid.fill(map[rle[i]] || 0, p, Math.min(grid.length, p + rle[i + 1])); p += rle[i + 1]; }
+  const w = { subs, rules, grid }; if (Array.isArray(o.capy)) w.capy = [num(o.capy[0], 0, KS.W - 15, 60), num(o.capy[1], 0, KS.H - 11, 20)];
+  if (o.task && typeof o.task === 'object') {
+    const t = o.task, G = (Array.isArray(t.goals) ? t.goals : []).slice(0, 4).filter(g => g && at[g.s] != null).map(g => { const q = { s: g.s }; if (g.min != null) q.min = num(g.min, 0, 16000, 1); if (g.max != null) q.max = num(g.max, 0, 16000, 0); return q; });
+    const lim = Math.round(num(t.limit, 1, 99999, 99999)); w.task = { id: 'task', custom: true, title: str(t.title, 60), goal: str(t.goal, 400), jars: (Array.isArray(t.jars) ? t.jars : []).filter(j => at[j]).slice(0, 60), goals: G, hold: 30, limit: lim, budget: [lim, Math.round(lim * 0.7), Math.round(lim * 0.45)], hints: [], lesson: str(t.lesson, 400) };
+  }
+  return w;
+};
+IO.apply = (sim, w) => { sim.clear(); for (let i = 0; i < w.grid.length; i++) if (w.grid[i]) sim.put(i, w.grid[i]); };
+
+const pipe = async (u8, T, cap) => {
+  const s = new Blob([u8]).stream().pipeThrough(T).getReader(), out = []; let n = 0;
+  for (;;) { const { done, value } = await s.read(); if (done) break; n += value.length; if (cap && n > cap) { s.cancel(); bad(); } out.push(value); }
+  const r = new Uint8Array(n); let p = 0; for (const c of out) { r.set(c, p); p += c.length; } return r;
+};
+IO.toLink = async o => {
+  const raw = new TextEncoder().encode(JSON.stringify(o));
+  const code = typeof CompressionStream === 'undefined' ? 'r' + url(b64(raw)) : 'z' + url(b64(await pipe(raw, new CompressionStream('deflate-raw'))));
+  return location.href.split('#')[0] + '#w=' + code;
+};
+IO.fromLink = async hash => {
+  const m = /^#w=([rz])([A-Za-z0-9_-]+)$/.exec(hash); if (!m || m[2].length > MAX) bad();
+  let u = un64(unurl(m[2])); if (m[1] === 'z') u = await pipe(u, new DecompressionStream('deflate-raw'), MAX * 4); return IO.clean(JSON.parse(new TextDecoder().decode(u)));
+};
+IO.download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+
+/* Kapixel: rysunek → plansza. Zwraca piksele dopasowane do tablicy i listę kolorów. */
+IO.readImage = file => new Promise((ok, no) => {
+  const im = new Image(), u = URL.createObjectURL(file); im.onerror = () => { URL.revokeObjectURL(u); no(new Error('image')); };
+  im.onload = () => {
+    URL.revokeObjectURL(u); const W = KS.W, H = KS.H; let f = Math.min(W / im.width, H / im.height); if (f >= 1) f = Math.floor(f);
+    const w = Math.max(1, Math.round(im.width * f)), h = Math.max(1, Math.round(im.height * f)), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false;
+    x.drawImage(im, (W - w) >> 1, H - h, w, h); const d = x.getImageData(0, 0, W, H).data, count = new Map(), px = new Int32Array(W * H).fill(-1);
+    for (let i = 0; i < px.length; i++) if (d[i * 4 + 3] > 127) { px[i] = d[i * 4] << 16 | d[i * 4 + 1] << 8 | d[i * 4 + 2]; count.set(px[i], (count.get(px[i]) || 0) + 1); }
+    const dist = (a, b) => ((a >> 16) - (b >> 16)) ** 2 * 0.3 + ((a >> 8 & 255) - (b >> 8 & 255)) ** 2 * 0.59 + ((a & 255) - (b & 255)) ** 2 * 0.11;
+    /* najczęstsze kolory, wyraźnie różne od siebie; reszta dołącza do najbliższego */
+    const cols = []; for (const [k] of [...count].sort((a, b) => b[1] - a[1])) if (cols.length < 16 && cols.every(q => dist(q, k) > 160)) cols.push(k);
+    const near = new Map(); const idx = Int16Array.from(px, p => { if (p < 0) return -1; let r = near.get(p); if (r == null) { r = 0; cols.forEach((q, i) => { if (dist(q, p) < dist(cols[r], p)) r = i; }); near.set(p, r); } return r; });
+    const sub = KS.SUBSTANCES.slice(1).filter(s => !['smoke', 'steam', 'heater', 'cooler', 'snail', 'hedgehog', 'fire', 'co2', 'oxygen', 'hydrogen'].includes(s.id)), hex = k => '#' + k.toString(16).padStart(6, '0');
+    ok({ idx, colors: cols.map((k, i) => ({ hex: hex(k), n: idx.reduce((a, v) => a + (v === i), 0), to: sub.slice().sort((a, b) => dist(parseInt(a.color.slice(1), 16), k) - dist(parseInt(b.color.slice(1), 16), k))[0].id })) });
+  }; im.src = u;
+});
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+  <script>
+/* KapiSandLab – gra: pętla, tablica, słoiki, panel zadania. */
+(function () {
+'use strict';
+const KS = window.KS, L = KS.L, IO = KS.io, snd = KS.sound, $ = id => document.getElementById(id);
+
+/* ---- drobne narzędzia ---- */
+const h = KS.h = (t, a, ...k) => {
+  const e = document.createElement(t);
+  for (const p in a || {}) { let v = a[p]; if (p.startsWith('aria-') && typeof v === 'boolean') v = String(v); if (v == null || v === false) continue; if (p.startsWith('on')) e.addEventListener(p.slice(2), v); else if (p === 'class') e.className = v; else if (p === 'style') e.style.cssText = v; else if (p === 'value' || p === 'checked' || p === 'disabled' || p === 'hidden' || p === 'selected') e[p] = v; else e.setAttribute(p, v === true ? '' : v); }
+  e.append(...k.flat(3).filter(x => x != null && x !== false)); return e;
+};
+const IC = {
+  play: 'M8 5l11 7-11 7z', pause: 'M8 5v14M16 5v14', step: 'M6 5l9 7-9 7zM18 5v14', undo: 'M9 7L4 12l5 5M4 12h10a5 5 0 010 10', reset: 'M19 12a7 7 0 11-2-5M19 3v5h-5', brush: 'M4 20c4 1 6-1 6-4l9-11-2-2L7 13c-3 0-4 3-3 7z',
+  sponge: 'M3 9h18v9H3zM7 13h.01M12 15h.01M16 12h.01M6 9V6h12v3', lens: 'M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.5 15.5L21 21', thermo: 'M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0zM12 9v8', sound: 'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11', mute: 'M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4',
+  light: 'M12 3a6 6 0 00-4 10.5V16h8v-2.500A6 6 0 0012 3zM9 20h6', help: 'M9 9a3 3 0 115 2c-1.500 1-2 1.500-2 3M12 18h.01', save: 'M12 4v11M7 11l5 5 5-5M4 20h16', open: 'M12 16V5M7 9l5-5 5 5M4 20h16', link: 'M9 15l6-6M10 6l2-2a5 5 0 017 7l-2 2M14 18l-2 2a5 5 0 01-7-7l2-2', image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01', scene: 'M3 19l6-10 4 6 3-4 5 8zM17 6h.01', back: 'M15 5l-7 7 7 7', bulb: 'M12 3a6 6 0 00-4 10.500V16h8v-2.500A6 6 0 0012 3zM9 20h6', plus: 'M12 5v14M5 12h14', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'
+};
+const icon = KS.icon = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', IC[n]); s.append(p); return s; };
+const fmt = n => Math.round(n).toLocaleString(KS.lang === 'en' ? 'en-GB' : 'pl-PL');
+
+/* ---- stan ---- */
+const store = KS.store = Object.assign({ stars: {}, seen: {}, sound: true, theme: '', lang: (navigator.language || 'pl').toLowerCase().startsWith('pl') ? 'pl' : 'en', hello: false }, (() => { try { return JSON.parse(localStorage.getItem('kapisandlab')) || {}; } catch (e) { return {}; } })());
+const persist = KS.persist = () => { try { localStorage.setItem('kapisandlab', JSON.stringify(store)); } catch (e) { /* tryb prywatny: gramy bez zapisu */ } };
+const A = KS.app = { view: 'lab', level: null, sim: null, capy: null, run: true, started: true, speed: 1, tool: 'brush', sub: 'water', radius: 3, thermal: false, spent: 0, hold: 0, over: '', undo: [], hist: [], every: 15, hint: 0, goals: [], tries: 0, message: '' };
+const cur = { on: false, x: 80, y: 50, r: 3, down: false, px: 0, py: 0 };
+let R, calm = false;
+
+KS.SCENES = [
+  { name: 'Dolina|Valley', capy: [70, 66], build: [['rect', 'soil', 0, 84, 160, 16], ['line', 'soil', 0, 72, 40, 84, 16], ['rect', 'water', 56, 84, 44, 10], ['rect', 'sand', 50, 84, 6, 3], ['rect', 'sand', 100, 84, 6, 3], ['rect', 'plant', 0, 70, 6, 2], ['tree', 'plant', 13, 75], ['tree', 'plant', 36, 82], ['rect', 'rock', 108, 78, 50, 8], ['rect', 'rock', 113, 71, 40, 7], ['rect', 'rock', 118, 64, 30, 7], ['rect', 'rock', 122, 57, 22, 7], ['rect', 'lava', 129, 58, 8, 22]] },
+  { name: 'Lodowiec|Glacier', capy: [12, 70], build: [['rect', 'rock', 0, 90, 160, 10], ['rect', 'cooler', 60, 88, 90, 2], ['rect', 'ice', 60, 66, 90, 22], ['rect', 'ice', 78, 54, 60, 12], ['rect', 'ice', 96, 44, 28, 10], ['rect', 'water', 34, 84, 26, 6], ['rect', 'rock', 0, 82, 32, 8], ['rect', 'salt', 100, 40, 12, 3]] },
+  { name: 'Morze i wrak|Sea and wreck', build: [['rect', 'sand', 0, 92, 160, 8], ['rect', 'brine', 0, 56, 160, 36], ['rect', 'oil', 92, 52, 50, 4], ['line', 'iron', 40, 74, 50, 88, 3], ['rect', 'iron', 50, 87, 42, 3], ['line', 'iron', 92, 88, 102, 74, 3], ['rect', 'iron', 68, 62, 2, 25], ['rect', 'wood', 54, 76, 12, 11]] },
+  { name: 'Łąka|Meadow', capy: [100, 60], build: KS.LEVELS.find(l => l.id === 'balance').build.concat([['rect', 'snail', 50, 82, 1, 1], ['rect', 'snail', 70, 82, 1, 1], ['rect', 'snail', 96, 82, 1, 1], ['rect', 'snail', 60, 82, 1, 1], ['rect', 'snail', 84, 82, 1, 1], ['rect', 'hedgehog', 110, 82, 1, 1]]), emitters: KS.LEVELS.find(l => l.id === 'balance').emitters },
+  { name: 'Stół laboratoryjny|Lab bench', build: [['rect', 'wood', 0, 88, 160, 4], ['rect', 'wood', 12, 92, 5, 8], ['rect', 'wood', 143, 92, 5, 8], ['cup', 'glass', 12, 58, 30, 30], ['rect', 'acid', 14, 70, 26, 16], ['cup', 'glass', 65, 58, 30, 30], ['rect', 'base', 67, 72, 26, 14], ['cup', 'glass', 118, 58, 30, 30], ['rect', 'water', 120, 68, 26, 18], ['rect', 'iron', 48, 80, 10, 8], ['rect', 'lime', 102, 80, 10, 8]] },
+  { name: 'Pusta tablica|Empty board', build: [] }
+];
+
+/* ---- światy ---- */
+const fresh = (subs, rules) => { const s = new KS.Sim(KS.W, KS.H, subs || KS.SUBSTANCES, rules || KS.REACTIONS, (Math.random() * 4e9) | 1); return s; };
+const clearRun = () => { A.undo = []; A.hist = []; A.every = 15; A.hold = 0; A.over = ''; A.spent = 0; A.message = ''; A.touched = false; $('toast').classList.remove('on'); $('result').hidden = true; if (R) R.sparks = []; };
+KS.loadScene = sc => {
+  const s = A.sim && !A.level ? A.sim : A.box ? A.box.sim : null; A.level = null; A.box = null; A.sim = fresh(s && s.subs, s && s.rules);
+  try { A.sim.build(sc.build); } catch (e) { A.sim.clear(); } A.sim.emitters = KS.clone(sc.emitters || []); A.capy = sc.capy ? new KS.Capy(sc.capy[0], sc.capy[1]) : null; clearRun(); A.run = A.started = true; KS.show('lab');
+};
+KS.loadWorld = w => {
+  if (w.task) { KS.playLevel(Object.assign({}, w.task, { world: w })); return; }
+  A.level = null; A.box = null; A.sim = fresh(w.subs, w.rules); IO.apply(A.sim, w); A.capy = w.capy ? new KS.Capy(w.capy[0], w.capy[1]) : null; clearRun(); A.run = A.started = true; KS.show('lab');
+};
+KS.toSandbox = () => {
+  if (A.level) { A.level = null; if (A.box) { A.sim = A.box.sim; A.capy = A.box.capy; A.box = null; clearRun(); A.run = A.started = true; } else KS.loadScene(KS.SCENES[0]); if (A.sim.idx[A.sub] == null) A.sub = 'water'; }
+  KS.show('lab');
+};
+KS.playLevel = lv => {
+  if (!A.level && A.sim) A.box = { sim: A.sim, capy: A.capy };
+  if (!A.level || A.level.id !== lv.id) { A.hint = 0; A.tries = 0; }
+  A.level = lv; clearRun(); A.thermal = false;
+  if (lv.world) { A.sim = fresh(lv.world.subs, lv.world.rules); IO.apply(A.sim, lv.world); A.capy = lv.world.capy ? new KS.Capy(...lv.world.capy) : null; } else { const s = KS.startLevel(lv, (Math.random() * 4e9) | 1); A.sim = s.sim; A.capy = s.capy; }
+  if (!lv.jars.includes(A.sub)) A.sub = lv.jars[0] || 'air'; A.tool = 'brush'; A.radius = Math.min(A.radius, 2); A.run = A.started = false; KS.show('lab');
+};
+const restart = () => { if (A.level) { A.tries++; KS.playLevel(A.level); } else if (A.undo.length || A.sim.tick > 0) { snapshot(); A.sim.clear(); A.capy = null; A.hist = []; drawAll(); } snd.click(); };
+
+/* ---- malowanie ---- */
+const snapshot = () => { A.undo.push({ s: A.sim.save(), spent: A.spent, hold: 0, capy: A.capy && Object.assign(Object.create(KS.Capy.prototype), A.capy) }); if (A.undo.length > 30) A.undo.shift(); ledgeState(); };
+const undo = () => { const u = A.undo.pop(); if (!u || A.over === 'won') { if (u) A.undo.push(u); return; } A.sim.load(u.s); A.spent = u.spent; A.hold = 0; A.capy = u.capy; A.over = ''; $('result').hidden = true; snd.click(); sideTick(); ledgeState(); };
+const begin = () => { A.touched = true; if (!A.started) { A.started = true; A.run = true; ledgeState(); } A.message = ''; };
+const dab = (x, y) => {
+  const lv = A.level, s = A.sim; x = Math.round(x); y = Math.round(y);
+  if (A.tool === 'sponge') { if (s.paint(x, y, A.radius, 'air')) snd.sponge(); const c = A.capy; if (c && x >= c.x && x < c.x + 15 && y >= c.y && y < c.y + 11) A.capy = null; return; }
+  if (A.tool === 'capy') { A.capy = new KS.Capy(Math.max(0, Math.min(KS.W - 15, x - 7)), Math.max(0, Math.min(KS.H - 11, y - 5))); return; }
+  if (A.tool !== 'brush') return;
+  if (!lv) { if (s.paint(x, y, A.radius, A.sub)) snd.pour(s.subs[s.idx[A.sub]].state); return; }
+  const left = lv.budget[0] - A.spent; if (left <= 0) { snd.empty(); toast(L('Słoiki są puste. Cofnij ruch albo zacznij od nowa.|The jars are empty. Undo or start again.')); return; }
+  const n = s.paint(x, y, A.radius, A.sub, { soft: true, allow: lv.allow, max: left }); A.spent += n;
+  if (n) snd.pour(s.subs[s.idx[A.sub]].state);
+};
+const stroke = () => { const d = Math.max(Math.abs(cur.x - cur.px), Math.abs(cur.y - cur.py)), st = Math.max(1, A.radius * 0.7), n = Math.min(60, Math.ceil(d / st)) || 1; for (let i = 1; i <= n; i++) dab(cur.px + (cur.x - cur.px) * i / n, cur.py + (cur.y - cur.py) * i / n); cur.px = cur.x; cur.py = cur.y; };
+const place = e => { const r = $('view').getBoundingClientRect(); cur.x = (e.clientX - r.left) / r.width * KS.W - 0.5; cur.y = (e.clientY - r.top) / r.height * KS.H - 0.5; cur.on = true; };
+const bindBoard = () => {
+  const v = $('view');
+  v.addEventListener('pointerdown', e => { if (e.button === 2) return; e.preventDefault(); v.focus({ preventScroll: true }); v.setPointerCapture(e.pointerId); place(e); cur.px = cur.x; cur.py = cur.y; if (A.over === 'won' || A.over === 'lost') return; cur.down = true; if (A.tool !== 'lens') { snapshot(); begin(); if (!store.hello) { store.hello = true; persist(); } } });
+  v.addEventListener('pointermove', place); v.addEventListener('pointerleave', () => { if (!cur.down) cur.on = false; });
+  ['pointerup', 'pointercancel'].forEach(n => v.addEventListener(n, e => { cur.down = false; if (e.pointerType === 'touch' && A.tool !== 'lens') cur.on = false; }));
+  v.addEventListener('contextmenu', e => e.preventDefault());
+  v.addEventListener('wheel', e => { if (e.ctrlKey) return; e.preventDefault(); setRadius(A.radius + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+};
+const setRadius = r => { A.radius = Math.max(0, Math.min(12, r)); const s = $('size'); if (s) { s.value = A.radius; $('sizeV').textContent = A.radius * 2 + 1; } };
+
+/* ---- pętla ---- */
+let lastT = 0, acc = 0, ui = 0;
+const frame = t => {
+  requestAnimationFrame(frame); const dt = Math.min(100, t - lastT); lastT = t; if (A.view !== 'lab' || document.hidden) return;
+  if (cur.down && A.over !== 'won') stroke();
+  if (A.run && A.started) {
+    acc += dt * 0.06 * A.speed; const t0 = performance.now(); let n = 0;
+    while (acc >= 1 && n < 8) { acc -= 1; n++; tick(); if (performance.now() - t0 > 22) { acc = 0; break; } } if (acc > 8) acc = 0;
+  }
+  cur.r = A.radius; R.calm = calm; R.resize();
+  R.draw({ sim: A.sim, capy: A.capy, level: A.level, tool: A.tool, cursor: cur, thermal: A.thermal, goals: A.goals, message: A.level && !A.started ? L('Zacznij rysować, a czas ruszy|Start drawing to set time in motion') : !store.hello && !A.level ? L('Wybierz słoik i maluj po tablicy|Pick a jar and paint on the board') : '' });
+  if (t - ui > 110) { ui = t; sideTick(); }
+};
+const tick = () => {
+  const s = A.sim; s.step(); if (A.capy) A.capy.step(s);
+  for (const e of s.events) {
+    const o = s.whyList[e.w]; if (!o) continue; snd.react(o.id);
+    if (!store.seen[o.id]) discover(o, e.i); if (Math.random() < 0.12) R.spark(e.i % KS.W, (e.i / KS.W) | 0, s.subs[s.type[e.i]] ? (s.type[e.i] ? s.subs[s.type[e.i]].color : '#ffe9a8') : '#fff', 1);
+  }
+  s.events.length = 0;
+  if (s.tick % A.every === 0) { A.hist.push({ t: s.tick, c: s.counts() }); if (A.hist.length > 240) { A.hist = A.hist.filter((_, i) => i % 2 === 0); A.every *= 2; } }
+  if (A.level && s.tick % 5 === 0) judge();
+};
+const judge = () => {
+  const lv = A.level; if (A.over || lv.quiz || !lv.goals || !lv.goals.length) return;
+  A.goals = lv.goals.map(g => KS.goalState(g, A.sim, A.capy));
+  if (lv.fail && lv.fail.some(g => !KS.goalState(g, A.sim, A.capy).ok)) return lose();
+  A.hold = A.goals.every(g => g.ok) ? A.hold + 5 : 0; if (A.hold >= (lv.hold || 30)) win(KS.stars(lv, A.spent));
+};
+
+/* ---- wynik zadania ---- */
+const starRow = KS.starRow = (n, cls) => h('span', { class: 'stars ' + (cls || ''), role: 'img', 'aria-label': `${n}/3 ★` }, [0, 1, 2].map(i => h('i', { class: i < n ? 'on' : '' }, '★')));
+const win = n => {
+  const lv = A.level; A.over = 'won'; cur.down = false; const i = KS.LEVELS.indexOf(lv), next = i >= 0 ? KS.LEVELS[i + 1] : null, best = store.stars[lv.id] || 0;
+  if (!lv.custom) { store.stars[lv.id] = Math.max(best, n); persist(); } snd.win(); for (let k = 0; k < 3; k++) if (k < n) setTimeout(() => { if (A.over !== 'won' || A.level !== lv) return; snd.star(k); R.spark(60 + k * 20, 30, '#ffd75e', 18); }, 420 + k * 240);
+  const box = $('result'); box.hidden = false; box.className = 'result win'; box.replaceChildren(...[
+    starRow(n, 'big'), h('h2', { tabindex: -1 }, L(n === 3 ? 'Perfekcyjnie!|Perfect!' : 'Udało się!|You did it!')),
+    !lv.quiz && n < 3 && h('p', { class: 'small' }, L('Zużyte piksele|Pixels used') + `: ${fmt(A.spent)}. ` + L('Trzy gwiazdki do|Three stars up to') + ` ${fmt(lv.budget[2])}.`),
+    lv.lesson && h('p', null, h('b', null, L('Co się stało? |What happened? ')), L(lv.lesson)),
+    h('div', { class: 'row' }, next && h('button', { class: 'btn main', onclick: () => KS.playLevel(next) }, L('Dalej: |Next: ') + L(next.title)), h('button', { class: 'btn', onclick: restart }, L('Jeszcze raz|Play again')), h('button', { class: 'btn ghost', onclick: () => KS.show('levels') }, L('Lista zadań|All challenges')))].filter(Boolean));
+  box.querySelector('h2').focus({ preventScroll: true }); ledgeState(); sideTick();
+};
+const lose = () => {
+  A.over = 'lost'; A.run = false; cur.down = false; snd.fail(); const box = $('result'); box.hidden = false; box.className = 'result'; const g = A.level.fail[0];
+  box.replaceChildren(h('h2', { tabindex: -1 }, L('Tym razem się nie udało|Not this time')), h('p', null, L(A.sim.subs[A.sim.idx[g.s]].name) + L(': zostało za mało. Spróbuj innego pomysłu, nic nie tracisz.|: too little is left. Try another idea, there is nothing to lose.')),
+    h('div', { class: 'row' }, h('button', { class: 'btn main', onclick: restart }, L('Spróbuj ponownie|Try again')), A.undo.length ? h('button', { class: 'btn', onclick: () => { undo(); A.run = true; ledgeState(); } }, L('Cofnij ostatni ruch|Undo last move')) : null));
+  box.querySelector('h2').focus({ preventScroll: true }); ledgeState();
+};
+
+/* ---- odkrycia ---- */
+let toastT = 0;
+const toast = KS.toast = (txt, act) => { const b = $('toast'); b.replaceChildren(act ? h('button', { onclick: act }, txt) : h('span', null, txt)); b.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => b.classList.remove('on'), 3200); };
+KS.ruleTitle = o => o.rule ? L(o.rule.title) || `${L(KS.nameOf(o.rule.a))} + ${L(KS.nameOf(o.rule.b))}` : L((KS.PHASES[o.id] || [KS.nameOf(o.from) + ' → ' + KS.nameOf(o.to)])[0]);
+KS.nameOf = id => { const s = A.sim.subs[A.sim.idx[id]]; return s ? L(s.name) : id; };
+const known = () => KS.REACTIONS.map(r => r.id).concat(Object.keys(KS.PHASES));
+KS.knownIds = known;
+const discover = (o, i) => {
+  if (o.rule && o.rule.secret) return; if (!A.touched || store.seen[o.id] || !known().includes(o.id)) return; store.seen[o.id] = 1; persist(); snd.discover(); R.spark(i % KS.W, (i / KS.W) | 0, '#ffd75e', 14);
+  toast(L('Nowe w zeszycie: |New in your notebook: ') + KS.ruleTitle(o), () => KS.show('book')); navState();
+};
+
+/* ---- panele ---- */
+const nav = () => {
+  const tabs = [['lab', 'Piaskownica|Sandbox'], ['levels', 'Zadania|Challenges'], ['book', 'Zeszyt|Notebook'], ['rules', 'Reguły|Rules']];
+  $('nav').replaceChildren(...tabs.map(([v, n]) => h('button', { 'data-v': v, onclick: () => { snd.click(); if (v === 'lab') KS.toSandbox(); else KS.show(v); } }, L(n), v === 'book' || v === 'levels' ? h('small', { class: 'cnt' }) : null))); navState();
+  $('topTools').replaceChildren(
+    h('button', { class: 'tb', id: 'snd', title: L('Dźwięk (M)|Sound (M)'), 'aria-label': L('Dźwięk|Sound'), 'aria-pressed': store.sound, onclick: toggleSound }, icon(store.sound ? 'sound' : 'mute')),
+    h('button', { class: 'tb', title: L('Zgaś lub zapal światło|Turn the light on or off'), 'aria-label': L('Motyw jasny lub ciemny|Light or dark theme'), onclick: () => { store.theme = document.documentElement.dataset.theme === 'night' ? 'day' : 'night'; persist(); theme(); snd.click(); } }, icon('light')),
+    h('button', { class: 'tb txt', title: L('Switch to English|Przełącz na polski'), onclick: () => { store.lang = KS.lang === 'pl' ? 'en' : 'pl'; persist(); lang(); } }, KS.lang === 'pl' ? 'EN' : 'PL'),
+    h('button', { class: 'tb', title: L('Pomoc (H)|Help (H)'), 'aria-label': L('Pomoc|Help'), onclick: () => KS.help() }, icon('help')));
+};
+const navState = () => {
+  document.querySelectorAll('#nav button').forEach(b => { const v = b.dataset.v, on = v === (A.view === 'lab' && A.level ? 'levels' : A.view); b.setAttribute('aria-current', on ? 'page' : 'false'); const c = b.querySelector('.cnt'); if (c) c.textContent = v === 'book' ? `${known().filter(k => store.seen[k]).length}/${known().length}` : `${Object.entries(store.stars).filter(([k]) => KS.LEVELS.some(l => l.id === k)).reduce((a, [, n]) => a + n, 0)}★`; });
+};
+const toggleSound = () => { store.sound = snd.on = !store.sound; persist(); nav(); snd.click(); };
+const theme = () => { document.documentElement.dataset.theme = store.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); KS.logo($('logo')); };
+const lang = KS.setLang = () => { KS.lang = store.lang; document.documentElement.lang = KS.lang; document.title = L('KapiSandLab – piaskownica pikseli z chemią i fizyką|KapiSandLab – a pixel sandbox with chemistry and physics'); $('view').setAttribute('aria-label', L('Tablica do malowania substancjami|Board for painting with substances')); $('footNote').textContent = L('Model uproszczony, nie instrukcja doświadczeń.|A simplified model, not instructions for experiments.'); nav(); drawAll(); if (A.view !== 'lab') KS.show(A.view); };
+
+/* półka ze słoikami */
+const jar = s => h('button', { class: 'jar ' + s.state, 'data-s': s.id, 'aria-pressed': A.sub === s.id && A.tool === 'brush', title: L(s.name) + (s.info ? '. ' + L(s.info) : ''), onclick: () => { A.sub = s.id; A.tool = 'brush'; snd.jar(); shelfState(); ledgeState(); } },
+  h('span', { class: 'glass' }, h('span', { class: 'fill', style: `background-image:url(${KS.texture(s)})` })), h('span', { class: 'lab-t' }, L(s.name)));
+const shelf = () => {
+  const el = $('shelf'), subs = A.sim.subs; el.classList.toggle('few', !!A.level);
+  if (A.level) { el.replaceChildren(h('div', { class: 'grp' }, h('h3', null, L('Twoje słoiki|Your jars')), h('div', { class: 'jars' }, A.level.jars.map(id => subs[A.sim.idx[id]]).filter(Boolean).map(jar)))); return; }
+  const own = subs.filter(s => s.id !== 'air' && !KS.GROUPS[s.group]);
+  el.replaceChildren(...Object.entries(KS.GROUPS).map(([g, n]) => { const l = subs.filter(s => s.group === g); return l.length && h('div', { class: 'grp' }, h('h3', null, L(n)), h('div', { class: 'jars' }, l.map(jar))); }).filter(Boolean), ...(own.length ? [h('div', { class: 'grp' }, h('h3', null, L('Własne|Your own')), h('div', { class: 'jars' }, own.map(jar)))] : []));
+};
+const shelfState = () => document.querySelectorAll('.jar').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === A.sub && A.tool === 'brush'));
+
+/* rynna pod tablicą: sterowanie */
+const tbtn = (id, ic, label, key, fn, o) => h('button', Object.assign({ id, class: 'lb', title: L(label) + (key ? ` (${key})` : ''), 'aria-label': L(label), onclick: fn }, o), icon(ic));
+const setTool = t => { A.tool = t; snd.click(); shelfState(); ledgeState(); };
+const togglePlay = () => { if (A.over) return; if (!A.started) { A.started = A.run = true; } else A.run = !A.run; A.message = ''; snd.click(); ledgeState(); };
+const oneStep = () => { if (A.over === 'lost') return; A.started = true; A.run = false; tick(); ledgeState(); };
+const ledge = () => {
+  const box = !A.level;
+  $('ledge').replaceChildren(
+    h('div', { class: 'lg' }, tbtn('play', 'play', 'Start lub pauza|Play or pause', L('spacja|Space'), togglePlay, { class: 'lb big' }), tbtn('step', 'step', 'Jeden krok|One step', '.', oneStep),
+      h('label', { class: 'speed' }, h('span', { class: 'vh' }, L('Szybkość|Speed')), h('select', { id: 'speed', title: L('Szybkość|Speed'), onchange: e => { A.speed = +e.target.value; } }, [[0.25, '¼×'], [0.5, '½×'], [1, '1×'], [2, '2×'], [4, '4×']].map(([v, t]) => h('option', { value: v, selected: v === A.speed }, t)))),
+      tbtn('undo', 'undo', 'Cofnij|Undo', 'Z', undo), tbtn('reset', 'reset', box ? 'Wyczyść tablicę|Clear the board' : 'Zacznij od nowa|Start again', 'R', restart)),
+    h('div', { class: 'lg' }, h('label', { class: 'size' }, icon('brush'), h('span', { class: 'vh' }, L('Wielkość pędzla|Brush size')), h('input', { id: 'size', type: 'range', min: 0, max: 12, value: A.radius, oninput: e => setRadius(+e.target.value) }), h('output', { id: 'sizeV' }, String(A.radius * 2 + 1)))),
+    h('div', { class: 'lg' }, box && tbtn('t-sponge', 'sponge', 'Gąbka: ściera piksele|Sponge: wipes pixels', 'E', () => setTool(A.tool === 'sponge' ? 'brush' : 'sponge')), tbtn('t-lens', 'lens', 'Lupa: ogląda piksel bez malowania|Lens: inspect without painting', 'L', () => setTool(A.tool === 'lens' ? 'brush' : 'lens')),
+      tbtn('t-heat', 'thermo', 'Termowizja|Thermal view', 'T', () => { A.thermal = !A.thermal; snd.click(); ledgeState(); }),
+      box && (() => { const b = h('button', { id: 't-capy', class: 'lb', title: L('Postaw kapibarę (K)|Place the capybara (K)'), 'aria-label': L('Postaw kapibarę|Place the capybara'), onclick: () => setTool(A.tool === 'capy' ? 'brush' : 'capy') }), c = h('canvas', { width: 30, height: 24 }); KS.drawCapy(c.getContext('2d'), 0, 1, 2, 1, 0, 'ok'); b.append(c); return b; })()));
+  ledgeState();
+};
+const ledgeState = () => {
+  const p = $('play'); if (!p) return; const on = A.run && A.started && A.over !== 'lost'; p.replaceChildren(icon(on ? 'pause' : 'play')); $('undo').disabled = !A.undo.length || A.over === 'won';
+  ['sponge', 'lens', 'capy'].forEach(t => { const b = $('t-' + t); if (b) b.setAttribute('aria-pressed', A.tool === t); }); $('t-heat').setAttribute('aria-pressed', A.thermal); shelfState();
+};
+
+/* panel boczny */
+const side = () => {
+  const lv = A.level, el = $('side'), P = [];
+  if (lv) {
+    const i = KS.LEVELS.indexOf(lv);
+    P.push(h('section', { class: 'card goal' }, h('button', { class: 'linkb', onclick: () => KS.show('levels') }, icon('back'), L('Wszystkie zadania|All challenges')),
+      h('h2', null, i >= 0 ? `${i + 1}. ` : '', L(lv.title) || L('Zadanie od nauczyciela|Teacher’s challenge')), h('p', { class: 'lead' }, L(lv.goal)), h('ul', { id: 'goals', class: 'goals' }),
+      lv.quiz ? quiz(lv) : lv.budget[0] < 99999 && h('div', { class: 'budget' }, h('div', { class: 'bar' }, h('i', { id: 'spent' }), [2, 1].map(k => h('b', { class: 'mk', style: `left:${Math.min(97, lv.budget[k] / (lv.budget[1] * 1.25) * 100)}%` }, k === 2 ? '★★★' : '★★'))), h('p', { id: 'spentT', class: 'small' })),
+      lv.hints.length > 0 && h('div', { id: 'hints', class: 'hints' })));
+    if (lv.world && lv.world.rules.some(r => r.secret)) P.push(KS.guessCard(lv.world));
+  }
+  P.push(h('section', { class: 'card lensc' }, h('h3', null, L('Pod lupą|Under the lens')), h('div', { id: 'lens' })));
+  P.push(h('section', { class: 'card chartc' }, h('h3', null, L('Ile czego jest w czasie|How much of what over time')), h('canvas', { id: 'chart', width: 520, height: 240, role: 'img', 'aria-label': L('Wykres liczby pikseli substancji|Chart of pixels per substance') }), h('button', { class: 'linkb', onclick: csv }, icon('save'), L('Pobierz dane CSV|Download CSV data'))));
+  if (!lv) P.push(h('section', { class: 'card files' }, [['scene', 'Scenki|Scenes', () => KS.scenes()], ['image', 'Rysunek z Kapixela|Kapixel drawing', () => KS.importImage()], ['open', 'Otwórz|Open', () => KS.openFile()], ['save', 'Zapisz|Save', () => KS.saveFile()], ['link', 'Link do świata|Link to this world', () => KS.shareLink()]].map(([ic, t, f]) => h('button', { class: 'fb', onclick: f }, icon(ic), L(t)))));
+  el.replaceChildren(...P); hints(); A.goals = lv && lv.goals ? lv.goals.map(g => KS.goalState(g, A.sim, A.capy)) : []; sideTick();
+};
+const hints = () => { const b = $('hints'); if (!b) return; const H = A.level.hints; b.replaceChildren(...H.slice(0, A.hint).map(t => h('p', null, L(t))), ...(A.hint < H.length ? [h('button', { class: 'linkb', onclick: () => { A.hint++; hints(); snd.click(); } }, icon('bulb'), L(A.hint ? 'Jeszcze jedna podpowiedź|One more hint' : 'Pokaż podpowiedź|Show a hint'))] : [])); };
+const quiz = lv => { let tries = 0; return h('div', { class: 'quiz' }, h('p', null, h('b', null, L(lv.quiz.q))), lv.quiz.a.map((a, i) => h('button', { class: 'btn', onclick: e => { if (A.over) return; if (!A.spent) { toast(L('Najpierw zrób doświadczenie: wrzuć coś na tablicę.|Run an experiment first: drop something on the board.')); return; } if (i === lv.quiz.ok) win(Math.max(1, 3 - tries)); else { tries++; e.currentTarget.disabled = true; snd.fail(); toast(L('To nie to. Zrób jeszcze jedno doświadczenie.|Not that one. Run another experiment.')); } } }, L(a)))); };
+const goalLine = (g, q) => {
+  if (!q) return ['', 0]; const nm = g.s ? KS.nameOf(g.s) : '';
+  if (q.kind === 'taps') return [q.ok ? L('Kran zakręcony|The tap is dry') : L('Z kranu poleci jeszcze|Still to come from the tap') + ` ${fmt(q.val)}`, q.ok ? 1 : 0];
+  if (q.kind === 'capy') return [L('Kapibara na trawie|Capybara on the grass'), q.val]; if (q.kind === 'bath') return [L('Kąpiel|Bath') + `: ${(Math.min(g.bath, q.val) / 60).toFixed(1)} / ${g.bath / 60} s` + (q.temp != null ? `, ${Math.round(q.temp)}°C` : ''), q.part];
+  if (q.kind === 'order') return [g.order.map((id, i) => `${KS.nameOf(id)} ${Math.min(q.n[i], g.each)}/${g.each}`).join(', '), q.part];
+  if (g.min != null && g.max != null) return [`${nm}: ${fmt(q.val)} (${fmt(g.min)}–${fmt(g.max)})`, q.part];
+  if (g.max != null) return [`${nm}: ${fmt(q.val)}, ` + (g.max ? L('najwyżej|at most') + ' ' + fmt(g.max) : L('ma być 0|must reach 0')), q.ok ? 1 : 0]; return [`${nm}: ${fmt(q.val)} / ${fmt(g.min)}`, q.part];
+};
+const sideTick = () => {
+  const lv = A.level; if (!A.sim) return;
+  if (lv && $('goals')) {
+    if (!A.over && lv.goals && !A.run) A.goals = lv.goals.map(g => KS.goalState(g, A.sim, A.capy));
+    const ul = $('goals'), gs = lv.goals || []; if (ul.children.length !== gs.length) ul.replaceChildren(...gs.map(() => h('li', null, h('span'), h('i', null, h('u')))));
+    gs.forEach((g, i) => { const [t, p] = goalLine(g, A.goals[i]), li = ul.children[i], ok = A.goals[i] && A.goals[i].ok; li.className = ok ? 'ok' : ''; li.firstChild.textContent = t; li.querySelector('u').style.width = Math.round(Math.min(1, p || 0) * 100) + '%'; });
+    const b = $('spent'); if (b) { b.style.width = Math.min(100, A.spent / (lv.budget[1] * 1.25) * 100) + '%'; $('spentT').textContent = L('Zużyte piksele|Pixels used') + `: ${fmt(A.spent)} / ${fmt(lv.budget[0])}`; }
+  }
+  lens(); chart();
+};
+const lens = () => {
+  const el = $('lens'); if (!el) return; const x = Math.round(cur.x), y = Math.round(cur.y);
+  if (!cur.on || x < 0 || y < 0 || x >= KS.W || y >= KS.H) { if (!el.dataset.e) { el.dataset.e = 1; el.replaceChildren(h('p', { class: 'small' }, L('Najedź na piksel, a zobaczysz jego właściwości i ostatnią reakcję.|Hover over a pixel to see its properties and latest reaction.'))); } return; }
+  delete el.dataset.e; const s = A.sim, i = y * KS.W + x, u = s.subs[s.type[i]], w = s.whyList[s.why[i]];
+  let why = null; if (w) { const sec = w.rule && w.rule.secret; why = h('div', { class: 'why' }, h('b', null, sec ? L('Ukryta reguła|Hidden rule') : KS.ruleTitle(w)), h('p', null, sec ? L('Tu zaszła reakcja, której jeszcze nie znasz.|A reaction you do not know yet happened here.') : L(w.rule ? w.rule.note : (KS.PHASES[w.id] || ['', ''])[1]))); }
+  el.replaceChildren(h('div', { class: 'lhead' }, h('span', { class: 'sw', style: `background-image:url(${KS.texture(u)})` }), h('div', null, h('b', null, L(u.name)), h('span', null, L(KS.STATES[u.state])))),
+    h('dl', null, h('dt', null, L('Temperatura|Temperature')), h('dd', null, `${Math.round(s.temp[i])}°C`), h('dt', null, L('Gęstość|Density')), h('dd', null, u.density < 0.01 ? L('bardzo mała (gaz)|very low (gas)') : `${String(u.density).replace('.', KS.lang === 'en' ? '.' : ',')} g/cm³`)), why || (u.info ? h('p', { class: 'small' }, L(u.info)) : ''));
+};
+const chart = () => {
+  const c = $('chart'); if (!c || !c.offsetParent) return; const x = c.getContext('2d'), W = c.width, H = c.height, hs = A.hist, n = A.sim.subs.length; x.clearRect(0, 0, W, H); x.fillStyle = '#17332e'; x.fillRect(0, 0, W, H);
+  const fnt = `600 20px "Segoe UI",system-ui,sans-serif`; x.font = fnt; x.textBaseline = 'middle';
+  if (hs.length < 2) { x.fillStyle = '#b9d0c8'; x.textAlign = 'center'; x.fillText(L('Wykres ruszy razem z czasem|The chart starts when time does'), W / 2, H / 2); return; }
+  const score = []; for (let i = 1; i < n; i++) { let lo = 1e9, hi = 0; for (const p of hs) { const v = p.c[i] || 0; if (v < lo) lo = v; if (v > hi) hi = v; } if (hi) score.push([i, (hi - lo) * 3 + hi * 0.2, hi]); }
+  const top = score.sort((a, b) => b[1] - a[1]).slice(0, 5), max = Math.max(10, ...top.map(t => t[2])) * 1.08, R0 = W - 124, T0 = hs[0].t, T1 = hs[hs.length - 1].t, X = t => 14 + (t - T0) / (T1 - T0 || 1) * (R0 - 20), Y = v => H - 30 - v / max * (H - 52);
+  x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 1; x.beginPath(); for (const f of [0, 0.5, 1]) { const y = Y(max / 1.08 * f); x.moveTo(14, y); x.lineTo(R0, y); } x.stroke(); x.fillStyle = '#b9d0c8'; x.textAlign = 'left'; x.font = '500 17px "Segoe UI",system-ui,sans-serif'; x.fillText(fmt(max / 1.08), 16, Y(max / 1.08) - 11); x.fillText(`${Math.round(T0 / 60)} s`, 14, H - 12); x.textAlign = 'right'; x.fillText(`${Math.round(T1 / 60)} s`, R0, H - 12);
+  const labs = top.map(([i]) => { const s = A.sim.subs[i]; x.strokeStyle = s.color; x.lineWidth = 3.5; x.lineJoin = 'round'; x.beginPath(); hs.forEach((p, k) => x[k ? 'lineTo' : 'moveTo'](X(p.t), Y(p.c[i] || 0))); x.stroke(); return { s, y: Y(hs[hs.length - 1].c[i] || 0) }; }).sort((a, b) => a.y - b.y);
+  labs.forEach((l, i) => { if (i && l.y < labs[i - 1].y + 23) l.y = labs[i - 1].y + 23; }); const over = labs.length ? labs[labs.length - 1].y - (H - 14) : 0; if (over > 0) labs.forEach(l => { l.y -= over; });
+  x.textAlign = 'left'; x.font = fnt; labs.forEach(l => { x.fillStyle = l.s.color; x.fillRect(R0 + 8, l.y - 6, 12, 12); x.fillStyle = '#eef7f3'; x.fillText(L(l.s.name).slice(0, 10), R0 + 25, l.y); });
+};
+const csv = () => { const s = A.sim.subs, q = v => `"${String(v).replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`; IO.download(new Blob(['\ufeff' + ['t [s]', ...s.map(u => L(u.name))].map(q).join(';') + '\n' + A.hist.map(p => [(p.t / 60).toFixed(2).replace('.', KS.lang === 'en' ? '.' : ','), ...s.map((_, i) => p.c[i] || 0)].join(';')).join('\n')], { type: 'text/csv' }), 'kapisandlab-dane.csv'); };
+
+const drawAll = KS.drawAll = () => { if (!A.sim) return; shelf(); ledge(); side(); navState(); };
+KS.show = v => {
+  A.view = v; const lab = v === 'lab'; $('lab').hidden = !lab; $('page').hidden = lab; document.body.classList.toggle('in-level', lab && !!A.level); cur.down = false;
+  if (lab) drawAll(); else { KS.pages[v]($('page')); navState(); } window.scrollTo(0, 0);
+};
+
+/* ---- start ---- */
+const keys = e => {
+  if (e.ctrlKey && e.key.toLowerCase() === 'z' && A.view === 'lab') { if (/INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return; e.preventDefault(); return undo(); }
+  if (e.ctrlKey || e.metaKey || e.altKey || $('dlg').open || /SELECT|TEXTAREA/.test(e.target.tagName) || (e.target.tagName === 'INPUT' && e.target.type !== 'range')) return; const k = e.key.toLowerCase();
+  if (k === 'm') return toggleSound(); if (k === 'h' || k === '?') return KS.help(); if (A.view !== 'lab') return;
+  if (k === ' ') { if (e.target.tagName === 'BUTTON' && !e.target.closest('.jar,.ledge')) return; e.preventDefault(); if (e.target.blur) e.target.blur(); togglePlay(); }
+  else if (k === '.') oneStep(); else if (k === 'z') undo(); else if (k === 'r') restart(); else if (k === 'l') setTool(A.tool === 'lens' ? 'brush' : 'lens'); else if (k === 't') { A.thermal = !A.thermal; ledgeState(); }
+  else if (k === 'e' && !A.level) setTool(A.tool === 'sponge' ? 'brush' : 'sponge'); else if (k === 'k' && !A.level) setTool(A.tool === 'capy' ? 'brush' : 'capy'); else if (k === '[') setRadius(A.radius - 1); else if (k === ']') setRadius(A.radius + 1);
+  else if (/^[1-9]$/.test(k)) { const j = document.querySelectorAll('.jar')[k - 1]; if (j) j.click(); }
+  else if (k.startsWith('arrow') && e.target === $('view')) { e.preventDefault(); cur.on = true; const q = e.shiftKey ? 8 : 2; cur.x = Math.max(0, Math.min(KS.W - 1, cur.x + (k === 'arrowleft' ? -q : k === 'arrowright' ? q : 0))); cur.y = Math.max(0, Math.min(KS.H - 1, cur.y + (k === 'arrowup' ? -q : k === 'arrowdown' ? q : 0))); cur.px = cur.x; cur.py = cur.y; }
+  else if (k === 'enter' && e.target === $('view') && !A.over) { if (A.tool !== 'lens') { if (!e.repeat) snapshot(); begin(); dab(cur.x, cur.y); } }
+};
+KS.start = async () => {
+  snd.on = store.sound; const m = matchMedia('(prefers-reduced-motion: reduce)'); calm = m.matches; m.addEventListener('change', e => { calm = e.matches; });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme); theme(); R = new KS.Renderer($('view')); bindBoard(); window.addEventListener('keydown', keys);
+  const fromHash = async () => { if (!location.hash.startsWith('#w=')) return false; try { KS.loadWorld(await IO.fromLink(location.hash)); return true; } catch (e) { toast(L('Ten link jest uszkodzony, więc otwieram zwykłą piaskownicę.|This link is damaged, so here is the regular sandbox.')); return false; } };
+  KS.lang = store.lang; KS.loadScene(KS.SCENES[0]); lang();
+  if (!await fromHash()) { try { const s = localStorage.getItem('kapisandlab-world'); if (s && store.hello) KS.loadWorld(IO.clean(JSON.parse(s))); } catch (e) { /* stary albo uszkodzony zapis: zostaje Dolina */ } }
+  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('pagehide', () => { const b = A.level ? A.box : A; if (b && b.sim) try { localStorage.setItem('kapisandlab-world', JSON.stringify(IO.pack(b.sim, b.capy))); } catch (e) { /* brak miejsca */ } });
+  requestAnimationFrame(t => { lastT = t; frame(t); });
+};
+})();
+
+</script>
+  <script>
+/* KapiSandLab – strony (zadania, zeszyt, reguły) i okna (scenki, Kapixel, zapis, pomoc). */
+(function () {
+'use strict';
+const KS = window.KS, L = KS.L, h = KS.h, IO = KS.io, A = KS.app, store = KS.store, snd = KS.sound, icon = KS.icon, $ = id => document.getElementById(id);
+const P = KS.pages = {};
+const sw = (id, subs) => { const s = (subs || A.sim.subs).find(q => q.id === id); return h('span', { class: 'sw', style: s ? `background-image:url(${KS.texture(s)})` : '' }, s ? '' : '?'); };
+/* edytujemy reguły piaskownicy, także gdy w tle czeka zadanie */
+const box = () => A.level ? A.box || A : A;
+const nm = id => { const s = box().sim.subs.find(q => q.id === id); return s ? L(s.name) : id; };
+
+/* ---- zadania ---- */
+const thumbs = {};
+P.levels = el => {
+  const next = KS.LEVELS.find(l => !store.stars[l.id]), total = KS.LEVELS.reduce((a, l) => a + (store.stars[l.id] || 0), 0);
+  el.replaceChildren(h('header', { class: 'ph' }, h('h2', null, L('Zadania|Challenges')), h('p', null, L(`Zebrane gwiazdki: ${total} z ${KS.LEVELS.length * 3}. Możesz wybrać dowolne zadanie, kolejność jest od łatwych do trudnych.|Stars collected: ${total} of ${KS.LEVELS.length * 3}. Pick any challenge. They go from easy to hard.`)), next && h('button', { class: 'btn main', onclick: () => KS.playLevel(next) }, L(total ? 'Graj dalej: |Continue: ' : 'Zacznij od: |Start with: ') + L(next.title))),
+    ...KS.CHAPTERS.map(([n], c) => h('section', { class: 'chap' }, h('h3', null, L(n)), h('div', { class: 'cards' }, KS.LEVELS.filter(l => l.ch === c).map(l => {
+      let t = thumbs[l.id]; if (!t) { const s = KS.startLevel(l, 5); t = thumbs[l.id] = KS.thumb(s.sim, s.capy); }
+      return h('button', { class: 'lvl' + (l === next ? ' next' : ''), onclick: () => { snd.click(); KS.playLevel(l); } }, t, h('b', null, `${KS.LEVELS.indexOf(l) + 1}. ${L(l.title)}`), KS.starRow(store.stars[l.id] || 0));
+    })))));
+};
+
+/* ---- zeszyt odkryć ---- */
+P.book = el => {
+  const items = KS.REACTIONS.map(r => ({ id: r.id, a: r.a, b: r.b, to: r.to, t: r.title, n: r.note })).concat(Object.entries(KS.PHASES).map(([id, [t, n]]) => { const [a, b] = id.split('>'); return { id, a, to: [b], t, n, phase: true }; }));
+  const got = items.filter(i => store.seen[i.id]).length, S = KS.SUBSTANCES;
+  const card = i => { const ok = store.seen[i.id], left = [sw(i.a, S)]; if (!i.phase) left.push(h('span', null, '+'), ok ? sw(i.b, S) : h('span', { class: 'sw q' }, '?')); else left.push(h('span', { class: 'small' }, L('ciepło lub zimno|heat or cold')));
+    const un = [...new Set(i.to)]; return h('article', { class: 'note' + (ok ? '' : ' lock') }, h('div', { class: 'eq' }, left, h('span', null, '→'), ok ? un.map(x => sw(x, S)) : h('span', { class: 'sw q' }, '?')), h('h4', null, ok ? L(i.t) : L((S.find(s => s.id === i.a) || {}).name) + ' + ?'), h('p', null, ok ? L(i.n) : L('Jeszcze nieodkryte. Eksperymentuj w piaskownicy.|Not discovered yet. Experiment in the sandbox.'))); };
+  el.replaceChildren(h('header', { class: 'ph' }, h('h2', null, L('Zeszyt odkryć|Notebook of discoveries')), h('p', null, L(`Masz ${got} z ${items.length} odkryć. Każda nowa reakcja na tablicy dopisuje się tu sama.|You have ${got} of ${items.length} discoveries. Each new reaction on the board is added here automatically.`)), h('div', { class: 'prog' }, h('i', { style: `width:${got / items.length * 100}%` }))),
+    h('div', { class: 'notes' }, items.filter(i => store.seen[i.id]).concat(items.filter(i => !store.seen[i.id])).map(card)));
+};
+
+/* ---- edytor reguł ---- */
+let tab = 'rules', pick = null, pickS = 'water', find = '', mini = null;
+const commit = () => { const b = box(); b.sim.setRules(b.sim.subs, b.sim.rules); b.sim.pal = null; };
+const own = () => { const s = box().sim; if (s.rules === KS.REACTIONS) s.rules = KS.clone(KS.REACTIONS); if (s.subs === KS.SUBSTANCES) s.subs = KS.clone(KS.SUBSTANCES); return s; };
+const subSel = (v, f, label, air) => h('select', { 'aria-label': label, onchange: e => f(e.target.value) }, box().sim.subs.filter(s => air || s.id !== 'air').map(s => h('option', { value: s.id, selected: s.id === v }, L(s.name))));
+const field = (t, ...k) => h('label', { class: 'fld' }, h('span', null, t), ...k);
+const numIn = (v, f, a) => h('input', Object.assign({ type: 'number', value: v == null ? '' : v, onchange: e => f(e.target.value === '' ? null : Math.max(-270, Math.min(3000, +e.target.value))) }, a));
+P.rules = el => {
+  if (mini) mini.stop = true; mini = null; const T = [['rules', 'Reakcje|Reactions'], ['subs', 'Substancje|Substances'], ['task', 'Zadanie dla klasy|Class challenge']], body = h('div');
+  el.replaceChildren(h('header', { class: 'ph' }, h('h2', null, L('Reguły świata|Rules of the world')), h('p', null, L('Zmień jedną regułę i zobacz, co stanie się z całym światem. Zmiany działają w piaskownicy, zadania zostają bez zmian.|Change one rule and see what happens to the whole world. Changes apply to the sandbox. The challenges stay as they are.')),
+    h('div', { class: 'tabs' }, T.map(([k, n]) => h('button', { 'aria-pressed': tab === k, onclick: () => { tab = k; P.rules(el); } }, L(n))), h('button', { class: 'linkb', onclick: () => ask(L('Przywrócić wszystkie reguły i substancje? Twoje zmiany znikną.|Restore all rules and substances? Your changes will be lost.'), L('Przywróć|Restore'), () => { const s = box().sim, ids = s.subs.map(q => q.id), map = ids.map(i => Math.max(0, KS.SUBSTANCES.findIndex(q => q.id === i))); for (let i = 0; i < s.type.length; i++) s.type[i] = map[s.type[i]]; s.setRules(KS.SUBSTANCES, KS.REACTIONS); s.pal = null; s.why.fill(0); box().hist = []; pick = null; P.rules(el); }) }, icon('reset'), L('Przywróć reguły|Restore the rules')))), body);
+  ({ rules: edRules, subs: edSubs, task: edTask })[tab](body, () => P.rules(el));
+};
+const edRules = (body, redo) => {
+  const sim = box().sim; if (!pick || !sim.rules.some(r => r.id === pick)) pick = (sim.rules[0] || {}).id; const list = h('div', { class: 'rlist' });
+  const fill = () => { const q = find.toLowerCase(); list.replaceChildren(...sim.rules.filter(r => !q || (nm(r.a) + ' ' + nm(r.b) + ' ' + nm(r.to[0]) + ' ' + nm(r.to[1]) + ' ' + L(r.title)).toLowerCase().includes(q)).map(r => h('button', { class: 'rrow' + (r.off ? ' off' : ''), 'aria-pressed': r.id === pick, onclick: () => { pick = r.id; redo(); } }, sw(r.a, sim.subs), sw(r.b, sim.subs), h('span', null, '→'), sw(r.to[0], sim.subs), sw(r.to[1], sim.subs), h('b', null, L(r.title) || `${nm(r.a)} + ${nm(r.b)}`), r.secret && h('small', null, L('ukryta|hidden')), r.off && h('small', null, L('wyłączona|off'))))); }; fill();
+  const add = () => { const s = own(); if (s.rules.length >= 180) return; const id = 'r' + Date.now().toString(36); s.rules.unshift({ id, a: 'water', b: 'sand', to: ['water', 'soil'], chance: 0.05, title: '', note: '' }); pick = id; find = ''; commit(); redo(); };
+  body.replaceChildren(h('div', { class: 'two' }, h('div', { class: 'card' }, h('div', { class: 'row' }, h('input', { type: 'search', placeholder: L('Szukaj, np. lód|Search, e.g. ice'), 'aria-label': L('Szukaj reguły|Search rules'), value: find, oninput: e => { find = e.target.value; fill(); } }), h('button', { class: 'btn main', onclick: add }, icon('plus'), L('Nowa reguła|New rule'))), list), form()));
+  const on = list.querySelector('[aria-pressed=true]'); if (on) list.scrollTop = Math.max(0, on.offsetTop - list.offsetTop - 90);
+  function form() {
+    let r = sim.rules.find(q => q.id === pick); if (!r) return h('div', { class: 'card' }, L('Dodaj pierwszą regułę.|Add your first rule.'));
+    const set = (f, full) => { const s = own(); r = s.rules.find(q => q.id === pick); f(r); commit(); if (full) redo(); else { fill(); test(); } };
+    const speedName = p => p <= 0 ? L('nigdy|never') : p < 0.01 ? L('bardzo wolno|very slowly') : p < 0.06 ? L('wolno|slowly') : p < 0.25 ? L('szybko|fast') : L('błyskawicznie|instantly'), out = h('output', null, `${+(r.chance * 100).toPrecision(2)}% (${speedName(r.chance)})`), S = i => subSel(i < 2 ? (i ? r.b : r.a) : r.to[i - 2], v => set(q => { if (i === 0) q.a = v; else if (i === 1) q.b = v; else q.to = q.to.map((t, k) => k === i - 2 ? v : t); }, true), [L('Pierwsza substancja|First substance'), L('Druga substancja|Second substance'), L('W co zmienia się pierwsza|What the first becomes'), L('W co zmienia się druga|What the second becomes')][i], i > 1);
+    const cv = h('canvas', { width: 48, height: 30, class: 'mini' });
+    setTimeout(() => test(cv)); const me = test; function test(c) { if (mini) mini.stop = true; const C = c || cv, m = mini = { stop: false }, s = new KS.Sim(48, 30, box().sim.subs, box().sim.rules, 9), x = C.getContext('2d'), img = x.createImageData(48, 30), R = r; const heavy = s.den[s.idx[R.a]] < s.den[s.idx[R.b]] ? [R.b, R.a] : [R.a, R.b]; s.rect('glass', 4, 8, 1, 21); s.rect('glass', 43, 8, 1, 21); s.rect('glass', 4, 28, 40, 1); s.rect(heavy[1], 5, 20, 38, 8); s.rect(heavy[0], 12, 11, 24, 7); if (R.tmin != null || R.tmax != null) s.temp.fill(R.tmin != null ? R.tmin + 20 : R.tmax - 20); let k = 0; const go = () => { if (m.stop || !C.isConnected) return; s.step(); s.events.length = 0; if (++k % 2) { KS.paintPixels(s, img, false, false); x.putImageData(img, 0, 0); } if (k < 1500) requestAnimationFrame(go); }; go(); }
+    return h('div', { class: 'card form' },
+      h('p', { class: 'sent' }, L('Gdy|When'), ' ', S(0), ' ', L('dotknie|touches'), ' ', S(1), ', ', L('to pierwsza zmienia się w|the first becomes'), ' ', S(2), ' ', L('a druga w|and the second becomes'), ' ', S(3)),
+      field(L('Szansa w każdym kroku|Chance at each step'), h('input', { type: 'range', min: 0, max: 100, value: Math.round(Math.pow(r.chance, 1 / 3) * 100), oninput: e => { const p = Math.pow(e.target.value / 100, 3); out.textContent = `${+(p * 100).toPrecision(2)}% (${speedName(p)})`; }, onchange: e => set(q => { q.chance = +Math.pow(e.target.value / 100, 3).toPrecision(3); }) }), out),
+      h('div', { class: 'row' }, field(L('Tylko powyżej °C|Only above °C'), numIn(r.tmin, v => set(q => { if (v == null) delete q.tmin; else q.tmin = v; }), { placeholder: '–' })), field(L('Tylko poniżej °C|Only below °C'), numIn(r.tmax, v => set(q => { if (v == null) delete q.tmax; else q.tmax = v; }), { placeholder: '–' })), field(L('Ogrzewa o °C|Warms by °C'), numIn(r.heat, v => set(q => { if (!v) delete q.heat; else q.heat = Math.max(-200, Math.min(500, v)); }), { placeholder: '0' }))),
+      field(L('Nazwa|Name'), h('input', { type: 'text', maxlength: 60, value: L(r.title), onchange: e => set(q => { q.title = e.target.value.replace(/\|/g, '/'); }) })), field(L('Wyjaśnienie dla ucznia|Explanation for students'), h('textarea', { rows: 3, maxlength: 300, onchange: e => set(q => { q.note = e.target.value.replace(/\|/g, '/'); }) }, L(r.note))),
+      h('div', { class: 'row' }, h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !r.off, onchange: e => set(q => { if (e.target.checked) delete q.off; else q.off = true; }) }), L('Włączona|Enabled')), h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !!r.secret, onchange: e => set(q => { if (e.target.checked) q.secret = true; else delete q.secret; }) }), L('Ukryj przed uczniami (zagadka)|Hide from students (riddle)'))),
+      h('div', { class: 'trial' }, cv, h('div', null, h('b', null, L('Próba|Trial')), h('p', { class: 'small' }, L('Tak działa ta reguła razem z pozostałymi.|This is how the rule works alongside the others.')), h('button', { class: 'btn', onclick: () => me() }, L('Powtórz próbę|Repeat the trial')), h('button', { class: 'btn ghost danger', onclick: () => { const s = own(); s.rules = s.rules.filter(q => q.id !== pick); pick = null; commit(); redo(); } }, L('Usuń regułę|Delete rule')))));
+  }
+};
+const edSubs = (body, redo) => {
+  const sim = box().sim; let s = sim.subs.find(q => q.id === pickS) || sim.subs[1]; pickS = s.id;
+  const set = (f, full) => { const m = own(); s = m.subs.find(q => q.id === pickS); f(s); commit(); if (full) redo(); };
+  const add = () => { const m = own(); if (m.subs.length >= 60) return; const id = 's' + Date.now().toString(36); m.subs.push({ id, name: L('Nowa substancja|New substance'), color: '#e58fd0', state: 'powder', density: 1.5, k: 0.2, group: '', custom: true }); pickS = id; commit(); redo(); };
+  const del = () => { const m = own(), k = m.subs.findIndex(q => q.id === pickS); for (const b of [m]) for (let i = 0; i < b.type.length; i++) if (b.type[i] === k) b.type[i] = 0; else if (b.type[i] > k) b.type[i]--; m.subs.splice(k, 1); m.rules = m.rules.filter(r => ![r.a, r.b, ...r.to].includes(pickS)); box().hist = []; box().undo = []; A.undo = []; if (A.sub === pickS) A.sub = 'water'; pickS = 'water'; commit(); redo(); };
+  const change = (f, t) => h('div', { class: 'row' }, field(t, numIn(s[f] && s[f][0], v => set(q => { if (v == null) delete q[f]; else q[f] = [v, q[f] ? q[f][1] : 'air']; }, true), { placeholder: L('nigdy|never') })), field(L('zmienia się w|becomes'), subSel(s[f] ? s[f][1] : 'air', v => set(q => { if (q[f]) q[f] = [q[f][0], v]; }), L('Wynik|Result'), true)));
+  body.replaceChildren(h('div', { class: 'two' }, h('div', { class: 'card' }, h('button', { class: 'btn main', onclick: add }, icon('plus'), L('Nowa substancja|New substance')), h('div', { class: 'rlist' }, sim.subs.slice(1).map(q => h('button', { class: 'rrow', 'aria-pressed': q.id === pickS, onclick: () => { pickS = q.id; redo(); } }, sw(q.id, sim.subs), h('b', null, L(q.name)), h('small', null, L(KS.STATES[q.state])))))),
+    h('div', { class: 'card form' }, h('div', { class: 'row' }, field(L('Nazwa|Name'), h('input', { type: 'text', maxlength: 24, value: L(s.name), onchange: e => set(q => { q.name = e.target.value.replace(/\|/g, '/') || '?'; }, true) })), field(L('Kolor|Colour'), h('input', { type: 'color', value: s.color, onchange: e => set(q => { q.color = e.target.value; }, true) })), field(L('Stan|State'), h('select', { disabled: s.state === 'life', onchange: e => set(q => { q.state = e.target.value; }, true) }, Object.entries(KS.STATES).filter(([k]) => k !== 'life' || s.state === 'life').map(([k, n]) => h('option', { value: k, selected: k === s.state }, L(n)))))),
+      h('div', { class: 'row' }, field(L('Gęstość g/cm³ (woda = 1)|Density g/cm³ (water = 1)'), h('input', { type: 'number', step: 'any', min: 0, max: 25, value: s.density, onchange: e => set(q => { q.density = Math.max(0, Math.min(25, +e.target.value || 0)); }) })), field(L('Temperatura na start °C|Starting temperature °C'), numIn(s.t == null ? 20 : s.t, v => set(q => { q.t = v == null ? 20 : v; if (q.hold != null) q.hold = q.t; })))),
+      change('hot', L('Powyżej °C|Above °C')), change('cold', L('Poniżej °C|Below °C')), h('p', { class: 'small' }, L('Gęstość decyduje, co tonie, a co pływa. Spróbuj ustawić olejowi 1,2.|Density decides what sinks and what floats. Try setting oil to 1.2.')), s.custom && h('button', { class: 'btn ghost danger', onclick: del }, L('Usuń substancję|Delete substance')))));
+};
+
+/* ---- zadanie od nauczyciela ---- */
+const draft = { title: '', goal: '', s: 'plant', op: 'min', n: 200, limit: 500, jars: ['water', 'seed'] };
+const edTask = body => {
+  const b = box(), subs = b.sim.subs.filter(s => s.id !== 'air'), make = () => IO.pack(b.sim, b.capy, { task: { title: draft.title, goal: draft.goal || `${nm(draft.s)}: ${draft.op === 'min' ? L('co najmniej|at least') : L('najwyżej|at most')} ${draft.n}`, goals: [{ s: draft.s, [draft.op]: draft.n }], limit: draft.limit, jars: draft.jars } });
+  const ok = () => { if (draft.jars.length) return true; KS.toast(''); msg.textContent = L('Zaznacz co najmniej jeden słoik.|Select at least one jar.'); return false; }, msg = h('p', { class: 'small', role: 'status' });
+  const prev = KS.thumb(b.sim, b.capy);
+  body.replaceChildren(h('div', { class: 'two' }, h('div', { class: 'card form' },
+    field(L('Tytuł|Title'), h('input', { type: 'text', maxlength: 40, value: draft.title, placeholder: L('np. Uratuj las|e.g. Save the forest'), oninput: e => { draft.title = e.target.value; } })), field(L('Polecenie dla uczniów|Instructions for students'), h('textarea', { rows: 3, maxlength: 300, oninput: e => { draft.goal = e.target.value; } }, draft.goal)),
+    h('div', { class: 'row' }, field(L('Cel|Goal'), subSel(draft.s, v => { draft.s = v; }, L('Substancja|Substance'))), field(L('ile|how much'), h('select', { onchange: e => { draft.op = e.target.value; } }, h('option', { value: 'min', selected: draft.op === 'min' }, L('co najmniej|at least')), h('option', { value: 'max', selected: draft.op === 'max' }, L('najwyżej|at most')))), field(L('pikseli|pixels'), h('input', { type: 'number', min: 0, max: 16000, value: draft.n, onchange: e => { draft.n = Math.max(0, +e.target.value || 0); } }))),
+    field(L('Ile pikseli wolno zużyć|How many pixels may be used'), h('input', { type: 'number', min: 1, max: 16000, value: draft.limit, onchange: e => { draft.limit = Math.max(1, +e.target.value || 1); } })),
+    h('fieldset', null, h('legend', null, L('Słoiki dla uczniów|Jars for students')), subs.map(s => h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: draft.jars.includes(s.id), onchange: e => { draft.jars = e.target.checked ? draft.jars.concat(s.id) : draft.jars.filter(j => j !== s.id); } }), L(s.name))))),
+    h('div', { class: 'card' }, h('h3', null, L('Plansza startowa|Starting board')), prev, h('p', { class: 'small' }, L('To aktualna tablica z piaskownicy. Ułóż ją tak, jak mają zacząć uczniowie. Reguły oznaczone jako ukryte staną się zagadką.|This is the current sandbox board. Set it up the way students should start. Rules marked as hidden become a riddle.')), h('div', { class: 'row' }, h('button', { class: 'btn main', onclick: () => ok() && share(make()) }, icon('link'), L('Link dla klasy|Link for the class')), h('button', { class: 'btn', onclick: () => ok() && KS.loadWorld(IO.clean(make())) }, L('Wypróbuj|Try it'))), msg)));
+};
+/* uczeń zgaduje ukrytą regułę */
+KS.guessCard = w => {
+  const v = ['water', 'water', 'water', 'water'], opts = i => h('select', { 'aria-label': ['A', 'B', 'C', 'D'][i], onchange: e => { v[i] = e.target.value; } }, w.subs.filter(s => i > 1 || s.id !== 'air').map(s => h('option', { value: s.id, selected: s.id === v[i] }, L(s.name)))), out = h('p', { class: 'small', role: 'status' }), found = new Set(), secret = w.rules.filter(r => r.secret && !r.off);
+  return h('section', { class: 'card' }, h('h3', null, L('Odkryj ukrytą regułę|Discover the hidden rule')), h('div', { class: 'guess' }, opts(0), '+', opts(1), '→', opts(2), '+', opts(3)), h('button', { class: 'btn', onclick: () => {
+    const r = secret.find(q => (q.a === v[0] && q.b === v[1] && q.to[0] === v[2] && q.to[1] === v[3]) || (q.a === v[1] && q.b === v[0] && q.to[0] === v[3] && q.to[1] === v[2])), half = secret.some(q => [q.a, q.b].sort().join() === [v[0], v[1]].sort().join());
+    if (r) { found.add(r.id); snd.win(); out.textContent = L('Tak! |Yes! ') + (L(r.note) || '') + ` (${found.size}/${secret.length})`; } else { snd.fail(); out.textContent = half ? L('Te dwie substancje reagują, ale wynik jest inny.|These two do react, but the result is different.') : L('Nie widać takiej reakcji. Sprawdź na tablicy.|No such reaction. Test it on the board.'); } } }, L('Sprawdź|Check')), out);
+};
+
+/* ---- okna ---- */
+const dlg = (title, ...k) => { const d = $('dlg'); d.replaceChildren(h('header', null, h('h2', null, title), h('button', { class: 'tb', 'aria-label': L('Zamknij|Close'), onclick: () => d.close() }, '✕')), ...k.filter(Boolean)); if (!d.open) d.showModal(); return d; };
+const ask = (q, yes, f) => dlg(q, h('div', { class: 'row' }, h('button', { class: 'btn main', onclick: () => { $('dlg').close(); f(); } }, yes), h('button', { class: 'btn', onclick: () => $('dlg').close() }, L('Anuluj|Cancel'))));
+KS.scenes = () => dlg(L('Scenki na początek|Starter scenes'), h('p', { class: 'small' }, L('Scenka zastąpi to, co jest na tablicy.|A scene replaces what is on the board.')), h('div', { class: 'cards' }, KS.SCENES.map(s => { if (!s.th) { const q = new KS.Sim(KS.W, KS.H); q.build(s.build); s.th = KS.thumb(q, s.capy && { x: s.capy[0], y: s.capy[1] }); } return h('button', { class: 'lvl', onclick: () => { $('dlg').close(); KS.loadScene(s); } }, s.th, h('b', null, L(s.name))); })));
+const pickFile = (accept, f) => { const i = h('input', { type: 'file', accept, onchange: () => i.files[0] && f(i.files[0]) }); i.click(); };
+KS.saveFile = () => { IO.download(new Blob([JSON.stringify(IO.pack(A.sim, A.capy), null, 1)], { type: 'application/json' }), 'swiat.kapisandlab.json'); KS.toast(L('Świat zapisany w pliku.|World saved to a file.')); };
+KS.openFile = () => pickFile('.json', async f => { try { if (f.size > 2e6) throw 0; KS.loadWorld(IO.clean(JSON.parse(await f.text()))); } catch (e) { KS.toast(L('To nie jest plik świata KapiSandLab.|This is not a KapiSandLab world file.')); } });
+const share = async o => {
+  const u = await IO.toLink(o), long = u.length > 8000, inp = h('input', { type: 'text', readonly: true, value: u, 'aria-label': 'Link', onfocus: e => e.target.select() }), out = h('p', { class: 'small', role: 'status' }, long ? L('Ten świat jest bardzo szczegółowy, więc link jest długi. Niektóre komunikatory mogą go uciąć. Pewniejszy będzie plik.|This world is very detailed, so the link is long and some messengers may cut it. A file is safer.') : L('Cały świat mieści się w tym linku. Nic nie trafia na serwer.|The whole world fits in this link. Nothing is sent to a server.'));
+  dlg(L('Link do świata|Link to this world'), inp, out, h('div', { class: 'row' }, h('button', { class: 'btn main', onclick: async () => { try { await navigator.clipboard.writeText(u); } catch (e) { inp.select(); document.execCommand('copy'); } out.textContent = L('Skopiowano.|Copied.'); } }, L('Kopiuj link|Copy link')), h('button', { class: 'btn', onclick: () => IO.download(new Blob([JSON.stringify(o)], { type: 'application/json' }), 'swiat.kapisandlab.json') }, L('Pobierz jako plik|Download as a file'))));
+};
+KS.shareLink = () => share(IO.pack(A.sim, A.capy));
+KS.importImage = () => {
+  const start = () => pickFile('image/png,image/gif,image/webp', async f => { let m; try { m = await IO.readImage(f); } catch (e) { KS.toast(L('Nie udało się odczytać obrazka.|Could not read the image.')); return; } map(m); });
+  dlg(L('Rysunek z Kapixela|Kapixel drawing'), h('p', null, L('Narysuj planszę w Kapixelu i wyeksportuj ją do PNG. Tablica ma 160×100 pikseli, przezroczyste miejsca staną się powietrzem.|Draw a board in Kapixel and export it as PNG. The board is 160×100 pixels, and transparent areas become air.')), h('div', { class: 'row' }, h('button', { class: 'btn main', onclick: start }, L('Wybierz PNG|Choose a PNG')), h('a', { class: 'btn', href: 'https://app.cappysoft.pl/Kapixel/', target: '_blank', rel: 'noopener' }, L('Otwórz Kapixel|Open Kapixel'))));
+  const map = m => {
+    const subs = A.sim.subs, cv = h('canvas', { width: KS.W, height: KS.H, class: 'prev' }), tmp = new KS.Sim(KS.W, KS.H, subs, A.sim.rules), put = s => { s.clear(); m.idx.forEach((c, i) => { if (c >= 0 && m.colors[c].to !== 'air') s.put(i, s.idx[m.colors[c].to]); }); }, prev = () => { put(tmp); cv.getContext('2d').drawImage(KS.thumb(tmp), 0, 0); };
+    dlg(L('Który kolor to która substancja?|Which colour is which substance?'), cv, h('div', { class: 'cmap' }, m.colors.map(c => h('label', null, h('i', { style: `background:${c.hex}` }), '→', h('select', { 'aria-label': c.hex, onchange: e => { c.to = e.target.value; prev(); } }, subs.map(s => h('option', { value: s.id, selected: s.id === c.to }, L(s.name))))))), h('button', { class: 'btn main', onclick: () => { const s = new KS.Sim(KS.W, KS.H, subs, A.sim.rules, Date.now() | 1); put(s); $('dlg').close(); KS.loadScene({ build: [] }); A.sim = s; A.run = false; KS.drawAll(); } }, L('Wstaw na tablicę|Put on the board'))); prev();
+  };
+};
+KS.help = () => dlg(L('Jak to działa|How it works'),
+  h('div', { class: 'help' }, h('p', null, L('Wybierz słoik i maluj. Każdy piksel sam wie, czy ma spływać, unosić się, palić czy rosnąć. Gdy spotkają się dwie substancje, sprawdzamy tablicę reakcji.|Pick a jar and paint. Each pixel knows whether to flow, rise, burn or grow. When two substances meet, the reaction table decides.')),
+    h('h3', null, L('Klawisze|Keys')), h('dl', { class: 'keys' }, [[L('Spacja|Space'), 'Start lub pauza|Play or pause'], ['.', 'Jeden krok|One step'], ['Z', 'Cofnij|Undo'], ['R', 'Od nowa|Start again'], ['[ ]', 'Wielkość pędzla (też kółko myszy)|Brush size (or mouse wheel)'], ['1–9', 'Słoiki|Jars'], ['E', 'Gąbka|Sponge'], ['L', 'Lupa|Lens'], ['T', 'Termowizja|Thermal view'], ['K', 'Kapibara|Capybara'], ['M', 'Dźwięk|Sound'], ['← ↑ ↓ → Enter', 'Malowanie bez myszy, po kliknięciu tablicy|Painting without a mouse, after clicking the board']].flatMap(([k, t]) => [h('dt', null, h('kbd', null, k)), h('dd', null, L(t))])),
+    h('h3', null, L('Dla nauczyciela|For teachers')), h('p', null, L('W zakładce Reguły zmienisz reakcje, dodasz własne substancje i ułożysz zadanie z linkiem dla klasy. Ukryta reguła zamienia lekcję w zagadkę badawczą. Dane z wykresu pobierzesz jako CSV.|Under Rules you can change reactions, add substances and build a challenge with a link for your class. A hidden rule turns the lesson into a research riddle. Chart data can be downloaded as CSV.')),
+    h('h3', null, L('To jest model|This is a model')), h('p', null, L('Reguły są uproszczone: piksele nie mają prawdziwej masy ani ciśnienia, a reakcje biegną szybciej niż naprawdę. Kwasów i ognia używaj tylko na ekranie. To nie jest instrukcja doświadczeń.|The rules are simplified: pixels have no real mass or pressure, and reactions run faster than in reality. Keep acids and fire on the screen. These are not instructions for experiments.')),
+    h('p', { class: 'small' }, L('Postępy zapisują się tylko w tej przeglądarce.|Progress is stored only in this browser.')), h('p', { class: 'small' }, '© 2026 ', h('a', { href: 'https://cappysoft.pl', target: '_blank', rel: 'noopener' }, 'CappySoft.pl'), L('. Licencja MIT.|. MIT licence.'))));
+})();
+
+</script>
+  <script>KS.start();</script>
+</body>
+</html>

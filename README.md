@@ -1,0 +1,64 @@
+# 🦫 KapiSandLab
+
+**Piaskownica pikseli, w której chemia i fizyka dzieją się na tablicy.** Malujesz wodą, lawą, kwasem albo nasionami, a piksele same spływają, płoną, rdzewieją i rosną. Gra edukacyjna dla klas 6–8 i szkół średnich. Działa w przeglądarce, bez instalacji, konta i internetu, po polsku i po angielsku.
+
+👉 **Uruchom:** otwórz `index.html` albo jednoplikową wersję `dist/KapiSandLab.html`.
+
+## Co jest w środku
+
+- **Piaskownica**: 29 substancji, 35 reakcji i 7 przemian stanu skupienia, temperatura na całej tablicy, 6 gotowych scenek, kapibara.
+- **19 zadań** w pięciu działach: ciecze i gęstość, ogień i ciepło, reakcje chemiczne, życie, zagadki. Gwiazdki zależą od liczby zużytych pikseli, nie od pośpiechu. Czas rusza dopiero z pierwszym ruchem, a każdy ruch można cofnąć.
+- **Zeszyt odkryć**: każda nowa reakcja na tablicy dopisuje się razem z krótkim wyjaśnieniem i równaniem.
+- **Pod lupą**: właściwości wskazanego piksela i reguła, która właśnie zadziałała. Do tego termowizja i wykres ilości substancji w czasie z eksportem CSV.
+- **Reguły świata**: edytor reakcji ułożony jak zdanie („Gdy A dotknie B…”) z próbą na żywo oraz edytor substancji.
+- **Rysunek z Kapixela**: import PNG z przypisaniem kolorów do substancji.
+- **Zapis** do pliku albo do linku. Cały świat mieści się w adresie, nic nie trafia na serwer.
+
+## Dla nauczyciela
+
+1. Ułóż planszę w piaskownicy.
+2. W zakładce **Reguły → Zadanie dla klasy** wpisz polecenie, cel, limit pikseli i wybierz słoiki.
+3. Wyślij klasie link.
+
+Reguła z zaznaczonym „Ukryj przed uczniami” zamienia zadanie w zagadkę: uczniowie odkrywają ją doświadczeniami i sprawdzają swoją odpowiedź.
+
+To model uproszczony, nie instrukcja doświadczeń. Piksele nie mają prawdziwej masy ani ciśnienia, a reakcje biegną szybciej niż w rzeczywistości.
+
+## Klawisze
+
+| Klawisz | Działanie |
+| --- | --- |
+| Spacja, `.` | start lub pauza, jeden krok |
+| `Z`, `R` | cofnij, od nowa |
+| `[` `]`, kółko myszy | wielkość pędzla |
+| `1`–`9` | słoiki |
+| `E` `L` `T` `K` `M` | gąbka, lupa, termowizja, kapibara, dźwięk |
+| strzałki i Enter | malowanie bez myszy (po kliknięciu tablicy) |
+
+## Budowa
+
+Czysty HTML, CSS i JavaScript, bez bibliotek.
+
+| Plik | Zawartość |
+| --- | --- |
+| `js/data.js` | substancje, reakcje i ich opisy |
+| `js/engine.js` | silnik: automat komórkowy 160×100, ciepło, reakcje, kapibara (bez DOM) |
+| `js/levels.js` | zadania i sprawdzanie celów |
+| `js/render.js`, `js/sound.js` | rysowanie i dźwięki tworzone w locie |
+| `js/io.js` | plik, link, import PNG, sprawdzanie danych z zewnątrz |
+| `js/app.js`, `js/pages.js` | gra, strony i okna |
+| `tools/test.js` | testy silnika i automatyczne przejście zadań na 3 gwiazdki |
+| `tools/bundle.js`, `tools/icon.js` | wersja w jednym pliku, ikona |
+
+```
+node tools/test.js
+node tools/bundle.js
+```
+
+Teksty mają postać `'polski|english'`. Nowe zadanie to jeden wpis w `KS.LEVELS` i rozwiązanie w `tools/test.js`.
+
+## Licencja
+
+[MIT](LICENSE). Przy tworzeniu kodu pomagała sztuczna inteligencja.
+
+© 2026 [CappySoft.pl](https://cappysoft.pl)
