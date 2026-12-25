@@ -1,4 +1,4 @@
-/* KapiSandLab – silnik: automat komórkowy z temperaturą i tablicą reakcji. Bez DOM, działa też w Node. */
+/* CappySandLab – silnik: automat komórkowy z temperaturą i tablicą reakcji. Bez DOM, działa też w Node. */
 (function (root) {
 'use strict';
 const KS = root.KS;

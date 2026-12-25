@@ -1,4 +1,4 @@
-/* KapiSandLab – szkolna pracownia: jasna ściana, lamperia, tablica w drewnianej ramie, słoiki na półkach. */
+/* CappySandLab – szkolna pracownia: jasna ściana, lamperia, tablica w drewnianej ramie, słoiki na półkach. */
 :root{--wall:#dcebe4;--lamp:#2f7469;--lamp2:#286459;--stripe:#1d4a42;--ink:#14312c;--mute:#48655f;--paper:#f8fcfa;--line:#b5cdc4;--soft:#e4f0eb;--wood:#c98f55;--wood2:#a06c39;--wood3:#7d5128;--board:#17332e;--yel:#ffd75e;--red:#c93f29;--ok:#2c7d3c;--star:#e8a200;--focus:#0b63ce;--sh:0 2px 0 rgba(20,49,44,.12),0 8px 22px rgba(20,49,44,.12);
 font-family:"Segoe UI Variable Text","Segoe UI",ui-rounded,system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);font-size:15px;line-height:1.45}
 :root[data-theme=night]{--wall:#1b2b30;--lamp:#12393a;--lamp2:#0f2f30;--stripe:#0a2122;--ink:#e6f3ee;--mute:#a3bdb5;--paper:#22363b;--line:#3d555a;--soft:#2b4248;--wood:#8a6038;--wood2:#6b4826;--wood3:#4c3219;--red:#ff9a86;--ok:#8fe09b;--star:#ffd04a;--focus:#8ec5ff;--sh:0 2px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.28);color-scheme:dark}:root[data-theme=night] input{accent-color:var(--yel)}

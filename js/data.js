@@ -1,4 +1,4 @@
-/* KapiSandLab – substancje i reguły. Teksty: 'polski|english'. Wszystko tutaj można też zmienić w edytorze reguł. */
+/* CappySandLab – substancje i reguły. Teksty: 'polski|english'. Wszystko tutaj można też zmienić w edytorze reguł. */
 (function (root) {
 'use strict';
 const KS = root.KS = root.KS || {};

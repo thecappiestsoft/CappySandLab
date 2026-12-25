@@ -1,4 +1,4 @@
-/* KapiSandLab – rysowanie: piksele, żar, kreda, kapibara, logo. */
+/* CappySandLab – rysowanie: piksele, żar, kreda, kapibara, logo. */
 (function () {
 'use strict';
 const KS = window.KS, { SOLID, POWDER, LIQUID, GAS, LIFE } = KS.ST;

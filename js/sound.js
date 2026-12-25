@@ -1,4 +1,4 @@
-/* KapiSandLab – dźwięki tworzone w locie (Web Audio), bez plików. */
+/* CappySandLab – dźwięki tworzone w locie (Web Audio), bez plików. */
 (function () {
 'use strict';
 const KS = window.KS; let ac = null, out = null, noise = null; const last = {};

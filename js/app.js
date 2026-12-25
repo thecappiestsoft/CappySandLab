@@ -1,4 +1,4 @@
-/* KapiSandLab – gra: pętla, tablica, słoiki, panel zadania. */
+/* CappySandLab – gra: pętla, tablica, słoiki, panel zadania. */
 (function () {
 'use strict';
 const KS = window.KS, L = KS.L, IO = KS.io, snd = KS.sound, $ = id => document.getElementById(id);
@@ -162,7 +162,7 @@ const navState = () => {
 };
 const toggleSound = () => { store.sound = snd.on = !store.sound; persist(); nav(); snd.click(); };
 const theme = () => { document.documentElement.dataset.theme = store.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); KS.logo($('logo')); };
-const lang = KS.setLang = () => { KS.lang = store.lang; document.documentElement.lang = KS.lang; document.title = L('KapiSandLab – piaskownica pikseli z chemią i fizyką|KapiSandLab – a pixel sandbox with chemistry and physics'); $('view').setAttribute('aria-label', L('Tablica do malowania substancjami|Board for painting with substances')); $('footNote').textContent = L('Model uproszczony, nie instrukcja doświadczeń.|A simplified model, not instructions for experiments.'); nav(); drawAll(); if (A.view !== 'lab') KS.show(A.view); };
+const lang = KS.setLang = () => { KS.lang = store.lang; document.documentElement.lang = KS.lang; document.title = L('CappySandLab – piaskownica pikseli z chemią i fizyką|CappySandLab – a pixel sandbox with chemistry and physics'); $('view').setAttribute('aria-label', L('Tablica do malowania substancjami|Board for painting with substances')); $('footNote').textContent = L('Model uproszczony, nie instrukcja doświadczeń.|A simplified model, not instructions for experiments.'); nav(); drawAll(); if (A.view !== 'lab') KS.show(A.view); };
 
 /* półka ze słoikami */
 const jar = s => h('button', { class: 'jar ' + s.state, 'data-s': s.id, 'aria-pressed': A.sub === s.id && A.tool === 'brush', title: L(s.name) + (s.info ? '. ' + L(s.info) : ''), onclick: () => { A.sub = s.id; A.tool = 'brush'; snd.jar(); shelfState(); ledgeState(); mates(); } },
@@ -220,7 +220,7 @@ const side = () => {
   }
   P.push(h('section', { class: 'card lensc' }, h('h3', null, L('Pod lupą|Under the lens')), h('div', { id: 'lens' })));
   P.push(h('section', { class: 'card chartc' }, h('h3', null, L('Ile czego jest w czasie|How much of what over time')), h('canvas', { id: 'chart', width: 520, height: 240, role: 'img', 'aria-label': L('Wykres liczby pikseli substancji|Chart of pixels per substance') }), h('button', { class: 'linkb', onclick: csv }, icon('save'), L('Pobierz dane CSV|Download CSV data'))));
-  if (!lv) P.push(h('section', { class: 'card files' }, [['scene', 'Scenki|Scenes', () => KS.scenes()], ['image', 'Rysunek z Kapixela|Kapixel drawing', () => KS.importImage()], ['open', 'Otwórz|Open', () => KS.openFile()], ['save', 'Zapisz|Save', () => KS.saveFile()], ['link', 'Link do świata|Link to this world', () => KS.shareLink()]].map(([ic, t, f]) => h('button', { class: 'fb', onclick: f }, icon(ic), L(t)))));
+  if (!lv) P.push(h('section', { class: 'card files' }, [['scene', 'Scenki|Scenes', () => KS.scenes()], ['image', 'Rysunek z CappyPixela|CappyPixel drawing', () => KS.importImage()], ['open', 'Otwórz|Open', () => KS.openFile()], ['save', 'Zapisz|Save', () => KS.saveFile()], ['link', 'Link do świata|Link to this world', () => KS.shareLink()]].map(([ic, t, f]) => h('button', { class: 'fb', onclick: f }, icon(ic), L(t)))));
   el.replaceChildren(...P); hints(); A.goals = lv && lv.goals ? lv.goals.map(g => KS.goalState(g, A.sim, A.capy)) : []; sideTick();
 };
 const hints = () => { const b = $('hints'); if (!b) return; const H = A.level.hints; b.replaceChildren(...H.slice(0, A.hint).map(t => h('p', null, L(t))), ...(A.hint < H.length ? [h('button', { class: 'linkb', onclick: () => { A.hint++; hints(); snd.click(); } }, icon('bulb'), L(A.hint ? 'Jeszcze jedna podpowiedź|One more hint' : 'Pokaż podpowiedź|Show a hint'))] : [])); };

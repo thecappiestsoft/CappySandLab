@@ -1,4 +1,4 @@
-/* KapiSandLab – zapis świata do pliku i linku oraz sprawdzanie danych z zewnątrz. */
+/* CappySandLab – zapis świata do pliku i linku oraz sprawdzanie danych z zewnątrz. */
 (function (root) {
 'use strict';
 const KS = root.KS, IO = KS.io = {}, MAX = 400000;
@@ -68,7 +68,7 @@ IO.fromLink = async hash => {
 };
 IO.download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 
-/* Kapixel: rysunek → plansza. Zwraca piksele dopasowane do tablicy i listę kolorów. */
+/* CappyPixel: rysunek → plansza. Zwraca piksele dopasowane do tablicy i listę kolorów. */
 IO.readImage = file => new Promise((ok, no) => {
   const im = new Image(), u = URL.createObjectURL(file); im.onerror = () => { URL.revokeObjectURL(u); no(new Error('image')); };
   im.onload = () => {

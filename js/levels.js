@@ -1,4 +1,4 @@
-/* KapiSandLab – zadania. Każde uczy jednego pomysłu; gwiazdki zależą tylko od liczby zużytych pikseli.
+/* CappySandLab – zadania. Każde uczy jednego pomysłu; gwiazdki zależą tylko od liczby zużytych pikseli.
    budget: [limit, najwyżej na 2 gwiazdki, najwyżej na 3 gwiazdki]
    goals: { s, z?, min?, max? } | { order:[od góry], each } | { temp:[od,do], s, z, min } | { capyIn:z } | { bath:1 } | { taps:1 } ; hold – ile kroków cel musi trwać (60 = 1 s) */
 (function (root) {

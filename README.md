@@ -1,10 +1,10 @@
-# 🦫 KapiSandLab
+# 🦫 CappySandLab
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiSandLab na CappySoft.pl](https://cappysoft.pl/2026/12/20/kapisandlab/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappySandLab na CappySoft.pl](https://cappysoft.pl/2026/12/20/kapisandlab/)
 
 **Piaskownica pikseli, w której chemia i fizyka dzieją się na tablicy.** Malujesz wodą, lawą, kwasem albo nasionami, a piksele same spływają, płoną, rdzewieją i rosną. Gra edukacyjna dla klas 6–8 i szkół średnich. Działa w przeglądarce, bez instalacji, konta i internetu, po polsku i po angielsku.
 
-👉 **Uruchom:** [app.cappysoft.pl/KapiSandLab](https://app.cappysoft.pl/KapiSandLab/) albo otwórz `index.html` lub jednoplikową wersję `dist/KapiSandLab.html`.
+👉 **Uruchom:** [app.cappysoft.pl/CappySandLab](https://app.cappysoft.pl/CappySandLab/) albo otwórz `index.html` lub jednoplikową wersję `dist/CappySandLab.html`.
 
 ## Co jest w środku
 
@@ -13,7 +13,7 @@
 - **Zeszyt odkryć**: każda nowa reakcja na tablicy dopisuje się razem z krótkim wyjaśnieniem i równaniem.
 - **Pod lupą**: właściwości wskazanego piksela i reguła, która właśnie zadziałała. Do tego termowizja i wykres ilości substancji w czasie z eksportem CSV.
 - **Reguły świata**: edytor reakcji ułożony jak zdanie („Gdy A dotknie B…”) z próbą na żywo oraz edytor substancji.
-- **Rysunek z Kapixela**: import PNG z przypisaniem kolorów do substancji.
+- **Rysunek z CappyPixela**: import PNG z przypisaniem kolorów do substancji.
 - **Zapis** do pliku albo do linku. Cały świat mieści się w adresie, nic nie trafia na serwer.
 
 ## Dla nauczyciela
