@@ -1168,11 +1168,11 @@ KS.texture = s => {
 };
 
 /* logo z pikseli 5×7 */
-const G = { K: '10001 10010 10100 11000 10100 10010 10001', A: '01110 10001 10001 11111 10001 10001 10001', P: '11110 10001 10001 11110 10000 10000 10000', I: '111 010 010 010 010 010 111', S: '01111 10000 10000 01110 00001 00001 11110', N: '10001 11001 10101 10011 10001 10001 10001', D: '11110 10001 10001 10001 10001 10001 11110', L: '10000 10000 10000 10000 10000 10000 11111', B: '11110 10001 10001 11110 10001 10001 11110' };
+const G = { C: '01111 10000 10000 10000 10000 10000 01111', Y: '10001 10001 01010 00100 00100 00100 00100', K: '10001 10010 10100 11000 10100 10010 10001', A: '01110 10001 10001 11111 10001 10001 10001', P: '11110 10001 10001 11110 10000 10000 10000', I: '111 010 010 010 010 010 111', S: '01111 10000 10000 01110 00001 00001 11110', N: '10001 11001 10101 10011 10001 10001 10001', D: '11110 10001 10001 10001 10001 10001 11110', L: '10000 10000 10000 10000 10000 10000 11111', B: '11110 10001 10001 11110 10001 10001 11110' };
 KS.logo = canvas => {
-  const word = 'KAPISANDLAB', s = 3; let w = 0; for (const c of word) w += G[c].split(' ')[0].length + 1; canvas.width = (w + 17) * s; canvas.height = 13 * s; const x = canvas.getContext('2d');
+  const word = 'CAPPYSANDLAB', s = 3; let w = 0; for (const c of word) w += G[c].split(' ')[0].length + 1; canvas.width = (w + 17) * s; canvas.height = 13 * s; const x = canvas.getContext('2d');
   KS.drawCapy(x, 0, 1 * s, s, 1, 0, 'ok'); let X = 17; const sand = ['#f3b83f', '#e8a22c', '#dc8c22'], ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#14312c';
-  [...word].forEach((c, n) => { const rows = G[c].split(' '); rows.forEach((r, y) => [...r].forEach((v, a) => { if (v === '1') { x.fillStyle = n < 4 ? ink : n < 8 ? sand[(a * 7 + y * 5 + n) % 3] : '#e5533d'; x.fillRect((X + a) * s, (y + 4) * s, s, s); } })); X += rows[0].length + 1; });
+  [...word].forEach((c, n) => { const rows = G[c].split(' '); rows.forEach((r, y) => [...r].forEach((v, a) => { if (v === '1') { x.fillStyle = n < 5 ? ink : n < 9 ? sand[(a * 7 + y * 5 + n) % 3] : '#e5533d'; x.fillRect((X + a) * s, (y + 4) * s, s, s); } })); X += rows[0].length + 1; });
 };
 })();
 
