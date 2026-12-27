@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CappySandLab – piaskownica pikseli z chemią i fizyką</title>
+<meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappySandLab – gra edukacyjna w przeglądarce: maluj wodą, lawą, kwasem i roślinami, rozwiązuj zadania z chemii, fizyki i biologii, twórz własne reakcje. Za darmo, bez konta. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#2f7469">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/room.css">
+<link rel="stylesheet" href="css/cappy-a11y.css">
 </head>
 <body>
   <header class="top">
@@ -20,7 +22,7 @@
   <div id="roomBar" role="banner"></div>
 
   <main id="lab" class="lab">
-    <aside id="shelf" class="shelf"></aside>
+    <aside id="shelf" class="shelf" aria-label="Półka / Shelf"></aside>
     <section class="stage">
       <div class="board">
         <canvas id="view" tabindex="0"></canvas>
@@ -29,7 +31,7 @@
       </div>
       <div id="ledge" class="ledge"></div>
     </section>
-    <aside id="side" class="side"></aside>
+    <aside id="side" class="side" aria-label="Panel"></aside>
   </main>
   <main id="page" class="page" hidden></main>
 
@@ -49,6 +51,7 @@
   <script src="js/pages.js"></script>
   <script src="js/kapi-room.js"></script>
   <script src="js/room.js"></script>
+<script src="js/cappy-a11y.js"></script>
   <script>KS.start();</script>
 </body>
 </html>
