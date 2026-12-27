@@ -6,3 +6,5 @@ main:focus, [role=main]:focus { outline: none; }
 th { position: relative; }
 .a11y-skroty { font: inherit; font-size: .9em; min-height: 28px; padding: 2px 10px; border: 1px solid currentColor; border-radius: 6px; background: transparent !important; clip-path: none; box-shadow: none; color: inherit; cursor: pointer; }
 @media (max-width: 420px) { .lab-t { white-space: normal; overflow: visible; overflow-wrap: anywhere; text-overflow: clip; } }
+/* telefon ucznia w pokoju: opis planszy na samym dole, żeby gra mieściła się bez przewijania */
+body.is-guest.in-level .card.opisc { order: 99; }
