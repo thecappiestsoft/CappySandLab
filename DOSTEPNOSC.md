@@ -17,11 +17,11 @@ Błędy WCAG w axe przed i po poprawkach: 0 → 0. Liczone łącznie na wszystki
 - [x] Skróty literowe i cyfrowe można wyłączyć przyciskiem w stopce (2.1.4)
 - [x] Symulację można zatrzymać i puścić krok po kroku (2.2.2)
 - [x] Poziomy nie mają limitu czasu, można cofać ruchy (2.2.1, 3.3.4)
+- [x] Plansza jest opisana słowami: ile jest czego i gdzie; po pauzie opis jest ogłaszany (1.1.1, 4.1.3)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Opis słowami tego, co dzieje się na planszy (1.1.1): po ruchu lub po zatrzymaniu, na przykład ile jest wody, piasku i pary.
 
 ## Znane ograniczenia
 

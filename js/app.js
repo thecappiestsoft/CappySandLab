@@ -188,7 +188,11 @@ const shelfState = () => document.querySelectorAll('.jar').forEach(b => b.setAtt
 /* rynna pod tablicą: sterowanie */
 const tbtn = (id, ic, label, key, fn, o) => h('button', Object.assign({ id, class: 'lb', title: L(label) + (key ? ` (${key})` : ''), 'aria-label': L(label), onclick: fn }, o), icon(ic));
 const setTool = t => { A.tool = t; snd.click(); shelfState(); ledgeState(); };
-const togglePlay = () => { if (A.over) return; if (!A.started) { A.started = A.run = true; } else A.run = !A.run; A.message = ''; snd.click(); ledgeState(); };
+/* co jest na planszy: udział substancji i to, gdzie leży ich większość */
+const opisPlanszy = () => { const s = A.sim, c = s.counts(), all = KS.W * KS.H, l = s.subs.map((x, i) => [i, c[i] || 0]).filter(([i, n]) => n > 0 && s.subs[i].id !== 'air' && s.subs[i].id !== 'empty' && i !== 0).sort((a, b) => b[1] - a[1]); if (!l.length) return L('Plansza jest pusta.|The board is empty.'); const gdzie = i => { const q = [s.counts([0, 0, KS.W, Math.floor(KS.H / 3)])[i] || 0, s.counts([0, Math.floor(KS.H / 3), KS.W, Math.floor(KS.H / 3)])[i] || 0], d = (c[i] || 0) - q[0] - q[1], m = Math.max(q[0], q[1], d); return m < (c[i] || 1) * .6 ? '' : L(m === d ? ', głównie na dole|, mostly at the bottom' : m === q[0] ? ', głównie na górze|, mostly at the top' : ', głównie pośrodku|, mostly in the middle'); }; return l.slice(0, 6).map(([i, n]) => { const p = n / all * 100; return `${L(s.subs[i].name)} ${p < 1 ? L('poniżej 1%|below 1%') : Math.round(p) + '%'}${gdzie(i)}`; }).join('; ') + (l.length > 6 ? L(`; i jeszcze ${l.length - 6}|; and ${l.length - 6} more`) : '') + '.'; };
+let planszaByla = ''; const planszaOdsw = mow => { const e = $('planszaT'); if (!e || !A.sim) return; const t = opisPlanszy(); if (e.textContent !== t) e.textContent = t; if (mow && t !== planszaByla) { planszaByla = t; const m = $('planszaM'); if (m) m.textContent = L('Na planszy: |On the board: ') + t; } };
+setInterval(() => { if (A.view === 'lab' && !document.hidden) planszaOdsw(false); }, 2000);
+const togglePlay = () => { if (A.over) return; if (!A.started) { A.started = A.run = true; } else A.run = !A.run; A.message = ''; snd.click(); ledgeState(); if (!A.run) setTimeout(() => planszaOdsw(true), 80); };
 const oneStep = () => { if (A.over === 'lost') return; A.started = true; A.run = false; tick(); ledgeState(); };
 const ledge = () => {
   const box = !A.level;
@@ -219,6 +223,7 @@ const side = () => {
     if (lv.world && lv.world.rules.some(r => r.secret)) P.push(KS.guessCard(lv.world));
   }
   P.push(h('section', { class: 'card lensc' }, h('h3', null, L('Pod lupą|Under the lens')), h('div', { id: 'lens' })));
+  P.push(h('section', { class: 'card opisc' }, h('h3', null, L('Plansza słowami|The board in words')), h('p', { id: 'planszaT', class: 'small' }), h('p', { id: 'planszaM', class: 'vh', role: 'status' })));
   P.push(h('section', { class: 'card chartc' }, h('h3', null, L('Ile czego jest w czasie|How much of what over time')), h('canvas', { id: 'chart', width: 520, height: 240, role: 'img', 'aria-label': L('Wykres liczby pikseli substancji|Chart of pixels per substance') }), h('button', { class: 'linkb', onclick: csv }, icon('save'), L('Pobierz dane CSV|Download CSV data'))));
   if (!lv) P.push(h('section', { class: 'card files' }, [['scene', 'Scenki|Scenes', () => KS.scenes()], ['image', 'Rysunek z CappyPixela|CappyPixel drawing', () => KS.importImage()], ['open', 'Otwórz|Open', () => KS.openFile()], ['save', 'Zapisz|Save', () => KS.saveFile()], ['link', 'Link do świata|Link to this world', () => KS.shareLink()]].map(([ic, t, f]) => h('button', { class: 'fb', onclick: f }, icon(ic), L(t)))));
   el.replaceChildren(...P); hints(); A.goals = lv && lv.goals ? lv.goals.map(g => KS.goalState(g, A.sim, A.capy)) : []; sideTick();
